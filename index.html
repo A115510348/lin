@@ -14,14 +14,17 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
     
     <style>
-    .music-video-stage { position:relative; overflow:hidden; border-radius:8px; background:#202020; }
+    .music-video-stage { position:relative; overflow:hidden; border-radius:8px; background:#202020; aspect-ratio:16/9; width:100%; }
     .music-video-stage video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#202020; }
-    .music-video-cover { position:absolute; z-index:2; inset:0 0 18%; width:100%; margin:0; border:0; border-radius:8px 8px 0 0; padding:14px 18px; background:linear-gradient(90deg,rgba(20,25,24,.88),rgba(20,25,24,.24)),url('4b/images.jpg') center 40%/cover no-repeat; color:#fff; text-align:left; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; font-family:inherit; }
+    .music-video-cover { position:absolute; z-index:2; inset:0; width:100%; height:100%; margin:0; border:0; border-radius:8px; padding:14px 18px; background:linear-gradient(90deg,rgba(20,25,24,.88),rgba(20,25,24,.24)),url('4b/images.jpg') center 40%/cover no-repeat #202020; color:#fff; text-align:left; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; font-family:inherit; }
     .music-video-cover[hidden] { display:none!important; }
     .music-video-cover:focus-visible { outline:3px solid #ffc107; outline-offset:-4px; }
     .music-video-cover .cover-kicker { font-size:clamp(11px,1.5vw,14px); letter-spacing:.16em; font-weight:700; color:#f9e6a3; }
     .music-video-cover .cover-title { font-size:clamp(21px,3vw,32px); font-weight:750; line-height:1.25; text-shadow:0 2px 5px #000; }
     .music-video-cover .cover-play { font-size:14px; font-weight:600; padding:4px 12px; border:1px solid #ffffff99; border-radius:999px; background:#0005; margin-top:7px; }
+        #golden-video-stage > iframe, #golden-video-stage > #site-feature-video { display:block; width:100%!important; height:100%!important; aspect-ratio:16/9; border:0; }
+    #site-video-caption { font-size:.8rem; line-height:1.4; }
+    #site-video-caption a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
     </style>
     <style id="course-ui-enhancements">
     .navbar.bg789 .navbar-nav .nav-link { border-radius:5px; transition:background-color .2s ease,color .2s ease; }
@@ -174,7 +177,7 @@
                             <span class="cover-play" id="site-video-play-label">▶ 播放</span>
                         </button>
                     </div>
-                    <figcaption class="text-center text-muted mt-2" id="site-video-caption"><a href="https://www.youtube.com/watch?v=GrttJga0uQo" target="_blank" rel="noopener noreferrer">官方影片</a></figcaption>
+                    <figcaption class="text-center text-muted mt-2" id="site-video-caption"><a href="https://www.youtube.com/watch?v=GrttJga0uQo" target="_blank" rel="noopener noreferrer">YouTube 觀看</a></figcaption>
                 </figure>    
                 </div>    
             </div>    
