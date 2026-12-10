@@ -145,6 +145,10 @@ body { background:#fff; }
 @keyframes trip-egg-reveal { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce){#trip-dialog .trip-egg-message{animation:none;}}
 </style>
+<style id="sakura-fireworks-style">
+#trip-dialog .sakura-fireworks { display:block; width:100%; height:146px; margin-top:10px; border-radius:10px; background:#29243e; pointer-events:none; }
+#trip-dialog .sakura-fireworks[hidden] { display:none!important; }
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -417,6 +421,7 @@ body { background:#fff; }
   <div class="trip-egg-area">
     <button type="button" id="trip-easter-egg" class="trip-egg-button" aria-expanded="false" aria-controls="trip-egg-message"><img src="images/pikachu.svg" alt="" width="25" height="25"> <span id="trip-egg-label">發現旅程小彩蛋</span></button>
     <div id="trip-egg-message" class="trip-egg-message" role="status" hidden></div>
+    <canvas id="sakura-fireworks" class="sakura-fireworks" aria-hidden="true" hidden></canvas>
   </div>
   <a class="trip-contact" href="contact.html#contact-info">前往聯絡頁面</a>
 </dialog>
@@ -435,6 +440,65 @@ body { background:#fff; }
     "fuji-trip-3":{label:"秘境小彩蛋",message:"⚡ 解鎖秘境探險家！皮卡丘已為你的下一段旅程充滿電，帶著好奇心出發吧。"}
   };
   var currentEgg=null;
+  var fireworks=document.getElementById("sakura-fireworks");
+  var fireFrame=0, fireGeneration=0;
+  function stopFireworks(){
+    fireGeneration++;
+    if(fireFrame)cancelAnimationFrame(fireFrame);
+    fireFrame=0;
+    fireworks.hidden=true;
+  }
+  function showFireworks(){
+    stopFireworks();
+    fireworks.hidden=false;
+    var ctx=fireworks.getContext("2d");
+    if(!ctx){fireworks.hidden=true;return;}
+    var w=fireworks.clientWidth||380,h=fireworks.clientHeight||150;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    fireworks.width=Math.round(w*dpr);fireworks.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var generation=fireGeneration, start=performance.now();
+    var colors=["#ffc0d7","#ffe0a0","#f8a1c6","#e6cbff","#fff4d8"];
+    var bursts=[{x:.24,y:.45,t:0,r:48},{x:.72,y:.38,t:.30,r:58},{x:.48,y:.56,t:.67,r:46},{x:.84,y:.56,t:1.08,r:38},{x:.16,y:.27,t:1.28,r:36}];
+    var particles=[];
+    bursts.forEach(function(b,i){
+      for(var j=0;j<40;j++){
+        var a=2*Math.PI*j/40, speed=b.r*(.76+Math.random()*.30);
+        particles.push({x:b.x*w,y:b.y*h,t:b.t,a:a,s:speed,c:colors[(j+i*2)%colors.length],size:1+Math.random()*1.1});
+      }
+    });
+    var petals=Array.from({length:13},function(_,i){return {x:Math.random()*w,y:Math.random()*h,phase:Math.random()*6.28,s:2.4+Math.random()*2.2,v:10+Math.random()*13};});
+    function paint(t,still){
+      ctx.globalAlpha=1;
+      var bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#29243e");bg.addColorStop(.55,"#423450");bg.addColorStop(1,"#242438");
+      ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+      for(var i=0;i<24;i++){ctx.fillStyle=i%4===0?"#f5d4a9":"#d9d5e9";ctx.globalAlpha=.22+(i%4)*.09;ctx.beginPath();ctx.arc((i*73.7+13)%w,(i*31.9+11)%h,i%5===0?1.05:.6,0,Math.PI*2);ctx.fill();}
+      particles.forEach(function(p){
+        var age=still?.70:t-p.t;
+        if(age<0||age>1.5)return;
+        var life=age/1.5,dist=p.s*(1-Math.exp(-age*2.8));
+        var x=p.x+Math.cos(p.a)*dist,y=p.y+Math.sin(p.a)*dist+age*age*11;
+        var tail=p.s*.10*(1-life);
+        ctx.globalAlpha=(1-life)*.84;ctx.strokeStyle=p.c;ctx.lineWidth=p.size;ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(x-Math.cos(p.a)*tail,y-Math.sin(p.a)*tail);ctx.lineTo(x,y);ctx.stroke();
+        ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=5;ctx.beginPath();ctx.arc(x,y,p.size*.68,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      });
+      petals.forEach(function(p){
+        var x=(p.x+Math.sin(t*1.4+p.phase)*16+w)%w,y=(p.y+t*p.v)%h;
+        ctx.save();ctx.globalAlpha=.52;ctx.translate(x,y);ctx.rotate(p.phase+t*.55);ctx.fillStyle="#ffd0df";ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.52,0,0,Math.PI*2);ctx.fill();ctx.restore();
+      });
+      ctx.globalAlpha=1;
+    }
+    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduced){paint(.7,true);return;}
+    function tick(now){
+      if(generation!==fireGeneration||!dialog.open||fireworks.hidden)return;
+      var t=(now-start)/1000;
+      if(t<3.35){paint(t,false);fireFrame=requestAnimationFrame(tick);}
+      else{paint(.7,true);fireFrame=0;}
+    }
+    paint(0,false);fireFrame=requestAnimationFrame(tick);
+  }
   eggButton.addEventListener("click",function(){
     if(!currentEgg)return;
     var expanded=eggButton.getAttribute("aria-expanded")==="true";
@@ -442,10 +506,13 @@ body { background:#fff; }
     eggLabel.textContent=expanded?currentEgg.label:"收起小彩蛋";
     eggMessage.hidden=expanded;
     eggMessage.textContent=expanded?"":currentEgg.message;
+    if(!expanded&&currentEgg===eggs["fuji-trip-1"])showFireworks();
+    else stopFireworks();
   });
   document.querySelectorAll(".shop-book").forEach(function(btn){
     btn.addEventListener("click",function(){
       var card=btn.closest(".shop-product");
+      stopFireworks();
       currentEgg=eggs[card.id]||null;
       eggButton.hidden=!currentEgg;
       eggButton.setAttribute("aria-expanded","false");
@@ -461,7 +528,7 @@ body { background:#fff; }
     });
   });
   closeButton.addEventListener("click",function(){if(dialog.open) dialog.close();});
-  dialog.addEventListener("close",function(){if(opener) opener.focus();});
+  dialog.addEventListener("close",function(){stopFireworks();if(opener) opener.focus();});
   dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 }());
 </script>
