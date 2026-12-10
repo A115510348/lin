@@ -138,15 +138,14 @@
                 <div class="col-md-6">
                     <figure class="mb-0" id="golden-hits">
                     <div class="music-video-stage">
-                        <video id="site-feature-video" src="video/crowd-lu-hits.mp4" controls playsinline preload="metadata" poster="4b/images.jpg" class="img-fluid" aria-label="盧廣仲經典金曲介紹"></video>
-                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放經典金曲介紹" hidden>
-                            <span class="cover-kicker">CROWD LU / CLASSIC HITS</span>
-                            <span class="cover-title">盧廣仲・經典金曲介紹</span>
-                            <span>魚仔｜刻在我心底的名字｜早安，晨之美！</span>
-                            <span class="cover-play">▶ 點擊播放</span>
+                        <iframe id="site-feature-video" src="https://www.youtube.com/embed/my7a9odHP3k?playsinline=1&amp;end=15" title="盧廣仲金曲獎短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放金曲短片" hidden>
+                            <span class="cover-kicker">CROWD LU</span>
+                            <span class="cover-title">金曲短片</span>
+                            <span class="cover-play">▶ 播放</span>
                         </button>
                     </div>
-                    <figcaption class="text-center text-muted mt-2" id="site-video-caption" aria-live="polite">經典金曲介紹｜12 秒・文字介紹短片</figcaption>
+                    <figcaption class="text-center text-muted mt-2" id="site-video-caption"><a href="https://www.youtube.com/watch?v=my7a9odHP3k" target="_blank" rel="noopener noreferrer">金曲獎官方影片</a></figcaption>
                 </figure>    
                 </div>    
             </div>    
@@ -228,22 +227,15 @@
 </script>
     <script>
 (function () {
-    var video = document.getElementById("site-feature-video");
+    var player = document.getElementById("site-feature-video");
     var cover = document.getElementById("site-video-cover");
-    var caption = document.getElementById("site-video-caption");
-    if (!video || !cover || !caption) return;
+    if (!player || !cover) return;
     cover.hidden = false;
-    video.addEventListener("play", function () { cover.hidden = true; });
-    video.addEventListener("error", function () {
-        cover.hidden = true;
-        caption.textContent = "影片暫時無法播放，請稍後重試。";
-    });
     cover.addEventListener("click", function () {
         cover.hidden = true;
-        var result = video.play();
-        if (result && typeof result.catch === "function") {
-            result.catch(function () { caption.textContent = "請使用播放器的播放按鈕重試。"; });
-        }
+        player.loading = "eager";
+        player.src = "https://www.youtube.com/embed/my7a9odHP3k?playsinline=1&end=15&autoplay=1";
+        player.focus();
     });
 }());
 </script>
