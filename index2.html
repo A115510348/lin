@@ -31,16 +31,17 @@
     .shop-header .shop-banner { display:block; width:100%; height:auto; }
     .shop-features { padding-top:1rem; padding-bottom:1rem; }
     .shop-features h2 { font-size:clamp(1.4rem,2.6vw,2rem); }
+    .shop-features .shop-feature { max-width:760px; margin:0 auto 1.25rem; }
     .shop-slogan { min-height:80px; height:auto; padding:16px; text-align:center; }
     .shop-slogan h3 { margin:0; }
-    .shop-products .shop-product { display:flex; flex-direction:column; height:100%; padding:0 6px; }
-    .shop-products .shop-photo { width:75%; aspect-ratio:4/3; object-fit:cover; display:block; margin:0 auto 1rem; }
-    .shop-products h4 { font-size:1.25rem; min-height:2.5em; }
-    .shop-products .shop-description { min-height:3em; }
-    .shop-products .shop-price { margin-top:auto; padding-top:10px; }
+    .shop-products { padding-top:1.5rem; }
+    .shop-products .shop-product { display:flex; flex-direction:column; width:100%; max-width:760px; margin:0 auto; padding:1.5rem 0 2rem; border-bottom:1px solid #dedede; }
+    .shop-products .shop-photo { width:100%; height:auto; max-width:760px; object-fit:contain; display:block; margin:0 auto 1rem; }
+    .shop-products h4 { font-size:1.25rem; margin:.5rem 0; }
+    .shop-products .shop-description { line-height:1.7; }
+    .shop-products .shop-price { padding-top:10px; }
     .shop-products .shop-price p { margin:0; color:#6c757d; }
     .shop-products .shop-book { align-self:flex-start; margin-top:10px; }
-    @media(max-width:767.98px){ .shop-products .shop-product{padding-bottom:2rem;} .shop-products h4,.shop-products .shop-description{min-height:0;} .shop-features .col-md-4{margin-bottom:1rem;} }
 </style>
 </head>
 <body>
@@ -85,15 +86,15 @@
 <!-- 特色/開始 -->
 <section class="container shop-features">
 	<div class="row">
-		<div class="col-md-4 text-center">
+		<div class="col-12 text-center shop-feature">
 			<h2 class="text-danger"><strong>絕美風景</strong></h2>
 			<p>透過精選的賞景路線，欣賞富士山壯麗的自然景觀，感受日本四季不同的美麗風情。</p>
 		</div>
-		<div class="col-md-4 text-center">
+		<div class="col-12 text-center shop-feature">
 			<h2 class="text-warning">深度體驗</h2>
 			<p>	走訪富士山周邊的人氣景點，體驗當地文化與自然美景，留下難忘的旅行回憶。</p>
 		</div>
-		<div class="col-md-4 text-center">
+		<div class="col-12 text-center shop-feature">
 			<h2 class="text-success">旅遊推薦</h2>
 			<p>分享富士山周邊熱門景點與特色行程，讓旅客輕鬆掌握最佳的賞景方式。</p>
 		</div>
@@ -114,7 +115,7 @@
 		</div>
 		<!-- 標題/結束 -->
 		<!-- 課程1/開始 -->
-		<div class="col-md-4">
+		<div class="col-12">
 			<div class="shop-product">
 				<div>
 					<img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo">
@@ -139,7 +140,7 @@
 		</div>
 		<!-- 課程1/結束 -->
 		<!-- 課程2/開始 -->
-		<div class="col-md-4">
+		<div class="col-12">
 			<div class="shop-product">
 				<div>
 					<img src="images/fuji2.jpg" alt="新倉山五重塔之旅" class="img-fluid shop-photo">
@@ -164,7 +165,7 @@
 		</div>
 		<!-- 課程2/結束 -->
 		<!-- 課程3/開始 -->
-		<div class="col-md-4">
+		<div class="col-12">
 			<div class="shop-product">
 				<div>
 					<img src="images/fuji3_crop.jpg" alt="富士山櫻花秘境之旅" class="img-fluid shop-photo">
