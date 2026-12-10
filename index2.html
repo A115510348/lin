@@ -134,6 +134,17 @@ body { background:#fff; }
 .navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:hover,.navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:focus { background:#eadcb4; color:#503d20; }
 @media(prefers-reduced-motion:reduce) { .navbar.bg789 .dropdown-menu .dropdown-item { transition:none; } }
 </style>
+<style id="trip-easter-egg-style">
+#trip-dialog .trip-egg-area { margin:0 0 16px; }
+#trip-dialog .trip-egg-button { display:inline-flex; align-items:center; gap:6px; border:1px dashed #c6cbb0; border-radius:8px; padding:5px 10px; background:#f8f5e7; color:#536344; font-size:.88rem; cursor:pointer; }
+#trip-dialog .trip-egg-button:hover { background:#eeefd9; }
+#trip-dialog .trip-egg-button:focus-visible { outline:2px solid #49634f; outline-offset:3px; }
+#trip-dialog .trip-egg-button img { object-fit:contain; }
+#trip-dialog .trip-egg-message { margin-top:8px; padding:10px 12px; border-left:3px solid #d6b95e; border-radius:4px; background:#fff4d5; color:#62512e; font-size:.88rem; line-height:1.65; animation:trip-egg-reveal .25s ease-out; }
+#trip-dialog .trip-egg-message[hidden],#trip-dialog .trip-egg-button[hidden] { display:none!important; }
+@keyframes trip-egg-reveal { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce){#trip-dialog .trip-egg-message{animation:none;}}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -403,6 +414,10 @@ body { background:#fff; }
   <p id="trip-duration"></p>
   <p class="trip-price" id="trip-price"></p>
   
+  <div class="trip-egg-area">
+    <button type="button" id="trip-easter-egg" class="trip-egg-button" aria-expanded="false" aria-controls="trip-egg-message"><img src="images/pikachu.svg" alt="" width="25" height="25"> <span id="trip-egg-label">發現旅程小彩蛋</span></button>
+    <div id="trip-egg-message" class="trip-egg-message" role="status" hidden></div>
+  </div>
   <a class="trip-contact" href="contact.html#contact-info">前往聯絡頁面</a>
 </dialog>
 <script id="course-booking-behavior">
@@ -411,9 +426,32 @@ body { background:#fff; }
   if(!dialog) return;
   var opener=null;
   var closeButton=dialog.querySelector(".trip-close");
+  var eggButton=document.getElementById("trip-easter-egg");
+  var eggLabel=document.getElementById("trip-egg-label");
+  var eggMessage=document.getElementById("trip-egg-message");
+  var eggs={
+    "fuji-trip-1":{label:"櫻花小彩蛋",message:"🌸 解鎖櫻花旅人！皮卡丘為你收藏了一片春天，願每一張旅遊照片都留住好心情。"},
+    "fuji-trip-2":{label:"五重塔小彩蛋",message:"📸 解鎖攝影旅人！皮卡丘的今日任務：找出你最喜歡的富士山取景角度。"},
+    "fuji-trip-3":{label:"秘境小彩蛋",message:"⚡ 解鎖秘境探險家！皮卡丘已為你的下一段旅程充滿電，帶著好奇心出發吧。"}
+  };
+  var currentEgg=null;
+  eggButton.addEventListener("click",function(){
+    if(!currentEgg)return;
+    var expanded=eggButton.getAttribute("aria-expanded")==="true";
+    eggButton.setAttribute("aria-expanded",String(!expanded));
+    eggLabel.textContent=expanded?currentEgg.label:"收起小彩蛋";
+    eggMessage.hidden=expanded;
+    eggMessage.textContent=expanded?"":currentEgg.message;
+  });
   document.querySelectorAll(".shop-book").forEach(function(btn){
     btn.addEventListener("click",function(){
       var card=btn.closest(".shop-product");
+      currentEgg=eggs[card.id]||null;
+      eggButton.hidden=!currentEgg;
+      eggButton.setAttribute("aria-expanded","false");
+      eggLabel.textContent=currentEgg?currentEgg.label:"旅程小彩蛋";
+      eggMessage.hidden=true;
+      eggMessage.textContent="";
       document.getElementById("trip-name").textContent=card.querySelector("h4").textContent;
       document.getElementById("trip-duration").textContent=card.querySelector(".shop-duration").textContent;
       document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
