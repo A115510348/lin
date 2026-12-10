@@ -60,6 +60,27 @@
     @media(max-width:480px) { .shop-features .shop-feature { max-width:calc(100% - 24px); } .shop-products .shop-product { border-radius:15px; margin-bottom:20px; } .shop-products .shop-action { gap:10px; } .shop-products .shop-book { padding:10px 16px; } }
     @media(prefers-reduced-motion:reduce) { .shop-enter { animation:none!important; } .shop-products .shop-book { transition:none; } }
 </style>
+<link rel="icon" type="image/jpeg" href="4b/images%20(1).jpg">
+<style id="course-final-polish">
+@keyframes page-appear { from { opacity:.86; } to { opacity:1; } }
+body { animation:page-appear .35s ease-out; }
+[id] { scroll-margin-top:20px; }
+.footer-16371 .course-credit { color:#51492d; font-size:.85rem; line-height:1.7; margin-top:10px; margin-bottom:0; }
+@media(prefers-reduced-motion:reduce) { body { animation:none!important; } }
+</style>
+<style id="course-booking-style">
+#trip-dialog { width:min(92vw,480px); max-height:88vh; overflow:auto; border:1px solid #d9ded4; border-radius:18px; padding:24px; background:#fffdf8; color:#263c32; box-shadow:0 18px 60px #0004; }
+#trip-dialog:not([open]) { display:none; }
+#trip-dialog::backdrop { background:rgba(24,36,29,.55); }
+#trip-dialog .trip-dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; }
+#trip-dialog h2 { margin:0; font-size:1.3rem; font-weight:700; }
+#trip-dialog h3 { font-size:1.15rem; line-height:1.5; }
+#trip-dialog .trip-price { color:#a4393f; font-size:1.65rem; font-weight:700; }
+#trip-dialog .trip-note { color:#536458; background:#edf1e9; border-radius:8px; padding:12px; font-size:.9rem; line-height:1.6; }
+#trip-dialog .trip-contact { display:block; background:#49634f; color:white; border-radius:9px; padding:12px; text-align:center; font-weight:600; }
+#trip-dialog .trip-close { border:0; background:transparent; color:#263c32; font-size:1.6rem; line-height:1; padding:8px; cursor:pointer; }
+.shop-product:target { outline:2px solid #66866d; outline-offset:4px; }
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -133,7 +154,7 @@
 		<!-- 標題/結束 -->
 		<!-- 課程1/開始 -->
 		<div class="col-12">
-			<div class="shop-product">
+			<div class="shop-product" id="fuji-trip-1">
 				<div>
 					<img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo">
 				</div>
@@ -148,14 +169,14 @@
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 1600</del></p><h5 class="text-danger"><strong>NT$ 1200</strong></h5>
-				</div><button type="button" class="btn shop-book">立即預約</button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog">立即預約</button></div>
 </div>
 			</div>
 		</div>
 		<!-- 課程1/結束 -->
 		<!-- 課程2/開始 -->
 		<div class="col-12">
-			<div class="shop-product">
+			<div class="shop-product" id="fuji-trip-2">
 				<div>
 					<img src="images/fuji2.jpg" alt="新倉山五重塔之旅" class="img-fluid shop-photo">
 				</div>
@@ -172,14 +193,14 @@
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book">立即預約</button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog">立即預約</button></div>
 </div>
 			</div>
 		</div>
 		<!-- 課程2/結束 -->
 		<!-- 課程3/開始 -->
 		<div class="col-12">
-			<div class="shop-product">
+			<div class="shop-product" id="fuji-trip-3">
 				<div>
 					<img src="images/fuji3_crop.jpg" alt="富士山櫻花秘境之旅" class="img-fluid shop-photo">
 				</div>
@@ -196,7 +217,7 @@
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book">立即預約</button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog">立即預約</button></div>
 </div>
 			</div>
 		</div>
@@ -230,7 +251,8 @@
             </div>
 
             <div class="copyright">
-              <p class="cl-mb-0"><small>&copy; CROWD LU 2026. All Rights Reserved.</small></p>
+              <p class="cl-mb-0"><small>© 2026 網頁設計課程作品</small></p>
+<p class="course-credit">網站製作者：林仕斌｜課程學習展示，非盧廣仲官方網站。<br>藝人相關圖片及影音權利歸原權利人所有。</p>
             </div>
 
           </div>
@@ -241,7 +263,7 @@
 <script>
 (function () {
     "use strict";
-    var entries = [{"title":"個人簡介與特色","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 三金 金曲 金鐘 金馬 黑框眼鏡","body":"盧廣仲 Crowd Lu 個人簡介 盧廣仲（Crowd Lu），被歌迷親切稱為「小隊長」，是台灣極具代表性的創作歌手與演員。以招牌黑框眼鏡、鍋蓋頭以及充滿正能量的「吃早餐」生活哲學深植人心。他擅長將生活中的日常瑣事轉化為溫暖動人又富有幽默感的旋律，憑藉極具爆發力的嗓音與真摯的情感，成為史上最年輕集滿金曲獎、金鐘獎與金馬獎的「三金」大滿貫得主。"},{"title":"活動資訊與旗山車站","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山車站 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山车站","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山車站 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"音樂風格與演藝里程碑","href":"index.html#a2","words":"音樂 音乐 風格 演藝 里程碑 魚仔 鱼仔 He-R 刻在我心底的名字 早安晨之美 早安，晨之美 花甲男孩轉大人 演唱會 小巨蛋 吉他","body":"音樂風格與演藝里程碑 自出道以來，盧廣仲創作出《早安，晨之美！》、《魚仔》、《刻在我心底的名字》等無數膾炙人口的經典神曲，並多次登上台北小巨蛋及舉辦世界巡迴演唱會。除了在樂壇擁有亮眼成績，他在戲劇領域（如《花甲男孩轉大人》）的細膩演技同樣獲得高度肯定。無論是用一把木吉他自彈自唱，還是帶動全場大合唱，他總能用最純粹的音樂力量療癒每位聽眾。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 魚仔 鱼仔 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【魚仔 He-R】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"}];
+    var entries = [{"title":"個人簡介與特色","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 三金 金曲 金鐘 金馬 黑框眼鏡","body":"盧廣仲 Crowd Lu 個人簡介 盧廣仲（Crowd Lu），被歌迷親切稱為「小隊長」，是台灣極具代表性的創作歌手與演員。以招牌黑框眼鏡、鍋蓋頭以及充滿正能量的「吃早餐」生活哲學深植人心。他擅長將生活中的日常瑣事轉化為溫暖動人又富有幽默感的旋律，憑藉極具爆發力的嗓音與真摯的情感，成為史上最年輕集滿金曲獎、金鐘獎與金馬獎的「三金」大滿貫得主。"},{"title":"活動資訊與旗山車站","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山車站 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山车站","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山車站 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"音樂風格與演藝里程碑","href":"index.html#a2","words":"音樂 音乐 風格 演藝 里程碑 魚仔 鱼仔 He-R 刻在我心底的名字 早安晨之美 早安，晨之美 花甲男孩轉大人 演唱會 小巨蛋 吉他","body":"音樂風格與演藝里程碑 自出道以來，盧廣仲創作出《早安，晨之美！》、《魚仔》、《刻在我心底的名字》等無數膾炙人口的經典神曲，並多次登上台北小巨蛋及舉辦世界巡迴演唱會。除了在樂壇擁有亮眼成績，他在戲劇領域（如《花甲男孩轉大人》）的細膩演技同樣獲得高度肯定。無論是用一把木吉他自彈自唱，還是帶動全場大合唱，他總能用最純粹的音樂力量療癒每位聽眾。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 魚仔 鱼仔 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【魚仔 He-R】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"漫步河口湖畔，欣賞富士山與櫻花交織的美麗風景 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"探索富士山周邊秘境，欣賞櫻花與雪山交織的夢幻美景。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
     var form = document.getElementById("site-search-form");
     var input = document.getElementById("site-search-input");
     var panel = document.getElementById("site-search-results");
@@ -289,6 +311,67 @@
     });
   },{threshold:0.12});
   document.querySelectorAll(".shop-feature, .shop-product").forEach(function(el){observer.observe(el);});
+}());
+</script>
+<a id="site-back-top" href="#site-top" aria-label="返回頂部" title="返回頂部" hidden>↑</a>
+<script id="course-ui-behavior">
+(function () {
+    var topButton = document.getElementById("site-back-top");
+    var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
+    function updateTop() { topButton.hidden = window.scrollY < 300; }
+    window.addEventListener("scroll", updateTop, {passive:true});
+    updateTop();
+    topButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.scrollTo({top:0, behavior:motion.matches ? "auto" : "smooth"});
+    });
+    if (!motion.matches && "IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("course-reveal-now");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {threshold:.08});
+        document.querySelectorAll(".course-reveal").forEach(function (element) {
+            if (element.getBoundingClientRect().top > window.innerHeight) observer.observe(element);
+        });
+    }
+    var carousel = document.getElementById("carouselExampleControls");
+    if (carousel && window.bootstrap && window.bootstrap.Carousel && motion.matches) {
+        window.bootstrap.Carousel.getOrCreateInstance(carousel).pause();
+    }
+}());
+</script>
+<dialog id="trip-dialog" aria-labelledby="trip-dialog-title">
+  <div class="trip-dialog-heading"><h2 id="trip-dialog-title">行程預約資訊</h2><button type="button" class="trip-close" aria-label="關閉視窗">×</button></div>
+  <h3 id="trip-name"></h3>
+  <p id="trip-duration"></p>
+  <p class="trip-price" id="trip-price"></p>
+  <p class="trip-note">此為網頁設計課程的互動展示，非實際預約或交易。</p>
+  <a class="trip-contact" href="contact.html#contact-info">前往聯絡頁面</a>
+</dialog>
+<script id="course-booking-behavior">
+(function(){
+  var dialog=document.getElementById("trip-dialog");
+  if(!dialog) return;
+  var opener=null;
+  var closeButton=dialog.querySelector(".trip-close");
+  document.querySelectorAll(".shop-book").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".shop-product");
+      document.getElementById("trip-name").textContent=card.querySelector("h4").textContent;
+      document.getElementById("trip-duration").textContent=card.querySelector(".shop-duration").textContent;
+      document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
+      opener=btn;
+      if(typeof dialog.showModal==="function") { dialog.showModal(); closeButton.focus(); }
+      else { window.alert(document.getElementById("trip-name").textContent+"\n"+document.getElementById("trip-duration").textContent+"\n"+document.getElementById("trip-price").textContent+"\n此為課程展示，非實際交易。"); }
+    });
+  });
+  closeButton.addEventListener("click",function(){if(dialog.open) dialog.close();});
+  dialog.addEventListener("close",function(){if(opener) opener.focus();});
+  dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 }());
 </script>
 </body>
