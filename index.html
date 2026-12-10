@@ -15,7 +15,7 @@
     
     <style>
     .music-video-stage { position:relative; overflow:hidden; border-radius:8px; background:#202020; }
-    .music-video-stage iframe { display:block; width:100%; height:auto; aspect-ratio:16/9; min-height:200px; border:0; background:#202020; }
+    .music-video-stage video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#202020; }
     .music-video-cover { position:absolute; z-index:2; inset:0 0 18%; width:100%; margin:0; border:0; border-radius:8px 8px 0 0; padding:14px 18px; background:linear-gradient(90deg,rgba(20,25,24,.88),rgba(20,25,24,.24)),url('4b/images.jpg') center 40%/cover no-repeat; color:#fff; text-align:left; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; font-family:inherit; }
     .music-video-cover[hidden] { display:none!important; }
     .music-video-cover:focus-visible { outline:3px solid #ffc107; outline-offset:-4px; }
@@ -136,17 +136,17 @@
                     </ol>
                 </div>
                 <div class="col-md-6">
-                    <figure class="mb-0">
+                    <figure class="mb-0" id="golden-hits">
                     <div class="music-video-stage">
-                        <iframe id="site-feature-video" src="https://www.youtube.com/embed/tdjz3f_zOFM?playsinline=1" title="金曲37 ID－盧廣仲【最佳華語男歌手獎】" width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="觀看金曲獎介紹影片" hidden>
-                            <span class="cover-kicker">CROWD LU / GOLDEN MELODY</span>
-                            <span class="cover-title">盧廣仲・金曲獎介紹</span>
-                            <span>第37屆金曲獎｜最佳華語男歌手獎</span>
-                            <span class="cover-play">▶ 開啟影片</span>
+                        <video id="site-feature-video" src="video/crowd-lu-hits.mp4" controls playsinline preload="metadata" poster="4b/images.jpg" class="img-fluid" aria-label="盧廣仲經典金曲介紹"></video>
+                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放經典金曲介紹" hidden>
+                            <span class="cover-kicker">CROWD LU / CLASSIC HITS</span>
+                            <span class="cover-title">盧廣仲・經典金曲介紹</span>
+                            <span>魚仔｜刻在我心底的名字｜早安，晨之美！</span>
+                            <span class="cover-play">▶ 點擊播放</span>
                         </button>
                     </div>
-                    <figcaption class="text-center text-muted mt-2" id="site-video-caption">第37屆金曲獎・盧廣仲最佳華語男歌手獎入圍介紹<br>影片來源：GMA 金曲獎官方頻道<br><a href="https://www.youtube.com/watch?v=tdjz3f_zOFM" target="_blank" rel="noopener noreferrer">在 YouTube 觀看官方影片</a></figcaption>
+                    <figcaption class="text-center text-muted mt-2" id="site-video-caption" aria-live="polite">經典金曲介紹｜12 秒・文字介紹短片</figcaption>
                 </figure>    
                 </div>    
             </div>    
@@ -228,12 +228,22 @@
 </script>
     <script>
 (function () {
+    var video = document.getElementById("site-feature-video");
     var cover = document.getElementById("site-video-cover");
-    if (!cover) return;
+    var caption = document.getElementById("site-video-caption");
+    if (!video || !cover || !caption) return;
     cover.hidden = false;
+    video.addEventListener("play", function () { cover.hidden = true; });
+    video.addEventListener("error", function () {
+        cover.hidden = true;
+        caption.textContent = "影片暫時無法播放，請稍後重試。";
+    });
     cover.addEventListener("click", function () {
         cover.hidden = true;
-        document.getElementById("site-feature-video").focus();
+        var result = video.play();
+        if (result && typeof result.catch === "function") {
+            result.catch(function () { caption.textContent = "請使用播放器的播放按鈕重試。"; });
+        }
     });
 }());
 </script>
