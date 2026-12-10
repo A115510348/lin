@@ -513,7 +513,7 @@ body { background:#fff; }
     btn.addEventListener("click",function(){
       var card=btn.closest(".shop-product");
       stopFireworks();
-      currentEgg=eggs[card.id]||null;
+      currentEgg=card.id==="fuji-trip-1"?null:(eggs[card.id]||null);
       eggButton.hidden=!currentEgg;
       eggButton.setAttribute("aria-expanded","false");
       eggLabel.textContent=currentEgg?currentEgg.label:"旅程小彩蛋";
