@@ -97,6 +97,33 @@ body { animation:page-appear .35s ease-out; }
   .shop-products .shop-product { margin:0 auto 24px; }
 }
 </style>
+<style id="shop-reference-layout">
+body { background:#fff; }
+.shop-features { padding-top:0; padding-bottom:24px; }
+.shop-features .shop-feature { background:transparent; border:0; border-radius:0; box-shadow:none; padding:10px 12px 16px; }
+.shop-features h2 { font-size:clamp(1.35rem,2.5vw,1.85rem); letter-spacing:0; margin-bottom:8px; }
+.shop-features p { color:#555; line-height:1.6; }
+.shop-slogan { border-radius:0; background:#dc3545!important; min-height:72px; padding:18px 12px; }
+.shop-slogan h3 { font-weight:600; letter-spacing:0; }
+.shop-products { padding-top:28px; }
+.shop-products h1 { color:#28a745!important; font-size:clamp(1.7rem,3vw,2.2rem); letter-spacing:0; margin-bottom:20px; }
+.shop-products h1::before { content:none; display:none; }
+.shop-products .shop-product { background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+.shop-products .shop-photo { background:transparent; width:90%; margin:0 auto; object-fit:contain; border-radius:0; }
+.shop-products .shop-details { padding:12px 8px; }
+.shop-products .shop-kicker { display:none; }
+.shop-products h4 { font-size:1.25rem; letter-spacing:0; }
+.shop-products .shop-action { border:0; padding-top:10px; }
+@media(min-width:768px) {
+  .shop-features .shop-feature { width:33.333333%; max-width:none; margin:0; }
+  .shop-slogan { width:calc(100% - 24px); max-width:1296px; }
+  .shop-products .shop-product { max-width:none; }
+  .shop-products .shop-photo { aspect-ratio:4/3; }
+}
+@media(max-width:767.98px) {
+  .shop-products .shop-photo { max-height:320px; }
+}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
