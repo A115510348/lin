@@ -107,6 +107,17 @@ body { background:#f7f5ef; }
 .navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:hover,.navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:focus { background:#eadcb4; color:#503d20; }
 @media(prefers-reduced-motion:reduce) { .navbar.bg789 .dropdown-menu .dropdown-item { transition:none; } }
 </style>
+<style id="carousel-edge-gradient">
+#carouselExampleControls .carousel-control-prev,
+#carouselExampleControls .carousel-control-next { width:14%; opacity:1; z-index:2; transition:background .2s ease; }
+#carouselExampleControls .carousel-control-prev { background:linear-gradient(90deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.22) 52%,rgba(255,255,255,0) 100%); }
+#carouselExampleControls .carousel-control-next { background:linear-gradient(270deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.22) 52%,rgba(255,255,255,0) 100%); }
+#carouselExampleControls .carousel-control-prev:hover,#carouselExampleControls .carousel-control-prev:focus-visible { background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(255,255,255,.3) 52%,transparent); }
+#carouselExampleControls .carousel-control-next:hover,#carouselExampleControls .carousel-control-next:focus-visible { background:linear-gradient(270deg,rgba(255,255,255,.65),rgba(255,255,255,.3) 52%,transparent); }
+#carouselExampleControls .carousel-control-prev-icon,#carouselExampleControls .carousel-control-next-icon { filter:drop-shadow(0 1px 3px #0008); }
+@media(max-width:767.98px){#carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {width:12%;}}
+@media(prefers-reduced-motion:reduce){#carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {transition:none;}}
+</style>
 </head>
     <body id="site-top">
         <header class="container">
