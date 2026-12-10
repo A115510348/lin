@@ -149,6 +149,17 @@ body { background:#fff; }
 #trip-dialog .sakura-fireworks { display:block; width:100%; height:146px; margin-top:10px; border-radius:10px; background:#29243e; pointer-events:none; }
 #trip-dialog .sakura-fireworks[hidden] { display:none!important; }
 </style>
+<style id="booking-cta-polish">
+.shop-products .shop-book { position:relative; isolation:isolate; overflow:hidden; gap:9px; border:1px solid #b84b66; border-radius:999px; background:linear-gradient(115deg,#c24b68,#a73554); color:#fff; box-shadow:0 4px 12px #a7355433; cursor:pointer; transition:transform .22s,box-shadow .22s,background .22s; }
+.shop-products .shop-book::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 20%,#ffffff38 48%,transparent 75%); transform:translateX(-110%); transition:transform .65s ease; }
+.shop-products .shop-book:hover,.shop-products .shop-book:focus-visible { background:linear-gradient(115deg,#ce5572,#a73554); border-color:#a73554; color:white; transform:translateY(-3px); box-shadow:0 7px 18px #a7355444; }
+.shop-products .shop-book:hover::before { transform:translateX(110%); }
+.shop-products .shop-book .book-arrow { font-size:1.15em; line-height:1; transition:transform .22s; }
+.shop-products .shop-book:hover .book-arrow { transform:translateX(3px); }
+.shop-products .shop-book:active { transform:translateY(0); }
+.shop-products .shop-book:focus-visible { outline:2px solid #a73554; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce){.shop-products .shop-book,.shop-products .shop-book::before,.shop-products .shop-book .book-arrow{transition:none;}.shop-products .shop-book:hover{transform:none;}}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -237,7 +248,7 @@ body { background:#fff; }
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 1600</del></p><h5 class="text-danger"><strong>NT$ 1200</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog">立即預約</button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><span>立即預約</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
@@ -261,7 +272,7 @@ body { background:#fff; }
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog">立即預約</button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><span>立即預約</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
@@ -285,7 +296,7 @@ body { background:#fff; }
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog">立即預約</button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><span>立即預約</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
