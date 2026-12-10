@@ -81,6 +81,22 @@ body { animation:page-appear .35s ease-out; }
 #trip-dialog .trip-close { border:0; background:transparent; color:#263c32; font-size:1.6rem; line-height:1; padding:8px; cursor:pointer; }
 .shop-product:target { outline:2px solid #66866d; outline-offset:4px; }
 </style>
+<style id="shop-original-grid">
+/* Restore the original three-column desktop arrangement. */
+@media(min-width:768px) {
+  .shop-features > .row { --bs-gutter-x:1.5rem; row-gap:0; }
+  .shop-features .shop-feature { width:calc(33.333333% - 16px); max-width:none; margin:0 8px 12px; padding:20px 14px; }
+  .shop-slogan { max-width:none; width:100%; }
+  .shop-products .shop-product { max-width:none; margin:0 0 28px; }
+  .shop-products .shop-photo { aspect-ratio:4/3; object-fit:contain; background:#f4f2ee; }
+  .shop-products .shop-details { flex:1; display:flex; flex-direction:column; padding:18px; }
+  .shop-products .shop-action { margin-top:auto; padding-top:18px; }
+}
+@media(max-width:767.98px) {
+  .shop-features .shop-feature { width:calc(100% - 24px); }
+  .shop-products .shop-product { margin:0 auto 24px; }
+}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -124,15 +140,15 @@ body { animation:page-appear .35s ease-out; }
 <!-- 特色/開始 -->
 <section class="container shop-features">
 	<div class="row">
-		<div class="col-12 text-center shop-feature">
+		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-danger"><strong>絕美風景</strong></h2>
 			<p>透過精選的賞景路線，欣賞富士山壯麗的自然景觀，感受日本四季不同的美麗風情。</p>
 		</div>
-		<div class="col-12 text-center shop-feature">
+		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-warning">深度體驗</h2>
 			<p>	走訪富士山周邊的人氣景點，體驗當地文化與自然美景，留下難忘的旅行回憶。</p>
 		</div>
-		<div class="col-12 text-center shop-feature">
+		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-success">旅遊推薦</h2>
 			<p>分享富士山周邊熱門景點與特色行程，讓旅客輕鬆掌握最佳的賞景方式。</p>
 		</div>
@@ -153,7 +169,7 @@ body { animation:page-appear .35s ease-out; }
 		</div>
 		<!-- 標題/結束 -->
 		<!-- 課程1/開始 -->
-		<div class="col-12">
+		<div class="col-md-4 d-flex">
 			<div class="shop-product" id="fuji-trip-1">
 				<div>
 					<img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo">
@@ -175,7 +191,7 @@ body { animation:page-appear .35s ease-out; }
 		</div>
 		<!-- 課程1/結束 -->
 		<!-- 課程2/開始 -->
-		<div class="col-12">
+		<div class="col-md-4 d-flex">
 			<div class="shop-product" id="fuji-trip-2">
 				<div>
 					<img src="images/fuji2.jpg" alt="新倉山五重塔之旅" class="img-fluid shop-photo">
@@ -199,7 +215,7 @@ body { animation:page-appear .35s ease-out; }
 		</div>
 		<!-- 課程2/結束 -->
 		<!-- 課程3/開始 -->
-		<div class="col-12">
+		<div class="col-md-4 d-flex">
 			<div class="shop-product" id="fuji-trip-3">
 				<div>
 					<img src="images/fuji3_crop.jpg" alt="富士山櫻花秘境之旅" class="img-fluid shop-photo">
