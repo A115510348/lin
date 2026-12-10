@@ -23,8 +23,35 @@
     .music-video-cover .cover-title { font-size:clamp(21px,3vw,32px); font-weight:750; line-height:1.25; text-shadow:0 2px 5px #000; }
     .music-video-cover .cover-play { font-size:14px; font-weight:600; padding:4px 12px; border:1px solid #ffffff99; border-radius:999px; background:#0005; margin-top:7px; }
     </style>
+    <style id="course-ui-enhancements">
+    .navbar.bg789 .navbar-nav .nav-link { border-radius:5px; transition:background-color .2s ease,color .2s ease; }
+    .navbar.bg789 .navbar-nav .nav-link.active { color:#253b25; font-weight:700; background:rgba(255,255,255,.35); box-shadow:inset 0 -2px #68784b; }
+    .navbar.bg789 .navbar-nav .nav-link:hover { background:rgba(255,255,255,.26); }
+    .navbar.bg789 a:focus-visible, .navbar.bg789 button:focus-visible, #site-back-top:focus-visible, #carouselExampleControls button:focus-visible { outline:2px solid #344c30; outline-offset:2px; }
+    #site-back-top { position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:1030; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #899465; border-radius:50%; background:#d6dab9; color:#293b25; box-shadow:0 3px 12px rgba(0,0,0,.16); text-decoration:none; font-size:22px; line-height:1; font-weight:700; }
+    #site-back-top[hidden] { display:none!important; }
+    #site-back-top:hover { background:#c2c99e; }
+    @keyframes course-fade-up { from { opacity:.4; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .course-reveal-now { animation:course-fade-up .48s ease-out both; }
+    @media(max-width:991.98px) { .navbar .navbar-nav-scroll { max-height:none; overflow:visible; } .navbar .dropdown-item { white-space:normal; } }
+    @media(max-width:575.98px) { #site-search-input { min-width:0; } #site-search-form { gap:4px; } #site-search-form .btn { flex-shrink:0; } #site-back-top { right:12px; } }
+    @media(prefers-reduced-motion:reduce) { .course-reveal-now { animation:none!important; } .navbar.bg789 .nav-link { transition:none; } }
+    </style><style id="course-carousel-enhancements">
+    #carouselExampleControls { background:#e4e5d3; overflow:hidden; }
+    #carouselExampleControls .carousel-item { padding:0; }
+    #carouselExampleControls .carousel-item img { display:block; width:100%; height:clamp(220px,52vw,500px); object-fit:contain; object-position:center; }
+    #carouselExampleControls .carousel-indicators { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:8px; }
+    #carouselExampleControls .carousel-indicators [data-bs-target] { width:24px; height:24px; border:0; padding:0; margin:0; background:transparent; opacity:1; display:grid; place-items:center; }
+    #carouselExampleControls .carousel-indicators [data-bs-target]::after { content:""; display:block; width:9px; height:9px; border:1px solid #fff; border-radius:50%; background:#68784b; box-shadow:0 1px 4px #0005; }
+    #carouselExampleControls .carousel-indicators .active::after { background:#fff; border-color:#68784b; }
+    #carouselExampleControls .carousel-control-prev-icon,#carouselExampleControls .carousel-control-next-icon { width:32px; height:32px; background-size:18px; background-color:#253b25aa; border-radius:50%; }
+    #carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next { opacity:1; width:13%; }
+    #carouselExampleControls .visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+    @media(max-width:575.98px) { #carouselExampleControls .carousel-item img { height:clamp(210px,72vw,340px); } }
+    @media(prefers-reduced-motion:reduce) { #carouselExampleControls .carousel-item { transition:none!important; } }
+    </style>
     </head>
-    <body>
+    <body id="site-top">
         <header class="container">
         <nav class="navbar navbar-expand-lg navbar-light bg789">
             <div class="container-fluid">
@@ -35,14 +62,14 @@
             <div class="collapse navbar-collapse" id="navbarScroll">
                 <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">首頁</a>
+                        <a class="nav-link dropdown-toggle active" aria-current="page" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">首頁</a>
                         <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
                             <li><a class="dropdown-item" href="#a1">個人簡介與特色</a></li>
                             <li><a class="dropdown-item" href="#a2">音樂風格與演藝里程碑</a></li>                        
                         </ul>
                     </li>
                     <li class="nav-item">
-                  <a class="nav-link active" aria-current="page" href="index2.html" target="_blank">周邊商品</a>
+                  <a class="nav-link" href="index2.html" target="_blank">周邊商品</a>
             </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">聯絡小隊員俱樂部</a>
@@ -59,7 +86,12 @@
             <p id="site-search-status" role="status" class="mb-2"></p>
             <ul id="site-search-list" class="list-unstyled mb-0"></ul>
         </div>
-        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+        <div id="carouselExampleControls" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5500" aria-label="盧廣仲照片輪播">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第1張照片"></button>
+                <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="1" aria-label="第2張照片"></button>
+                <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="2" aria-label="第3張照片"></button>
+            </div>
             <div class="carousel-inner">
                 <div class="carousel-item active">
                     <img src="4b/images%20(2).jpg" class="d-block w-100" alt="Crowd Lu Banner 1">
@@ -83,7 +115,7 @@
         </header>
         <div class="container mt-5 mb-5">
             <div class="row">
-                <div class="col-md-6 abc345">
+                <div class="col-md-6 abc345 course-reveal">
                     <h1 id="a1">盧廣仲 Crowd Lu 個人簡介</h1>
                     <p id="b1">盧廣仲（Crowd Lu），被歌迷親切稱為「小隊長」，是台灣極具代表性的創作歌手與演員。以招牌黑框眼鏡、鍋蓋頭以及充滿正能量的「吃早餐」生活哲學深植人心。他擅長將生活中的日常瑣事轉化為溫暖動人又富有幽默感的旋律，憑藉極具爆發力的嗓音與真摯的情感，成為史上最年輕集滿金曲獎、金鐘獎與金馬獎的「三金」大滿貫得主。</p>
                 </div>
@@ -116,7 +148,7 @@
             </div>    
         </div> 
         <div class="container">
-            <div class="row cde567">
+            <div class="row cde567 course-reveal">
                 <div class="col-md-6">  
                     <h2 id="a2">音樂風格與演藝里程碑</h2>
                     <p class="b2">自出道以來，盧廣仲創作出《早安，晨之美！》、《魚仔》、《刻在我心底的名字》等無數膾炙人口的經典神曲，並多次登上台北小巨蛋及舉辦世界巡迴演唱會。除了在樂壇擁有亮眼成績，他在戲劇領域（如《花甲男孩轉大人》）的細膩演技同樣獲得高度肯定。無論是用一把木吉他自彈自唱，還是帶動全場大合唱，他總能用最純粹的音樂力量療癒每位聽眾。</p>
@@ -129,14 +161,14 @@
         <div class="container mt-5 mb-5">
             <div class="row">
                 <div class="col-md-6">
-                    <ol id="music-videos">
+                    <ol id="music-videos" class="course-reveal">
                         <li><a href="https://www.youtube.com/watch?v=ybfWYpYhTQQ" target="_blank" rel="noopener noreferrer">盧廣仲 Crowd Lu【魚仔 He-R】Official Music Video</a></li>
                         <li><a href="https://www.youtube.com/watch?v=m78lJuzftcc" target="_blank" rel="noopener noreferrer">盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video</a></li>
                         <li><a href="https://www.youtube.com/watch?v=jAlWCr5cIjE" target="_blank" rel="noopener noreferrer">盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video</a></li>
                     </ol>
                 </div>
                 <div class="col-md-6">
-                    <figure class="mb-0" id="golden-hits">
+                    <figure class="mb-0 course-reveal" id="golden-hits">
                     <div class="music-video-stage">
                         <iframe id="site-feature-video" src="https://www.youtube.com/embed/my7a9odHP3k?playsinline=1&amp;end=15" title="盧廣仲金曲獎短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
                         <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放金曲短片" hidden>
@@ -237,6 +269,37 @@
         player.src = "https://www.youtube.com/embed/my7a9odHP3k?playsinline=1&end=15&autoplay=1";
         player.focus();
     });
+}());
+</script>
+    <a id="site-back-top" href="#site-top" aria-label="返回頂部" title="返回頂部" hidden>↑</a>
+    <script id="course-ui-behavior">
+(function () {
+    var topButton = document.getElementById("site-back-top");
+    var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
+    function updateTop() { topButton.hidden = window.scrollY < 300; }
+    window.addEventListener("scroll", updateTop, {passive:true});
+    updateTop();
+    topButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.scrollTo({top:0, behavior:motion.matches ? "auto" : "smooth"});
+    });
+    if (!motion.matches && "IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("course-reveal-now");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {threshold:.08});
+        document.querySelectorAll(".course-reveal").forEach(function (element) {
+            if (element.getBoundingClientRect().top > window.innerHeight) observer.observe(element);
+        });
+    }
+    var carousel = document.getElementById("carouselExampleControls");
+    if (carousel && window.bootstrap && window.bootstrap.Carousel && motion.matches) {
+        window.bootstrap.Carousel.getOrCreateInstance(carousel).pause();
+    }
 }());
 </script>
     </body>
