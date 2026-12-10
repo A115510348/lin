@@ -26,22 +26,39 @@
     @media(max-width:991.98px) { .navbar .navbar-nav-scroll { max-height:none; overflow:visible; } .navbar .dropdown-item { white-space:normal; } }
     @media(max-width:575.98px) { #site-search-input { min-width:0; } #site-search-form { gap:4px; } #site-search-form .btn { flex-shrink:0; } #site-back-top { right:12px; } }
     @media(prefers-reduced-motion:reduce) { .course-reveal-now { animation:none!important; } .navbar.bg789 .nav-link { transition:none; } }
-    </style><style>
-    .shop-header { margin-bottom: 1.75rem; }
-    .shop-header .shop-banner { display:block; width:100%; height:auto; }
-    .shop-features { padding-top:1rem; padding-bottom:1rem; }
-    .shop-features h2 { font-size:clamp(1.4rem,2.6vw,2rem); }
-    .shop-features .shop-feature { max-width:760px; margin:0 auto 1.25rem; }
-    .shop-slogan { min-height:80px; height:auto; padding:16px; text-align:center; }
-    .shop-slogan h3 { margin:0; }
-    .shop-products { padding-top:1.5rem; }
-    .shop-products .shop-product { display:flex; flex-direction:column; width:100%; max-width:760px; margin:0 auto; padding:1.5rem 0 2rem; border-bottom:1px solid #dedede; }
-    .shop-products .shop-photo { width:100%; height:auto; max-width:760px; object-fit:contain; display:block; margin:0 auto 1rem; }
-    .shop-products h4 { font-size:1.25rem; margin:.5rem 0; }
-    .shop-products .shop-description { line-height:1.7; }
-    .shop-products .shop-price { padding-top:10px; }
-    .shop-products .shop-price p { margin:0; color:#6c757d; }
-    .shop-products .shop-book { align-self:flex-start; margin-top:10px; }
+    </style><style id="fuji-editorial-style">
+    body { background:#f7f5ef; color:#263c32; }
+    .shop-header { margin-bottom:2rem; }
+    .shop-header .shop-banner { display:block; width:100%; height:auto; border-radius:0 0 18px 18px; }
+    .shop-features { padding-top:.25rem; padding-bottom:1.25rem; }
+    .shop-features .shop-feature { max-width:760px; margin:0 auto 12px; padding:20px 22px; background:#fffdf8; border:1px solid #e5e1d7; border-radius:14px; }
+    .shop-features h2 { color:#415d49!important; font-size:clamp(1.25rem,2.5vw,1.6rem); font-weight:700; letter-spacing:.12em; margin-bottom:.65rem; }
+    .shop-features p { color:#56625a; line-height:1.8; margin:0; }
+    .shop-slogan { min-height:88px; height:auto; padding:24px 16px; text-align:center; background:#49634f!important; border-radius:14px; max-width:760px; width:calc(100% - 24px); }
+    .shop-slogan h3 { margin:0; font-size:clamp(1.15rem,2.5vw,1.5rem); font-weight:500; letter-spacing:.06em; line-height:1.65; }
+    .shop-products { padding-top:2.5rem; padding-bottom:1rem; }
+    .shop-products h1 { color:#304a39!important; font-size:clamp(1.7rem,4vw,2.3rem); font-weight:700; letter-spacing:.08em; margin-bottom:1.6rem; }
+    .shop-products h1::before { content:"JAPAN · MOUNT FUJI"; display:block; font-size:.73rem; color:#687b68; letter-spacing:.22em; font-weight:600; margin-bottom:.75rem; }
+    .shop-products .shop-product { display:flex; flex-direction:column; width:100%; max-width:760px; margin:0 auto 28px; background:#fff; border:1px solid #e6e3db; border-radius:20px; overflow:hidden; box-shadow:0 8px 28px rgba(42,58,45,.075); }
+    .shop-products .shop-photo { width:100%; height:auto; max-width:100%; object-fit:contain; display:block; margin:0; }
+    .shop-products .shop-details { padding:clamp(18px,4vw,30px); }
+    .shop-products .shop-kicker { color:#6b7b68; font-size:.72rem; font-weight:600; letter-spacing:.16em; margin:0 0 9px; }
+    .shop-products h4 { color:#263c32; font-size:clamp(1.25rem,3vw,1.7rem); font-weight:700; line-height:1.45; margin:0 0 .6rem; }
+    .shop-products .shop-description { color:#4f5c53!important; line-height:1.8; margin:.5rem 0 1rem!important; }
+    .shop-products .shop-guide { color:#576b59!important; font-size:.9rem; line-height:1.8; }
+    .shop-products .shop-duration { display:inline-flex; align-items:center; gap:7px; font-size:.9rem; color:#56625a; margin-top:8px; }
+    .shop-products .shop-duration::before { content:""; width:14px; height:14px; border:1.5px solid currentColor; border-radius:50%; background:linear-gradient(currentColor,currentColor) 50% 24%/1px 5px no-repeat,linear-gradient(currentColor,currentColor) 65% 54%/4px 1px no-repeat; flex-shrink:0; }
+    .shop-products .shop-action { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:20px; padding-top:18px; border-top:1px solid #e7e7df; }
+    .shop-products .shop-price { padding:0; }
+    .shop-products .shop-price p { margin:0 0 2px; color:#72766f; font-size:.85rem; }
+    .shop-products .shop-price h5 { color:#a4393f!important; font-size:clamp(1.5rem,4vw,2rem); margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+    .shop-products .shop-book { display:inline-flex; align-items:center; justify-content:center; padding:12px 22px; margin:0; min-height:46px; border:1px solid #49634f; border-radius:10px; color:#fff; background:#49634f; font-size:1rem; font-weight:600; transition:background-color .2s ease; }
+    .shop-products .shop-book:hover,.shop-products .shop-book:focus-visible { background:#354b3b; border-color:#354b3b; color:#fff; }
+    .shop-products .shop-book:focus-visible { outline:2px solid #354b3b; outline-offset:3px; }
+    @keyframes shop-fade-in { from { opacity:.35; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    .shop-enter { animation:shop-fade-in .55s ease-out both; }
+    @media(max-width:480px) { .shop-features .shop-feature { max-width:calc(100% - 24px); } .shop-products .shop-product { border-radius:15px; margin-bottom:20px; } .shop-products .shop-action { gap:10px; } .shop-products .shop-book { padding:10px 16px; } }
+    @media(prefers-reduced-motion:reduce) { .shop-enter { animation:none!important; } .shop-products .shop-book { transition:none; } }
 </style>
 </head>
 <body>
@@ -120,22 +137,19 @@
 				<div>
 					<img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo">
 				</div>
-				<div>
-				</div>
+<div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 01</p>
 				<h4>河口湖櫻花賞景之旅</h4>
 				<div class="text-info shop-description mt-2 mb-2">漫步河口湖畔，欣賞富士山與櫻花交織的美麗風景</div>
 				<div>
-					<span class="text-danger">導覽：富士山旅遊團隊</span>
+					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
 				<div>
-					<span>行程時間：4 小時</span>
+					<span class="shop-duration">行程時間：4 小時</span>
 				</div>
-				<div class="shop-price">
+				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 1600</del></p><h5 class="text-danger"><strong>NT$ 1200</strong></h5>
-				</div>
-				<div>
-					<button type="button" class="btn btn-danger btn-lg shop-book">立即預約</button>
-				</div>
+				</div><button type="button" class="btn shop-book">立即預約</button></div>
+</div>
 			</div>
 		</div>
 		<!-- 課程1/結束 -->
@@ -145,22 +159,21 @@
 				<div>
 					<img src="images/fuji2.jpg" alt="新倉山五重塔之旅" class="img-fluid shop-photo">
 				</div>
+<div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 02</p>
 				<div>
 					<h4>新倉山五重塔之旅</h4>
 				</div>
 				<div class="text-info shop-description mt-2 mb-2">登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。</div>
 				<div>
-					<span class="text-danger">導覽：富士山旅遊團隊</span>
+					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
 				<div>
-					<span>行程時間：8 小時</span>
+					<span class="shop-duration">行程時間：8 小時</span>
 				</div>
-				<div class="shop-price">
+				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div>
-				<div>
-					<button type="button" class="btn btn-danger btn-lg shop-book">立即預約</button>
-				</div>
+				</div><button type="button" class="btn shop-book">立即預約</button></div>
+</div>
 			</div>
 		</div>
 		<!-- 課程2/結束 -->
@@ -170,22 +183,21 @@
 				<div>
 					<img src="images/fuji3_crop.jpg" alt="富士山櫻花秘境之旅" class="img-fluid shop-photo">
 				</div>
+<div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 03</p>
 				<div>
 					<h4>富士山櫻花秘境之旅</h4>
 				</div>
 				<div class="text-info shop-description mt-2 mb-2">探索富士山周邊秘境，欣賞櫻花與雪山交織的夢幻美景。</div>
 				<div>
-					<span class="text-danger">導覽：富士山旅遊團隊</span>
+					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
 				<div>
-					<span>行程時間：8 小時</span>
+					<span class="shop-duration">行程時間：8 小時</span>
 				</div>
-				<div class="shop-price">
+				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div>
-				<div>
-					<button type="button" class="btn btn-danger btn-lg shop-book">立即預約</button>
-				</div>
+				</div><button type="button" class="btn shop-book">立即預約</button></div>
+</div>
 			</div>
 		</div>
 		<!-- 課程3/結束 -->
@@ -266,6 +278,17 @@
     input.addEventListener("search", function () {
         if (!input.value.trim()) panel.hidden = true;
     });
+}());
+</script>
+<script id="shop-reveal-behavior">
+(function(){
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add("shop-enter"); observer.unobserve(entry.target); }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll(".shop-feature, .shop-product").forEach(function(el){observer.observe(el);});
 }());
 </script>
 </body>
