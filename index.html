@@ -169,15 +169,15 @@
                 </div>
                 <div class="col-md-6">
                     <figure class="mb-0 course-reveal" id="golden-hits">
-                    <div class="music-video-stage">
-                        <iframe id="site-feature-video" src="https://www.youtube.com/embed/my7a9odHP3k?playsinline=1&amp;end=15" title="盧廣仲金曲獎短片" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
-                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放金曲短片" hidden>
+                    <div class="music-video-stage" id="golden-video-stage">
+                        <div id="site-feature-video" style="display:block;width:100%;aspect-ratio:16/9;background:#202020;"></div>
+                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放魚仔演唱會短片">
                             <span class="cover-kicker">CROWD LU</span>
-                            <span class="cover-title">金曲短片</span>
-                            <span class="cover-play">▶ 播放</span>
+                            <span class="cover-title">魚仔・LIVE</span>
+                            <span class="cover-play" id="site-video-play-label">▶ 播放</span>
                         </button>
                     </div>
-                    <figcaption class="text-center text-muted mt-2" id="site-video-caption"><a href="https://www.youtube.com/watch?v=my7a9odHP3k" target="_blank" rel="noopener noreferrer">金曲獎官方影片</a></figcaption>
+                    <figcaption class="text-center text-muted mt-2" id="site-video-caption"><a href="https://www.youtube.com/watch?v=GrttJga0uQo" target="_blank" rel="noopener noreferrer">官方影片</a></figcaption>
                 </figure>    
                 </div>    
             </div>    
@@ -259,16 +259,68 @@
 </script>
     <script>
 (function () {
-    var player = document.getElementById("site-feature-video");
     var cover = document.getElementById("site-video-cover");
-    if (!player || !cover) return;
-    cover.hidden = false;
+    var label = document.getElementById("site-video-play-label");
+    var stage = document.getElementById("golden-video-stage");
+    if (!cover || !label || !stage) return;
+    var watchUrl = "https://www.youtube.com/watch?v=GrttJga0uQo";
+    var player, ready = false, failed = false, pending = false, timer;
+    function fallback() {
+        clearTimeout(timer);
+        failed = true;
+        pending = false;
+        cover.hidden = false;
+        label.textContent = "▶ YouTube 觀看";
+        cover.setAttribute("aria-label", "在 YouTube 觀看官方影片");
+        var frame = stage.querySelector("iframe");
+        if (frame) frame.style.visibility = "hidden";
+    }
+    function start() {
+        if (!ready || failed || !player) return;
+        pending = true;
+        label.textContent = "載入中…";
+        clearTimeout(timer);
+        timer = setTimeout(fallback, 10000);
+        try { player.playVideo(); } catch (e) { fallback(); }
+    }
     cover.addEventListener("click", function () {
-        cover.hidden = true;
-        player.loading = "eager";
-        player.src = "https://www.youtube.com/embed/my7a9odHP3k?playsinline=1&end=15&autoplay=1";
-        player.focus();
+        if (failed) { window.open(watchUrl, "_blank", "noopener,noreferrer"); return; }
+        pending = true;
+        if (ready) start();
+        else { label.textContent = "載入中…"; clearTimeout(timer); timer = setTimeout(fallback, 10000); }
     });
+    function init() {
+        if (player || failed) return;
+        player = new YT.Player("site-feature-video", {
+            width:"100%", height:"100%", videoId:"GrttJga0uQo",
+            playerVars:{playsinline:1, end:15, rel:0, origin:window.location.origin},
+            events:{
+                onReady:function(e) {
+                    ready = true;
+                    var frame = e.target.getIframe();
+                    frame.style.cssText = "display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;";
+                    frame.title = "盧廣仲 魚仔 官方現場影片";
+                    if (pending) start();
+                },
+                onStateChange:function(e) {
+                    if (e.data === YT.PlayerState.PLAYING && !failed) {
+                        clearTimeout(timer); pending = false; cover.hidden = true;
+                    }
+                },
+                onError:fallback,
+                onAutoplayBlocked:fallback
+            }
+        });
+    }
+    if (window.YT && window.YT.Player) init();
+    else {
+        var prior = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () { if (typeof prior === "function") prior(); init(); };
+        var api = document.createElement("script");
+        api.src = "https://www.youtube.com/iframe_api";
+        api.onerror = fallback;
+        document.head.appendChild(api);
+    }
 }());
 </script>
     <a id="site-back-top" href="#site-top" aria-label="返回頂部" title="返回頂部" hidden>↑</a>
