@@ -166,7 +166,7 @@
     <script>
 (function () {
     "use strict";
-    var entries = [{"title":"個人簡介與特色","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 三金 金曲 金鐘 金馬 黑框眼鏡"},{"title":"活動資訊與旗山車站","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山車站 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山车站"},{"title":"音樂風格與演藝里程碑","href":"index.html#a2","words":"音樂 音乐 風格 演藝 里程碑 魚仔 鱼仔 He-R 刻在我心底的名字 早安晨之美 早安，晨之美 花甲男孩轉大人 演唱會 小巨蛋 吉他"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 魚仔 鱼仔 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐"},{"title":"聯絡小隊員俱樂部","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱"}];
+    var entries = [{"title":"個人簡介與特色","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 三金 金曲 金鐘 金馬 黑框眼鏡","body":"盧廣仲 Crowd Lu 個人簡介 盧廣仲（Crowd Lu），被歌迷親切稱為「小隊長」，是台灣極具代表性的創作歌手與演員。以招牌黑框眼鏡、鍋蓋頭以及充滿正能量的「吃早餐」生活哲學深植人心。他擅長將生活中的日常瑣事轉化為溫暖動人又富有幽默感的旋律，憑藉極具爆發力的嗓音與真摯的情感，成為史上最年輕集滿金曲獎、金鐘獎與金馬獎的「三金」大滿貫得主。"},{"title":"活動資訊與旗山車站","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山車站 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山车站","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山車站 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"音樂風格與演藝里程碑","href":"index.html#a2","words":"音樂 音乐 風格 演藝 里程碑 魚仔 鱼仔 He-R 刻在我心底的名字 早安晨之美 早安，晨之美 花甲男孩轉大人 演唱會 小巨蛋 吉他","body":"音樂風格與演藝里程碑 自出道以來，盧廣仲創作出《早安，晨之美！》、《魚仔》、《刻在我心底的名字》等無數膾炙人口的經典神曲，並多次登上台北小巨蛋及舉辦世界巡迴演唱會。除了在樂壇擁有亮眼成績，他在戲劇領域（如《花甲男孩轉大人》）的細膩演技同樣獲得高度肯定。無論是用一把木吉他自彈自唱，還是帶動全場大合唱，他總能用最純粹的音樂力量療癒每位聽眾。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 魚仔 鱼仔 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【魚仔 He-R】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡小隊員俱樂部","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"}];
     var form = document.getElementById("site-search-form");
     var input = document.getElementById("site-search-input");
     var panel = document.getElementById("site-search-results");
@@ -186,7 +186,7 @@
             return;
         }
         var matches = entries.filter(function (item) {
-            return normalize(item.title + " " + item.words).indexOf(query) !== -1;
+            return normalize(item.title + " " + item.words + " " + item.body).indexOf(query) !== -1;
         });
         status.textContent = matches.length ? "找到 " + matches.length + " 筆相關內容：" : "找不到相關內容，請試試其他關鍵字。";
         matches.forEach(function (item) {
