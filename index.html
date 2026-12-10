@@ -108,14 +108,18 @@ body { background:#f7f5ef; }
 @media(prefers-reduced-motion:reduce) { .navbar.bg789 .dropdown-menu .dropdown-item { transition:none; } }
 </style>
 <style id="carousel-edge-gradient">
+/* Match the reference's full-height translucent side panels. */
+#carouselExampleControls { border-radius:0; }
 #carouselExampleControls .carousel-control-prev,
-#carouselExampleControls .carousel-control-next { width:14%; opacity:1; z-index:2; transition:background .2s ease; }
-#carouselExampleControls .carousel-control-prev { background:linear-gradient(90deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.22) 52%,rgba(255,255,255,0) 100%); }
-#carouselExampleControls .carousel-control-next { background:linear-gradient(270deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.22) 52%,rgba(255,255,255,0) 100%); }
-#carouselExampleControls .carousel-control-prev:hover,#carouselExampleControls .carousel-control-prev:focus-visible { background:linear-gradient(90deg,rgba(255,255,255,.65),rgba(255,255,255,.3) 52%,transparent); }
-#carouselExampleControls .carousel-control-next:hover,#carouselExampleControls .carousel-control-next:focus-visible { background:linear-gradient(270deg,rgba(255,255,255,.65),rgba(255,255,255,.3) 52%,transparent); }
-#carouselExampleControls .carousel-control-prev-icon,#carouselExampleControls .carousel-control-next-icon { filter:drop-shadow(0 1px 3px #0008); }
-@media(max-width:767.98px){#carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {width:12%;}}
+#carouselExampleControls .carousel-control-next { width:15%; height:100%; background:rgba(255,255,255,.35); opacity:1; z-index:2; border:0; border-radius:0; box-shadow:none; gap:0; transition:background-color .2s ease; }
+#carouselExampleControls .carousel-control-prev:hover,
+#carouselExampleControls .carousel-control-next:hover,
+#carouselExampleControls .carousel-control-prev:focus-visible,
+#carouselExampleControls .carousel-control-next:focus-visible { background:rgba(255,255,255,.48); }
+#carouselExampleControls .carousel-control-prev-icon,
+#carouselExampleControls .carousel-control-next-icon { width:12px; height:18px; opacity:.8; filter:none; }
+#carouselExampleControls .course-carousel-label { display:inline; font-size:clamp(10px,1.2vw,14px); color:rgba(255,255,255,.85); font-weight:400; }
+@media(max-width:767.98px){#carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {width:15%;} #carouselExampleControls .course-carousel-label {display:none;}}
 @media(prefers-reduced-motion:reduce){#carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {transition:none;}}
 </style>
 </head>
