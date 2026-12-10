@@ -38,13 +38,17 @@
                         <a class="nav-link" href="contact.html">聯絡小隊員俱樂部</a>
                     </li>
                 </ul>
-                <form class="d-flex">
-                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <form class="d-flex" id="site-search-form" role="search">
+                    <input class="form-control me-2" id="site-search-input" type="search" placeholder="Search" aria-label="Search">
                     <button class="btn btn-outline-success" type="submit">Search</button>
                 </form>
             </div>
             </div>
         </nav>
+        <div id="site-search-results" class="container my-3 p-3 border rounded bg-white" role="region" aria-label="搜尋結果" hidden>
+            <p id="site-search-status" role="status" class="mb-2"></p>
+            <ul id="site-search-list" class="list-unstyled mb-0"></ul>
+        </div>
         <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
             <div class="carousel-inner">
                 <div class="carousel-item active">
@@ -76,7 +80,7 @@
                 <div class="col-md-6 abc345">
                     <img src="4b/images%20(5).jpg" class="img-fluid" alt="Crowd Lu Profile Photo">
                 </div>    
-                <table class="col-md-6 mt-5">
+                <table id="event-info" class="col-md-6 mt-5">
                     <tr>
                         <th>活動日期</th>
                         <td>2026年12月7日</td>   
@@ -115,7 +119,7 @@
         <div class="container mt-5 mb-5">
             <div class="row">
                 <div class="col-md-6">
-                    <ol>
+                    <ol id="music-videos">
                         <li><a href="https://www.youtube.com/watch?v=ybfWYpYhTQQ" target="_blank" rel="noopener noreferrer">盧廣仲 Crowd Lu【魚仔 He-R】Official Music Video</a></li>
                         <li><a href="https://www.youtube.com/watch?v=m78lJuzftcc" target="_blank" rel="noopener noreferrer">盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video</a></li>
                         <li><a href="https://www.youtube.com/watch?v=jAlWCr5cIjE" target="_blank" rel="noopener noreferrer">盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video</a></li>
@@ -159,5 +163,47 @@
         </div>
       </div>
     </footer>
+    <script>
+(function () {
+    "use strict";
+    var entries = [{"title":"個人簡介與特色","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 三金 金曲 金鐘 金馬 黑框眼鏡"},{"title":"活動資訊與旗山車站","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山車站 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山车站"},{"title":"音樂風格與演藝里程碑","href":"index.html#a2","words":"音樂 音乐 風格 演藝 里程碑 魚仔 鱼仔 He-R 刻在我心底的名字 早安晨之美 早安，晨之美 花甲男孩轉大人 演唱會 小巨蛋 吉他"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 魚仔 鱼仔 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐"},{"title":"聯絡小隊員俱樂部","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱"}];
+    var form = document.getElementById("site-search-form");
+    var input = document.getElementById("site-search-input");
+    var panel = document.getElementById("site-search-results");
+    var status = document.getElementById("site-search-status");
+    var list = document.getElementById("site-search-list");
+    function normalize(value) {
+        return value.toLowerCase().replace(/\s+/g, "");
+    }
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var query = normalize(input.value.trim());
+        list.textContent = "";
+        panel.hidden = false;
+        if (!query) {
+            status.textContent = "請輸入搜尋關鍵字。";
+            input.focus();
+            return;
+        }
+        var matches = entries.filter(function (item) {
+            return normalize(item.title + " " + item.words).indexOf(query) !== -1;
+        });
+        status.textContent = matches.length ? "找到 " + matches.length + " 筆相關內容：" : "找不到相關內容，請試試其他關鍵字。";
+        matches.forEach(function (item) {
+            var li = document.createElement("li");
+            var link = document.createElement("a");
+            li.className = "py-1";
+            link.href = item.href;
+            link.textContent = item.title;
+            li.appendChild(link);
+            list.appendChild(li);
+        });
+        panel.scrollIntoView({block: "nearest"});
+    });
+    input.addEventListener("search", function () {
+        if (!input.value.trim()) panel.hidden = true;
+    });
+}());
+</script>
     </body>
 </html>
