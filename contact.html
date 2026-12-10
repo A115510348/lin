@@ -12,8 +12,22 @@
         <link rel="stylesheet" href="css/bootstrap.min.css">
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.1/dist/umd/popper.min.js" integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
+    <style id="course-ui-enhancements">
+    .navbar.bg789 .navbar-nav .nav-link { border-radius:5px; transition:background-color .2s ease,color .2s ease; }
+    .navbar.bg789 .navbar-nav .nav-link.active { color:#253b25; font-weight:700; background:rgba(255,255,255,.35); box-shadow:inset 0 -2px #68784b; }
+    .navbar.bg789 .navbar-nav .nav-link:hover { background:rgba(255,255,255,.26); }
+    .navbar.bg789 a:focus-visible, .navbar.bg789 button:focus-visible, #site-back-top:focus-visible, #carouselExampleControls button:focus-visible { outline:2px solid #344c30; outline-offset:2px; }
+    #site-back-top { position:fixed; right:16px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:1030; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid #899465; border-radius:50%; background:#d6dab9; color:#293b25; box-shadow:0 3px 12px rgba(0,0,0,.16); text-decoration:none; font-size:22px; line-height:1; font-weight:700; }
+    #site-back-top[hidden] { display:none!important; }
+    #site-back-top:hover { background:#c2c99e; }
+    @keyframes course-fade-up { from { opacity:.4; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .course-reveal-now { animation:course-fade-up .48s ease-out both; }
+    @media(max-width:991.98px) { .navbar .navbar-nav-scroll { max-height:none; overflow:visible; } .navbar .dropdown-item { white-space:normal; } }
+    @media(max-width:575.98px) { #site-search-input { min-width:0; } #site-search-form { gap:4px; } #site-search-form .btn { flex-shrink:0; } #site-back-top { right:12px; } }
+    @media(prefers-reduced-motion:reduce) { .course-reveal-now { animation:none!important; } .navbar.bg789 .nav-link { transition:none; } }
+    </style>
     </head>
-    <body>
+    <body id="site-top">
     <header class="container">    
         <nav class="navbar navbar-expand-lg navbar-light bg789">
             <div class="container-fluid">
@@ -31,10 +45,10 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                  <a class="nav-link active" href="index2.html" target="_blank">周邊商品</a>
+                  <a class="nav-link" href="index2.html" target="_blank">周邊商品</a>
             </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="contact.html" aria-current="page">聯絡小隊員俱樂部</a>
+                        <a class="nav-link active" href="contact.html" aria-current="page">聯絡小隊員俱樂部</a>
                     </li>
                 </ul>
                 <form class="d-flex" id="site-search-form" role="search">
@@ -50,7 +64,7 @@
         </div>
     </header>
         
-    <div class="container text-center">
+    <div class="container text-center course-reveal">
         <div class="row">
             <div class="col-md-12">
                 <h2 id="contact-info">連絡資訊</h2>
@@ -142,6 +156,37 @@
     input.addEventListener("search", function () {
         if (!input.value.trim()) panel.hidden = true;
     });
+}());
+</script>
+    <a id="site-back-top" href="#site-top" aria-label="返回頂部" title="返回頂部" hidden>↑</a>
+    <script id="course-ui-behavior">
+(function () {
+    var topButton = document.getElementById("site-back-top");
+    var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : {matches:false};
+    function updateTop() { topButton.hidden = window.scrollY < 300; }
+    window.addEventListener("scroll", updateTop, {passive:true});
+    updateTop();
+    topButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.scrollTo({top:0, behavior:motion.matches ? "auto" : "smooth"});
+    });
+    if (!motion.matches && "IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("course-reveal-now");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {threshold:.08});
+        document.querySelectorAll(".course-reveal").forEach(function (element) {
+            if (element.getBoundingClientRect().top > window.innerHeight) observer.observe(element);
+        });
+    }
+    var carousel = document.getElementById("carouselExampleControls");
+    if (carousel && window.bootstrap && window.bootstrap.Carousel && motion.matches) {
+        window.bootstrap.Carousel.getOrCreateInstance(carousel).pause();
+    }
 }());
 </script>
     </body>
