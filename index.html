@@ -41,14 +41,15 @@
     #carouselExampleControls .carousel-inner { width:100%; aspect-ratio:16/9; overflow:hidden; }
     #carouselExampleControls .carousel-item { width:100%; height:100%; padding:0; }
     #carouselExampleControls .carousel-inner .carousel-item > img { display:block!important; width:100%!important; height:100%!important; max-width:none!important; max-height:none!important; object-fit:cover; object-position:50% 35%; }
-    #carouselExampleControls .carousel-indicators { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:8px; }
-    #carouselExampleControls .carousel-indicators [data-bs-target] { width:24px; height:24px; border:0; padding:0; margin:0; background:transparent; opacity:1; display:grid; place-items:center; }
-    #carouselExampleControls .carousel-indicators [data-bs-target]::after { content:""; display:block; width:9px; height:9px; border:1px solid #fff; border-radius:50%; background:#68784b; box-shadow:0 1px 4px #0005; }
-    #carouselExampleControls .carousel-indicators .active::after { background:#fff; border-color:#68784b; }
-    #carouselExampleControls .carousel-control-prev-icon,#carouselExampleControls .carousel-control-next-icon { width:32px; height:32px; background-size:18px; background-color:#253b25aa; border-radius:50%; }
-    #carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next { opacity:1; width:13%; }
-    #carouselExampleControls .visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
-    @media(max-width:575.98px) { #carouselExampleControls .carousel-inner { aspect-ratio:4/3; } }
+    #carouselExampleControls .carousel-control-prev,
+    #carouselExampleControls .carousel-control-next { position:absolute; top:0; bottom:0; width:15%; height:100%; display:flex; align-items:center; justify-content:center; gap:0; padding:0; margin:0; border:0; border-radius:0; background:rgba(255,255,255,.35); color:#fff; opacity:1; box-shadow:none; }
+    #carouselExampleControls .carousel-control-prev { left:0; right:auto; }
+    #carouselExampleControls .carousel-control-next { right:0; left:auto; }
+    #carouselExampleControls .carousel-control-prev:hover,
+    #carouselExampleControls .carousel-control-next:hover { background:rgba(255,255,255,.48); }
+    #carouselExampleControls .carousel-control-prev-icon,
+    #carouselExampleControls .carousel-control-next-icon { display:inline-block; width:12px; height:18px; flex-shrink:0; background-size:contain; background-color:transparent; border-radius:0; opacity:.75; }
+    #carouselExampleControls .course-carousel-label { display:inline; font-size:clamp(9px,1.4vw,16px); line-height:1.2; color:rgba(255,255,255,.8); font-weight:400; }
     @media(prefers-reduced-motion:reduce) { #carouselExampleControls .carousel-item { transition:none!important; } }
     </style>
     </head>
@@ -87,12 +88,7 @@
             <p id="site-search-status" role="status" class="mb-2"></p>
             <ul id="site-search-list" class="list-unstyled mb-0"></ul>
         </div>
-        <div id="carouselExampleControls" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5500" aria-label="盧廣仲照片輪播">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="0" class="active" aria-current="true" aria-label="第1張照片"></button>
-                <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="1" aria-label="第2張照片"></button>
-                <button type="button" data-bs-target="#carouselExampleControls" data-bs-slide-to="2" aria-label="第3張照片"></button>
-            </div>
+        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel" aria-label="盧廣仲照片輪播">
             <div class="carousel-inner">
                 <div class="carousel-item active">
                     <img src="4b/images%20(2).jpg" class="d-block w-100" alt="Crowd Lu Banner 1">
@@ -104,13 +100,13 @@
                     <img src="4b/images%20(4).jpg" class="d-block w-100" alt="Crowd Lu Banner 3">
                 </div>
             </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev" aria-label="上一張照片">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
+                <span class="course-carousel-label" aria-hidden="true">Previous</span>
             </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next" aria-label="下一張照片">
                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
+                <span class="course-carousel-label" aria-hidden="true">Next</span>
             </button>
         </div>    
         </header>
