@@ -83,6 +83,20 @@ body { background:#f7f5ef; }
 .artist-panel .artist-subheading { color:#526a53; font-size:.92rem; font-weight:700; margin:18px 0 6px; }
 @media(max-width:767.98px) { .artist-panel { border-radius:15px; padding:9px; } .artist-panel .artist-copy { padding:15px 10px; } .artist-panel .artist-photo { padding:8px 10px 12px; } }
 </style>
+<style id="desktop-photo-refinement">
+#carouselExampleControls { background:#171a19; border-radius:0 0 16px 16px; }
+#carouselExampleControls .carousel-inner { aspect-ratio:16/9; max-height: min(68vh,680px); }
+#carouselExampleControls .carousel-item { background:#171a19; }
+#carouselExampleControls .carousel-inner .carousel-item > img { object-fit:contain!important; object-position:center!important; }
+#carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next { width:8%; background:transparent; opacity:.9; }
+#carouselExampleControls .carousel-control-prev { background:linear-gradient(90deg,#0006,transparent); }
+#carouselExampleControls .carousel-control-next { background:linear-gradient(270deg,#0006,transparent); }
+#carouselExampleControls .carousel-control-prev:hover,#carouselExampleControls .carousel-control-next:hover { background:#0004; }
+#carouselExampleControls .carousel-control-prev-icon,#carouselExampleControls .carousel-control-next-icon { width:24px; height:24px; opacity:1; }
+#carouselExampleControls .course-carousel-label { display:none; }
+.artist-panel .artist-photo img { max-height:620px; width:100%; object-fit:contain; object-position:center; background:#f0eee9; }
+@media(max-width:767.98px){ #carouselExampleControls .carousel-inner { max-height:none; aspect-ratio:4/3; } #carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {width:12%;} }
+</style>
 </head>
     <body id="site-top">
         <header class="container">
@@ -122,13 +136,13 @@ body { background:#f7f5ef; }
         <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel" aria-label="盧廣仲照片輪播">
             <div class="carousel-inner">
                 <div class="carousel-item active">
-                    <img src="4b/images%20(2).jpg" class="d-block w-100" alt="Crowd Lu Banner 1">
+                    <img src="https://www.team-ear.com/source/News/2025/251126-A.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(2).jpg';"  class="d-block w-100" alt="盧廣仲傷心早餐店官方宣傳照" title="圖片來源：添翼音樂 TEAM EAR MUSIC">
                 </div>
                 <div class="carousel-item">
-                    <img src="4b/images%20(3).jpg" class="d-block w-100" alt="Crowd Lu Banner 2">
+                    <img src="https://5mtz55f1.tinifycdn.com/storage/app/media/uploaded-files/ccaplu7.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(3).jpg';"  class="d-block w-100" alt="盧廣仲復古吉他形象照" title="圖片來源：VERSE">
                 </div>
                 <div class="carousel-item">
-                    <img src="4b/images%20(4).jpg" class="d-block w-100" alt="Crowd Lu Banner 3">
+                    <img src="https://5mtz55f1.tinifycdn.com/storage/app/media/uploaded-files/ccaplu3.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(4).jpg';"  class="d-block w-100" alt="盧廣仲黑白音樂人形象照" title="圖片來源：VERSE">
                 </div>
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev" aria-label="上一張照片">
@@ -153,7 +167,7 @@ body { background:#f7f5ef; }
  
  
  </div>
- <div class="col-md-6 artist-photo"><img src="4b/images%20(5).jpg" class="img-fluid" alt="Crowd Lu Profile Photo"></div>
+ <div class="col-md-6 artist-photo"><img src="https://statics.mnews.tw/images/9a8e6591-70dd-4b3b-be64-7f808f62d727.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(5).jpg';"  class="img-fluid" alt="盧廣仲手持電吉他形象照" title="圖片來源：鏡新聞"></div>
 </div>
 <div class="row">    
                 <table id="event-info" class="col-md-6 mt-5">
@@ -192,7 +206,7 @@ body { background:#f7f5ef; }
  <p class="artist-paragraph">除了在樂壇發光，他也在《花甲男孩轉大人》等戲劇作品中展現細膩演技，並曾登上台北小巨蛋、舉辦世界巡迴演唱會。</p>
  <p class="artist-paragraph">無論是自彈自唱，還是與全場歌迷大合唱，他始終以音樂傳遞溫暖與力量。</p>
  </div>
- <div class="col-md-6 artist-photo"><img src="4b/images.jpg" class="img-fluid" alt="Crowd Lu Live Performance"></div>
+ <div class="col-md-6 artist-photo"><img src="https://keedan.com/track/files/2021/06/210615_plain-me_captain-22.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images.jpg';"  class="img-fluid" alt="盧廣仲彈奏木吉他" title="圖片來源：KEEDAN / plain-me"></div>
  </div>
         </div>   
         <div class="container mt-5 mb-5">
