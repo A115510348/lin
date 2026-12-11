@@ -234,6 +234,9 @@ body { background:#fff; }
 #trip-dialog:not(.trip-conan-theme) .trip-cute-info { justify-content:center; padding-bottom:22px; }
 @media(max-width:575.98px){#trip-dialog:not(.trip-conan-theme) .trip-cute-info { padding-bottom:8px; }}
 </style>
+<style id="shop-slogan-alignment">
+.shop-slogan-wrap > .shop-slogan { box-sizing:border-box; width:100%; max-width:none; margin-left:0; margin-right:0; }
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -293,9 +296,11 @@ body { background:#fff; }
 </section>
 <!-- 特色/結束 -->
 <!-- 主標語/開始 -->
-<section class="d-flex justify-content-center bg-danger abc123 container shop-slogan">
+<div class="container shop-slogan-wrap">
+<section class="d-flex justify-content-center bg-danger abc123 shop-slogan">
 	<h3 class="align-self-center text-white">讓每一次旅行，都成為美好的回憶</h3>
 </section>
+</div>
 <!-- 主標語/結束 -->
 <!-- 推薦課程/開始 -->
 <section class="container shop-products">
