@@ -327,6 +327,29 @@ body { background:#fff; }
 #trip-dialog.trip-lake-theme .trip-contact:focus-visible,#trip-dialog.trip-lake-theme .trip-close:focus-visible{outline-color:#267ba7;}
 @media(max-width:575.98px){#trip-dialog.trip-lake-theme .trip-lake-waves{height:12%;}}
 </style>
+<style id="trip-text-hierarchy">
+#trip-dialog{--trip-heading:#20372b;--trip-body:#343b35;--trip-muted:#50594f;--trip-highlight:#a8273d;--trip-time-ink:#315b38;--trip-time-bg:#e7efdf;}
+#trip-dialog.trip-maple-theme{--trip-heading:#472824;--trip-body:#42332d;--trip-muted:#635348;--trip-highlight:#a0232d;--trip-time-ink:#75431f;--trip-time-bg:#f4e4cd;}
+#trip-dialog.trip-lake-theme{--trip-heading:#173951;--trip-body:#253d4b;--trip-muted:#435a68;--trip-highlight:#ae2b3e;--trip-time-ink:#195777;--trip-time-bg:#e2f1f8;}
+#trip-dialog h2,#trip-dialog.trip-maple-theme h2,#trip-dialog.trip-lake-theme h2{color:var(--trip-heading);font-size:clamp(1.1rem,2vw,1.55rem);font-weight:700;}
+#trip-dialog .trip-cute-info h3,#trip-dialog.trip-maple-theme .trip-cute-info h3,#trip-dialog.trip-lake-theme .trip-cute-info h3{color:var(--trip-heading);font-size:clamp(1.35rem,2.25vw,1.8rem);font-weight:800;line-height:1.45;letter-spacing:0;text-wrap:pretty;margin:0 0 16px;}
+#trip-dialog .trip-sakura-emphasis,#trip-dialog.trip-maple-theme .trip-sakura-emphasis{color:inherit;}
+#trip-dialog .trip-duration-row,#trip-dialog.trip-maple-theme .trip-duration-row,#trip-dialog.trip-lake-theme .trip-duration-row{color:var(--trip-time-ink);background:var(--trip-time-bg);font-size:clamp(.94rem,1.6vw,1.1rem);font-weight:650;}
+#trip-dialog .trip-price,#trip-dialog.trip-maple-theme .trip-price,#trip-dialog.trip-lake-theme .trip-price{color:var(--trip-highlight);font-weight:850;font-size:clamp(2rem,4vw,3rem);}
+#trip-dialog .trip-itinerary,#trip-dialog .trip-estimate,#trip-dialog.trip-lake-theme .trip-itinerary,#trip-dialog.trip-lake-theme .trip-estimate{background:#fffdf9;color:var(--trip-body);}
+#trip-dialog .trip-extra h4{color:var(--trip-accent);font-size:1.15rem;font-weight:800;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--trip-tint);}
+#trip-dialog .trip-extra h4 span{color:var(--trip-muted);font-size:.66rem;font-weight:600;opacity:1;}
+#trip-dialog #trip-experience{color:var(--trip-body);font-size:.95rem;line-height:1.65;margin-bottom:10px;}
+#trip-dialog #trip-stops li{font-size:.92rem;line-height:1.65;color:var(--trip-body);padding:4px 0;gap:12px;}
+#trip-dialog #trip-stops li+li{border-top:1px solid #eae7e0;}
+#trip-dialog .trip-stop-time{color:var(--trip-time-ink);font-weight:750;}
+#trip-dialog .trip-extra small{color:var(--trip-muted);font-size:.76rem;line-height:1.55;margin-top:5px;}
+#trip-dialog .trip-quantity-row,#trip-dialog .trip-total-row{color:var(--trip-body);font-size:.95rem;font-weight:600;}
+#trip-dialog #trip-total{color:var(--trip-highlight);font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:850;}
+#trip-dialog .trip-stepper input{color:var(--trip-heading);font-weight:700;}
+#trip-dialog .trip-stepper button{font-weight:700;}
+@media(max-width:575.98px){#trip-dialog .trip-cute-info h3,#trip-dialog.trip-maple-theme .trip-cute-info h3,#trip-dialog.trip-lake-theme .trip-cute-info h3{margin-bottom:10px;}#trip-dialog .trip-extra h4{font-size:1.08rem;}}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -656,14 +679,6 @@ body { background:#fff; }
       if(photo&&preview){preview.src=photo.currentSrc||photo.src;preview.alt=photo.alt||"行程風景";}
       var title=document.getElementById("trip-name");
       title.textContent=card.querySelector("h4").textContent;
-      if(card.id==="fuji-trip-2"){
-        title.textContent="新倉山五重塔";
-        var emphasis=document.createElement("span");
-        emphasis.className="trip-sakura-emphasis";
-        emphasis.textContent="櫻花";
-        title.appendChild(emphasis);
-        title.appendChild(document.createTextNode("之旅"));
-      }
       document.getElementById("trip-duration").textContent=card.querySelector(".shop-duration").textContent;
       document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
       loadDetails(card);
