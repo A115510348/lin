@@ -247,6 +247,42 @@ body { background:#fff; }
 #trip-dialog.trip-maple-theme .trip-sakura-emphasis,#fuji-trip-2 .shop-sakura-emphasis{color:#b62f42;font-weight:800;}
 @media(max-width:575.98px){#trip-dialog.trip-maple-theme .trip-maple-branch{width:26%;right:22px;opacity:.7;}}
 </style>
+<style id="trip-visual-focus">
+/* Keep each seasonal palette; make the destination and trip details the focal points. */
+#trip-dialog{width:min(92vw,900px);padding:clamp(15px,2.4vw,28px);border-width:3px;border-radius:24px;box-shadow:0 20px 65px rgba(28,35,31,.34);margin:auto;}
+#trip-dialog::backdrop{background:rgba(29,35,32,.40);backdrop-filter:blur(7px);}
+#trip-dialog .trip-dialog-heading{align-items:center;margin-bottom:16px;gap:12px;}
+#trip-dialog .trip-heading-main{align-items:center;gap:9px;}
+#trip-dialog .trip-heading-main>.trip-flower,#trip-dialog.trip-maple-theme .trip-heading-main>.trip-maple-icon{width:clamp(26px,3.5vw,42px);}
+#trip-dialog h2{font-size:clamp(1.12rem,2.2vw,1.65rem);font-weight:700;line-height:1.35;margin:0;}
+#trip-dialog .trip-heading-wave{height:7px;max-width:160px;margin-top:5px;opacity:.8;}
+#trip-dialog .trip-close{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;box-sizing:border-box;border:1px solid rgba(64,65,53,.12);border-radius:50%;background:rgba(255,255,255,.65);font-size:1.6rem;line-height:1;padding:0;}
+#trip-dialog .trip-close:hover{background:white;}
+#trip-dialog .trip-close:focus-visible{outline-offset:2px;}
+#trip-dialog .trip-blossom-branch,#trip-dialog.trip-maple-theme .trip-maple-branch{width:24%;max-width:190px;right:56px;top:-12px;opacity:.58;}
+#trip-dialog .trip-garden,#trip-dialog.trip-maple-theme .trip-maple-corners{height:14%;opacity:.48;}
+#trip-dialog .trip-cute-summary,#trip-dialog.trip-maple-theme .trip-cute-summary{grid-template-columns:minmax(0,44fr) minmax(0,56fr);align-items:center;gap:clamp(14px,2.4vw,26px);padding:clamp(13px,2.1vw,23px);border-radius:20px;border:2px solid rgba(255,255,255,.92);margin-bottom:16px;background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,253,245,.85));}
+#trip-dialog .trip-cute-info{justify-content:center;padding:0;gap:0;}
+#trip-dialog .trip-cute-info h3{font-size:clamp(1.35rem,2.65vw,2.15rem);line-height:1.3;font-weight:800;letter-spacing:.015em;margin:0 0 18px;text-wrap:balance;}
+#trip-dialog .trip-duration-row{font-size:clamp(.9rem,1.55vw,1.12rem);font-weight:500;gap:7px;padding:7px 11px;}
+#trip-dialog .trip-price{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;letter-spacing:0;margin:20px 0 0;line-height:1.13;text-shadow:none;}
+#trip-dialog .trip-price-rays,#trip-dialog .trip-picture-petal,#trip-dialog .trip-bottom-wave{display:none;}
+#trip-dialog .trip-picture{min-height:0;height:auto;aspect-ratio:4/3;align-self:center;margin:0;border:0;border-radius:14px;box-shadow:0 4px 15px rgba(34,40,38,.12);background:#edece6;}
+#trip-dialog .trip-preview-photo{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center;}
+#trip-dialog .trip-contact,#trip-dialog.trip-maple-theme .trip-contact{font-size:clamp(1.12rem,2.35vw,1.7rem);min-width:55%;gap:10px;padding:12px 26px;border-width:2px;box-shadow:0 5px 14px rgba(47,52,36,.2);text-shadow:none;}
+#trip-dialog .trip-contact .trip-flower,#trip-dialog.trip-maple-theme .trip-contact .trip-maple-icon{width:1em;height:1em;}
+#trip-dialog .trip-contact .trip-calendar{width:1.08em;height:1.08em;}
+@media(max-width:575.98px){
+#trip-dialog{padding:14px;width:calc(100vw - 24px);}
+#trip-dialog .trip-dialog-heading{margin-bottom:12px;}
+#trip-dialog .trip-blossom-branch,#trip-dialog.trip-maple-theme .trip-maple-branch{width:22%;right:38px;opacity:.4;}
+#trip-dialog .trip-cute-summary,#trip-dialog.trip-maple-theme .trip-cute-summary{grid-template-columns:minmax(0,1fr);gap:14px;padding:13px;}
+#trip-dialog .trip-picture{grid-row:1;height:auto;aspect-ratio:16/10;align-self:auto;}
+#trip-dialog .trip-cute-info h3{margin-bottom:10px;}
+#trip-dialog .trip-price{margin-top:12px;}
+#trip-dialog .trip-contact,#trip-dialog.trip-maple-theme .trip-contact{width:100%;min-width:0;padding:12px 10px;}
+}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
