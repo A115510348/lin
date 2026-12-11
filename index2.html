@@ -60,7 +60,7 @@
     @media(max-width:480px) { .shop-features .shop-feature { max-width:calc(100% - 24px); } .shop-products .shop-product { border-radius:15px; margin-bottom:20px; } .shop-products .shop-action { gap:10px; } .shop-products .shop-book { padding:10px 16px; } }
     @media(prefers-reduced-motion:reduce) { .shop-enter { animation:none!important; } .shop-products .shop-book { transition:none; } }
 </style>
-<link rel="icon" href="https://www.crank-in.net/img/db/1046798_1200.jpg">
+<link rel="icon" type="image/svg+xml" href="images/usagi-cute.svg">
 <style id="course-final-polish">
 @keyframes page-appear { from { opacity:.86; } to { opacity:1; } }
 body { animation:page-appear .35s ease-out; }
@@ -160,13 +160,31 @@ body { background:#fff; }
 .shop-products .shop-book:focus-visible { outline:2px solid #a73554; outline-offset:3px; }
 @media(prefers-reduced-motion:reduce){.shop-products .shop-book,.shop-products .shop-book::before,.shop-products .shop-book .book-arrow{transition:none;}.shop-products .shop-book:hover{transform:none;}}
 </style>
+<style id="cute-trip-modal">
+#trip-dialog { width:min(92vw,640px); background:linear-gradient(145deg,#fffdf8,#edf4e8); border:2px solid #fff; padding:clamp(16px,3vw,25px); border-radius:23px; }
+#trip-dialog .trip-dialog-heading { margin-bottom:16px; }
+#trip-dialog h2 { color:#35563a; }
+#trip-dialog h2::before { content:"🌸 "; }
+#trip-dialog .trip-cute-summary { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; border-radius:14px; padding:12px; background:rgba(255,255,255,.62); margin-bottom:16px; }
+#trip-dialog .trip-cute-info { min-width:0; }
+#trip-dialog .trip-cute-info h3 { font-weight:700; }
+#trip-dialog .trip-price { color:#c13856; margin-bottom:6px; }
+#trip-dialog .trip-preview-photo { display:block; width:100%; height:100%; max-height:218px; min-height:125px; object-fit:cover; border-radius:14px; }
+#trip-dialog .trip-mascots { display:flex; align-items:flex-end; margin-top:4px; }
+#trip-dialog .trip-mascots img { width:32%; max-width:64px; aspect-ratio:1; object-fit:contain; }
+#trip-dialog .trip-contact { display:block; background:linear-gradient(115deg,#56884e,#386b43); color:white; border:1px solid #fff; border-radius:999px; font-weight:700; padding:13px; box-shadow:0 4px 14px #386b4333; text-decoration:none; transition:transform .2s,box-shadow .2s; }
+#trip-dialog .trip-contact:hover { transform:translateY(-2px); box-shadow:0 6px 16px #386b4355; }
+#trip-dialog .trip-contact:focus-visible { outline:2px solid #386b43; outline-offset:3px; }
+@media(max-width:420px){#trip-dialog .trip-cute-summary{grid-template-columns:1fr;gap:8px;}#trip-dialog .trip-preview-photo{height:118px;min-height:0;}}
+@media(prefers-reduced-motion:reduce){#trip-dialog .trip-contact{transition:none;}#trip-dialog .trip-contact:hover{transform:none;}}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
 <header class="container shop-header">
 <nav class="navbar navbar-expand-lg navbar-light bg789">
             <div class="container-fluid">
-                <a class="navbar-brand" href="index.html"><img src="https://www.crank-in.net/img/db/1046798_1200.jpg" width="50" height="50" alt="龍貓" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='images/pikachu-travel.svg';" style="object-fit:cover;object-position:82% 45%;border-radius:50%;"></a>
+                <a class="navbar-brand" href="index.html"><img src="images/usagi-cute.svg" width="50" height="50" alt="烏薩奇" style="object-fit:contain;"></a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
                 </button>
@@ -425,16 +443,18 @@ body { background:#fff; }
 </script>
 <dialog id="trip-dialog" aria-labelledby="trip-dialog-title">
   <div class="trip-dialog-heading"><h2 id="trip-dialog-title">行程預約資訊</h2><button type="button" class="trip-close" aria-label="關閉視窗">×</button></div>
-  <h3 id="trip-name"></h3>
+  <div class="trip-cute-summary"><div class="trip-cute-info"><h3 id="trip-name"></h3>
   <p id="trip-duration"></p>
   <p class="trip-price" id="trip-price"></p>
+ <div class="trip-mascots" aria-hidden="true"><img src="images/hachiware-cute.svg" alt=""><img src="images/usagi-cute.svg" alt=""><img src="images/chiikawa-cute.svg" alt=""></div>
+ </div><img id="trip-preview-photo" class="trip-preview-photo" src="images/fuji1.jpg" alt="行程風景"></div>
   
   <div class="trip-egg-area">
-    <button type="button" id="trip-easter-egg" class="trip-egg-button" aria-expanded="false" aria-controls="trip-egg-message"><img src="images/pikachu.svg" alt="" width="25" height="25"> <span id="trip-egg-label">發現旅程小彩蛋</span></button>
+    <button type="button" id="trip-easter-egg" class="trip-egg-button" aria-expanded="false" aria-controls="trip-egg-message"><img src="images/usagi-cute.svg" alt="" width="25" height="25"> <span id="trip-egg-label">發現旅程小彩蛋</span></button>
     <div id="trip-egg-message" class="trip-egg-message" role="status" hidden></div>
     <canvas id="sakura-fireworks" class="sakura-fireworks" aria-hidden="true" hidden></canvas>
   </div>
-  <a class="trip-contact" href="contact.html#contact-info">前往聯絡頁面</a>
+  <a class="trip-contact" href="contact.html#contact-info">🌸 前往聯絡預約 <span aria-hidden="true">›</span></a>
 </dialog>
 <script id="course-booking-behavior">
 (function(){
@@ -447,8 +467,8 @@ body { background:#fff; }
   var eggMessage=document.getElementById("trip-egg-message");
   var eggs={
     "fuji-trip-1":{label:"櫻花小彩蛋",message:"🌸 解鎖櫻花旅人！皮卡丘為你收藏了一片春天，願每一張旅遊照片都留住好心情。"},
-    "fuji-trip-2":{label:"五重塔小彩蛋",message:"📸 解鎖攝影旅人！皮卡丘的今日任務：找出你最喜歡的富士山取景角度。"},
-    "fuji-trip-3":{label:"秘境小彩蛋",message:"⚡ 解鎖秘境探險家！皮卡丘已為你的下一段旅程充滿電，帶著好奇心出發吧。"}
+    "fuji-trip-2":{label:"五重塔小彩蛋",message:"📸 解鎖攝影旅人！烏薩奇的今日任務：找出你最喜歡的富士山取景角度。"},
+    "fuji-trip-3":{label:"秘境小彩蛋",message:"⚡ 解鎖秘境探險家！吉伊已為你的下一段旅程充滿電，帶著好奇心出發吧。"}
   };
   var currentEgg=null;
   var fireworks=document.getElementById("sakura-fireworks");
@@ -523,6 +543,9 @@ body { background:#fff; }
   document.querySelectorAll(".shop-book").forEach(function(btn){
     btn.addEventListener("click",function(){
       var card=btn.closest(".shop-product");
+      var photo=card.querySelector(".shop-photo");
+      var preview=document.getElementById("trip-preview-photo");
+      if(photo&&preview){preview.src=photo.currentSrc||photo.src;preview.alt=photo.alt||"行程風景";}
       stopFireworks();
       currentEgg=card.id==="fuji-trip-1"?null:(eggs[card.id]||null);
       eggButton.hidden=!currentEgg;
