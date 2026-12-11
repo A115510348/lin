@@ -134,21 +134,8 @@ body { background:#fff; }
 .navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:hover,.navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:focus { background:#eadcb4; color:#503d20; }
 @media(prefers-reduced-motion:reduce) { .navbar.bg789 .dropdown-menu .dropdown-item { transition:none; } }
 </style>
-<style id="trip-easter-egg-style">
-#trip-dialog .trip-egg-area { margin:0 0 16px; }
-#trip-dialog .trip-egg-button { display:inline-flex; align-items:center; gap:6px; border:1px dashed #c6cbb0; border-radius:8px; padding:5px 10px; background:#f8f5e7; color:#536344; font-size:.88rem; cursor:pointer; }
-#trip-dialog .trip-egg-button:hover { background:#eeefd9; }
-#trip-dialog .trip-egg-button:focus-visible { outline:2px solid #49634f; outline-offset:3px; }
-#trip-dialog .trip-egg-button img { object-fit:contain; }
-#trip-dialog .trip-egg-message { margin-top:8px; padding:10px 12px; border-left:3px solid #d6b95e; border-radius:4px; background:#fff4d5; color:#62512e; font-size:.88rem; line-height:1.65; animation:trip-egg-reveal .25s ease-out; }
-#trip-dialog .trip-egg-message[hidden],#trip-dialog .trip-egg-button[hidden] { display:none!important; }
-@keyframes trip-egg-reveal { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
-@media(prefers-reduced-motion:reduce){#trip-dialog .trip-egg-message{animation:none;}}
-</style>
-<style id="sakura-fireworks-style">
-#trip-dialog .sakura-fireworks { display:block; width:100%; height:146px; margin-top:10px; border-radius:10px; background:#29243e; pointer-events:none; }
-#trip-dialog .sakura-fireworks[hidden] { display:none!important; }
-</style>
+
+
 <style id="booking-cta-polish">
 .shop-products .shop-book { position:relative; isolation:isolate; overflow:hidden; gap:9px; border:1px solid #b84b66; border-radius:999px; background:linear-gradient(115deg,#c24b68,#a73554); color:#fff; box-shadow:0 4px 12px #a7355433; cursor:pointer; transition:transform .22s,box-shadow .22s,background .22s; }
 .shop-products .shop-book::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(110deg,transparent 20%,#ffffff38 48%,transparent 75%); transform:translateX(-110%); transition:transform .65s ease; }
@@ -160,22 +147,35 @@ body { background:#fff; }
 .shop-products .shop-book:focus-visible { outline:2px solid #a73554; outline-offset:3px; }
 @media(prefers-reduced-motion:reduce){.shop-products .shop-book,.shop-products .shop-book::before,.shop-products .shop-book .book-arrow{transition:none;}.shop-products .shop-book:hover{transform:none;}}
 </style>
+
 <style id="cute-trip-modal">
-#trip-dialog { width:min(92vw,640px); background:linear-gradient(145deg,#fffdf8,#edf4e8); border:2px solid #fff; padding:clamp(16px,3vw,25px); border-radius:23px; }
-#trip-dialog .trip-dialog-heading { margin-bottom:16px; }
-#trip-dialog h2 { color:#35563a; }
-#trip-dialog h2::before { content:"🌸 "; }
-#trip-dialog .trip-cute-summary { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; border-radius:14px; padding:12px; background:rgba(255,255,255,.62); margin-bottom:16px; }
-#trip-dialog .trip-cute-info { min-width:0; }
-#trip-dialog .trip-cute-info h3 { font-weight:700; }
-#trip-dialog .trip-price { color:#c13856; margin-bottom:6px; }
-#trip-dialog .trip-preview-photo { display:block; width:100%; height:100%; max-height:218px; min-height:125px; object-fit:cover; border-radius:14px; }
-#trip-dialog .trip-mascots { display:flex; align-items:flex-end; margin-top:4px; }
-#trip-dialog .trip-mascots img { width:32%; max-width:64px; aspect-ratio:1; object-fit:contain; }
-#trip-dialog .trip-contact { display:block; background:linear-gradient(115deg,#56884e,#386b43); color:white; border:1px solid #fff; border-radius:999px; font-weight:700; padding:13px; box-shadow:0 4px 14px #386b4333; text-decoration:none; transition:transform .2s,box-shadow .2s; }
-#trip-dialog .trip-contact:hover { transform:translateY(-2px); box-shadow:0 6px 16px #386b4355; }
-#trip-dialog .trip-contact:focus-visible { outline:2px solid #386b43; outline-offset:3px; }
-@media(max-width:420px){#trip-dialog .trip-cute-summary{grid-template-columns:1fr;gap:8px;}#trip-dialog .trip-preview-photo{height:118px;min-height:0;}}
+#trip-dialog { box-sizing:border-box; width:min(92vw,860px); max-height:92vh; max-height:92dvh; overflow:auto; background:linear-gradient(145deg,#fffefa 0%,#eef5eb 62%,#f9fcf5 100%); border:4px solid #fff; padding:clamp(14px,2.2vw,25px); border-radius:28px; color:#263f2c; box-shadow:0 15px 45px #263c324a; }
+#trip-dialog::backdrop { background:rgba(244,248,243,.55); backdrop-filter:blur(5px); }
+#trip-dialog .trip-dialog-heading { align-items:flex-start; margin:0 0 8px; }
+#trip-dialog .trip-heading-main { display:flex; align-items:flex-start; gap:10px; min-width:0; }
+#trip-dialog .trip-heading-main>.trip-flower { width:clamp(35px,5.5vw,66px); height:auto; flex:none; }
+#trip-dialog h2 { color:#263f2c; font-size:clamp(1.4rem,3.4vw,2.65rem); font-weight:800; line-height:1.3; letter-spacing:.02em; margin:7px 0 0; }
+#trip-dialog .trip-heading-wave { width:100%; height:14px; display:block; margin:4px 0 0; }
+#trip-dialog .trip-close { font-size:clamp(2rem,4vw,2.8rem); color:#56685a; padding:4px 8px; }
+#trip-dialog .trip-cute-summary { display:grid; grid-template-columns:1.05fr 1fr; align-items:stretch; gap:12px; position:relative; overflow:hidden; background:linear-gradient(135deg,#eff6e9,#fffdfb 54%,#f5f9ef); border:3px solid white; border-radius:27px; padding:clamp(10px,2vw,20px) clamp(10px,2vw,20px) 0; margin:0 0 15px; }
+#trip-dialog .trip-cute-info { position:relative; z-index:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; }
+#trip-dialog .trip-cute-info h3 { font-size:clamp(1.15rem,2.7vw,2.05rem); line-height:1.35; color:#25432d; font-weight:800; margin:3px 0 12px; }
+#trip-dialog .trip-duration-row { display:flex; align-items:center; gap:8px; color:#344b39; font-size:clamp(.95rem,1.8vw,1.4rem); font-weight:600; }
+#trip-dialog .trip-duration-row svg { width:1.35em; height:1.35em; flex:none; }
+#trip-dialog #trip-duration { margin:0; }
+#trip-dialog .trip-price { color:#cf3150; font-size:clamp(1.8rem,4.6vw,3.55rem); font-weight:850; line-height:1.1; margin:16px 0 5px; letter-spacing:.01em; }
+#trip-dialog .trip-reference-mascots { display:block; width:100%; max-width:365px; height:auto; margin-top:auto; align-self:flex-start; mix-blend-mode:multiply; }
+#trip-dialog .trip-picture { position:relative; align-self:stretch; overflow:hidden; min-height:215px; border-radius:48% 18px 18px 45% / 35% 18px 18px 35%; margin-bottom:12px; }
+#trip-dialog .trip-preview-photo { display:block; width:100%; height:100%; min-height:215px; max-height:350px; object-fit:cover; object-position:center; }
+#trip-dialog .trip-picture-petal { position:absolute; right:10px; top:4px; color:#ffc6d6; font-size:2.4rem; text-shadow:0 1px 6px #fff; }
+#trip-dialog .trip-bottom-wave { position:absolute; left:0; right:0; bottom:0; width:100%; height:21px; z-index:0; pointer-events:none; }
+#trip-dialog .trip-contact { display:flex; align-items:center; justify-content:center; gap:clamp(6px,1.1vw,14px); width:fit-content; max-width:100%; min-width:65%; margin:0 auto 2px; box-sizing:border-box; border:3px solid #fff; border-radius:999px; padding:clamp(9px,1.4vw,17px) clamp(12px,2.4vw,30px); background:linear-gradient(155deg,#91bc68 0%,#63994f 48%,#377441 100%); box-shadow:0 6px 22px #71a65466,inset 0 2px 7px #ffffff55; color:white; text-decoration:none; font-size:clamp(1.25rem,3vw,2.6rem); font-weight:800; line-height:1.2; white-space:nowrap; transition:transform .18s,box-shadow .18s; }
+#trip-dialog .trip-contact .trip-flower { width:1.35em; height:1.35em; flex:none; }
+#trip-dialog .trip-calendar { width:1.15em; height:1.15em; flex:none; }
+#trip-dialog .trip-cta-arrow { font-size:1.35em; line-height:.7; }
+#trip-dialog .trip-contact:hover { color:white; transform:translateY(-2px); box-shadow:0 8px 26px #71a65488; }
+#trip-dialog .trip-contact:focus-visible,#trip-dialog .trip-close:focus-visible { outline:2px solid #467c49; outline-offset:3px; }
+@media(max-width:575.98px){#trip-dialog .trip-cute-summary{grid-template-columns:1fr;gap:6px;}#trip-dialog .trip-reference-mascots{max-width:240px;}#trip-dialog .trip-picture{min-height:0;height:140px;border-radius:16px;margin-bottom:15px;}#trip-dialog .trip-preview-photo{min-height:0;height:100%;}#trip-dialog .trip-contact{width:100%;}}
 @media(prefers-reduced-motion:reduce){#trip-dialog .trip-contact{transition:none;}#trip-dialog .trip-contact:hover{transform:none;}}
 </style>
 </head>
@@ -442,128 +442,41 @@ body { background:#fff; }
 }());
 </script>
 <dialog id="trip-dialog" aria-labelledby="trip-dialog-title">
-  <div class="trip-dialog-heading"><h2 id="trip-dialog-title">行程預約資訊</h2><button type="button" class="trip-close" aria-label="關閉視窗">×</button></div>
-  <div class="trip-cute-summary"><div class="trip-cute-info"><h3 id="trip-name"></h3>
-  <p id="trip-duration"></p>
-  <p class="trip-price" id="trip-price"></p>
- <div class="trip-mascots" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEUAAAD48e10mbBJMCVkYFf9/fw3HRCrnphWRzmIdm7PtrH5+vdgcGD9/f1meoeUg3yvrqkqdSvRxbxokmhBb0hggmR4p8GcrJLW271UPSyeoWoA/wBwEw9AZ0TE0Lw/cEZY99PwAAAAIHRSTlMA/f/++Qr9/f3+/qMPY//+CA/5HKLd/6UbVQkBFVO1iv/B5e0AAANISURBVHja7VfZkqMwDLSQfEICIZmZzP3/f7mSwWDAkKl9263RU8pYbXXrsKPUr/0bprV6+4LTX/s3Sp1A7CRQD/bqprB6rQEIsYX6AUL8qnW3WHxTTQ/WGCKDEsORv1Kd6hLQHP8X+2P1XJ0ZQR8gaHWPVGs9Q2itry8AiFU0PELgvQDW236EaHhB9rK/G/2rytCRDDU4w4aeIe6jAHfVgzf0PAKQsXsySAC8k/ew3gJxvetTHbMnq8lol4TmANJJrLeNrkyJ8cx5BqiMhyIAw3IAaddZgrAkfNiyAAS8nEsJABehokHKj07YhpjEfQPQqTrkXBmh4J34aS7ZdQAdtFj9zLioT2pFQySgHwI8V2h8vcqF5n5bijUdtxXCGeJc6EVBab0DQDENGcY55tgbWy9C0GpZL7Nikk5OiKPBJDdSIGRCns03xQClCLj/xnpyGI3GCoNFX3XqKhNjA8D1BHtms67Q+qJ4gQoZh32Trhh17KRl0W393YE/hFxH2BYBy+Xh0GJjDjPTQsCp5ZO7s8f+TDqcBoSr4qxkEvL4NPTIXRLBHBIDpBbNkChpYV90D94NRZA40MjhRXLCIbWxVPze2RylX3wkHG+rL/lZVGmhQ2JlobVBIvEG6olBiSJZb9otEWTynqKKAAnAF7MUC3Zt7OvAhgFgisCWAIic2wKwb0h5HDXgRiwBSCUkceTEsIklVVIZgMPncho/OBLJ1ke4YwBmG6UJFqwUiN2qDN14pa1FDH2wWcly/XARFRq6TnfiIo3eAwabq8cEJHsbkdKrR4scWZ5DMEB5TIJmNwCmndqZ7xSb77YeQlix3RQrB5AGCt/LODPsQ6FztxrGkdZN15o1D9pX3h1LAm6+GeRpQAg/Mx7y6NqAiweXzGcnJFrKBvdeT5PngbN6sDHCC/cumnh10L6/HwclH6ea1QtP4fgusQcIU8EY2tzvs5DehP3bJNWWWwFclJpbF+np6YlWFlcygOuSw0V9TwA9vpbfgRdKFCySKkRg0yjZe8reXCwoTqVr1OpZ/qEabro+ft0JoHm/EA2z393kyPW/gk8VrwbG+th7zH7eZM4R3ZrLe+l/RcNnvx6859mp+bx9N83vv7j/zf4At8EguDHdgAcAAAAASUVORK5CYII=" alt=""><img src="images/usagi-vector-v2.svg" alt=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEUAAAD58u7urKo1HBH7+/mqnZdKMidsV0+PdG2qraZaQzju7+ju7+h1d3PaxL2Ug3ybpnKlsJWntZp0j2H//3/Dy7jb4bs6JRdELiJgUEdwY1N//3+5x7D/AADKzbk1GRB5W8R/AAAAIHRSTlMA/f7+Cf79/f0P/Z1fA/X+F6VTIAKiG5yfZp8C2gFlbbdubuMAAANqSURBVHja7VfZltsgDEUgdsdZZl86/f+/7AVjjGOcSR/bM3qaMOii9UoW4kf+CWEhLiPFKB6EePzu8uGDma+OxCXSJOI7hKLL67MLkXTBWA0IL/iGvhfiATcO0yV+5iyCyCllrVEBCJd0a9/Xp2wp41lfXxpIK5uOtVEjnfcBHoXP1/RIQ7bnKcbJeROmECSguOuDZ+jroCBGRx5K3EYptdLlh1MpCrsOEB2hKxNK0tAObk9iaTZB0gNi1A9g9ZXIKg2HlbFOT1IBiE7Cd53gB+iZcpHSq7NWI8bgEAHqGcEnqLl601JP4JMdM8RHJwQDKU3fCTwDdjxtc+GZ995dC4pK9yvyCxbqOxAoJFdPfFXwp3O27x4AJMmlgmoRTiLpq/ssSAhHIPhW/5L0w83wWXtsEDRywUsRnWipoj3PbRuiAGefZycOfPgkefv9jbR95VMAgvkrfbSNJq4VOf3eROqmT+jxGoVzr3bNNylJTT4DfKK8rm+77fP66JxsXrAT8YAHF865nXwTTInUmDsLYcxyIX1HG5Eur0uSmtzELlMtPWWqulekkeAZWDKmPJQc2H4OpTVm3OQvkJHOtUHY4w+nzExLDQx0dY1iLAALFa30dRtx3TwyjlNx52EnROwD0JwynUq/U1YAGMvo6QPUskf2tNvmqboALusAyMXvYz/J0BpmgJV50iFSyFY3LxC91HLhlLhOo7WEAdUc1dGCYkxT2tY5V5ox6lUhKWhjIjZMrgy0JBnlJMRNCCj/OFPqqpQlOka2XWeSmsN6oOQkDpSYPSiU5OHDdTONcwglnp7VXPlLhpDaHYXsC6ez2+0ma2YtWfVR4hoMtLAqiGmX0aoBi+g89W1sxsoBUdipJbMFSOMDRuSH62Rl23VitOkxt9IvpHI0b6v1wocOQppVOW0rA2ozcjOcDsLbrRelQnVrQ+XvYId2RGM5tNdEXIkqtCaoMuGU49XKlya+QdHo27lMMZBlPPJ6SUBM/ZtJkjHiwBy3qRDGghz0MeSxsN4y0qDiy/n9/SlpF6qYDKgI7hVnWJwT2TFvNu9fq50j7clYOFE3qDsVcke84AoPwzlvs911zx/SuOZlb/fi95nyDmucfUnpmv/Dd31s5Fv+eYjYXMNrOUuvMN/7vVIKlof41aSNf77k/iv5A2yCHukRBCFXAAAAAElFTkSuQmCC" alt=""></div>
- </div><img id="trip-preview-photo" class="trip-preview-photo" src="images/fuji1.jpg" alt="行程風景"></div>
-  
-  <div class="trip-egg-area">
-    <button type="button" id="trip-easter-egg" class="trip-egg-button" aria-expanded="false" aria-controls="trip-egg-message"><img src="images/usagi-vector-v2.svg" alt="" width="25" height="25"> <span id="trip-egg-label">發現旅程小彩蛋</span></button>
-    <div id="trip-egg-message" class="trip-egg-message" role="status" hidden></div>
-    <canvas id="sakura-fireworks" class="sakura-fireworks" aria-hidden="true" hidden></canvas>
+  <div class="trip-dialog-heading"><div class="trip-heading-main"><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f5a4b8" stroke="#fff1f4" stroke-width="1.2"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#fff1c5"/></svg><div><h2 id="trip-dialog-title">行程預約資訊</h2><svg class="trip-heading-wave" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13Q42 -1 79 10T155 12T227 8T297 6" fill="none" stroke="#b8d298" stroke-width="5" stroke-linecap="round"/></svg></div></div><button type="button" class="trip-close" aria-label="關閉視窗">×</button></div>
+  <div class="trip-cute-summary">
+    <div class="trip-cute-info"><h3 id="trip-name"></h3>
+      <div class="trip-duration-row"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h5"/></svg><p id="trip-duration"></p></div>
+      <p class="trip-price" id="trip-price"></p>
+      <img class="trip-reference-mascots" src="data:image/webp;base64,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" alt="小八、烏薩奇與吉伊" width="240" height="99">
+    </div>
+    <div class="trip-picture"><img id="trip-preview-photo" class="trip-preview-photo" src="images/fuji1.jpg" alt="行程風景"><span class="trip-picture-petal" aria-hidden="true">❀</span></div>
+    <svg class="trip-bottom-wave" viewBox="0 0 800 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q55 2 110 12T220 12T330 11T440 11T550 12T660 10T800 12V30H0Z" fill="#bdd69c"/></svg>
   </div>
-  <a class="trip-contact" href="contact.html#contact-info">🌸 前往聯絡預約 <span aria-hidden="true">›</span></a>
+  <a class="trip-contact" href="contact.html#contact-info" aria-label="立即預約，前往聯絡頁面"><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f5a4b8" stroke="#fff1f4" stroke-width="1.2"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#fff1c5"/></svg><svg viewBox="0 0 24 24" class="trip-calendar" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m4 0h1M7 17h1m3 0h1m4 0h1"/></svg><span>立即預約</span><span class="trip-cta-arrow" aria-hidden="true">›</span><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f5a4b8" stroke="#fff1f4" stroke-width="1.2"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#fff1c5"/></svg></a>
 </dialog>
 <script id="course-booking-behavior">
 (function(){
   var dialog=document.getElementById("trip-dialog");
-  if(!dialog) return;
+  if(!dialog)return;
   var opener=null;
   var closeButton=dialog.querySelector(".trip-close");
-  var eggButton=document.getElementById("trip-easter-egg");
-  var eggLabel=document.getElementById("trip-egg-label");
-  var eggMessage=document.getElementById("trip-egg-message");
-  var eggs={
-    "fuji-trip-1":{label:"櫻花小彩蛋",message:"🌸 解鎖櫻花旅人！皮卡丘為你收藏了一片春天，願每一張旅遊照片都留住好心情。"},
-    "fuji-trip-2":{label:"五重塔小彩蛋",message:"📸 解鎖攝影旅人！烏薩奇的今日任務：找出你最喜歡的富士山取景角度。"},
-    "fuji-trip-3":{label:"秘境小彩蛋",message:"⚡ 解鎖秘境探險家！吉伊已為你的下一段旅程充滿電，帶著好奇心出發吧。"}
-  };
-  var currentEgg=null;
-  var fireworks=document.getElementById("sakura-fireworks");
-  var fireFrame=0, fireGeneration=0;
-  function stopFireworks(){
-    fireGeneration++;
-    if(fireFrame)cancelAnimationFrame(fireFrame);
-    fireFrame=0;
-    fireworks.hidden=true;
-  }
-  function showFireworks(){
-    stopFireworks();
-    fireworks.hidden=false;
-    var ctx=fireworks.getContext("2d");
-    if(!ctx){fireworks.hidden=true;return;}
-    var w=fireworks.clientWidth||380,h=fireworks.clientHeight||150;
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    fireworks.width=Math.round(w*dpr);fireworks.height=Math.round(h*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var generation=fireGeneration, start=performance.now();
-    var colors=["#ffc0d7","#ffe0a0","#f8a1c6","#e6cbff","#fff4d8"];
-    var bursts=[{x:.24,y:.45,t:0,r:48},{x:.72,y:.38,t:.30,r:58},{x:.48,y:.56,t:.67,r:46},{x:.84,y:.56,t:1.08,r:38},{x:.16,y:.27,t:1.28,r:36}];
-    var particles=[];
-    bursts.forEach(function(b,i){
-      for(var j=0;j<40;j++){
-        var a=2*Math.PI*j/40, speed=b.r*(.76+Math.random()*.30);
-        particles.push({x:b.x*w,y:b.y*h,t:b.t,a:a,s:speed,c:colors[(j+i*2)%colors.length],size:1+Math.random()*1.1});
-      }
-    });
-    var petals=Array.from({length:13},function(_,i){return {x:Math.random()*w,y:Math.random()*h,phase:Math.random()*6.28,s:2.4+Math.random()*2.2,v:10+Math.random()*13};});
-    function paint(t,still){
-      ctx.globalAlpha=1;
-      var bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,"#29243e");bg.addColorStop(.55,"#423450");bg.addColorStop(1,"#242438");
-      ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-      for(var i=0;i<24;i++){ctx.fillStyle=i%4===0?"#f5d4a9":"#d9d5e9";ctx.globalAlpha=.22+(i%4)*.09;ctx.beginPath();ctx.arc((i*73.7+13)%w,(i*31.9+11)%h,i%5===0?1.05:.6,0,Math.PI*2);ctx.fill();}
-      particles.forEach(function(p){
-        var age=still?.70:t-p.t;
-        if(age<0||age>1.5)return;
-        var life=age/1.5,dist=p.s*(1-Math.exp(-age*2.8));
-        var x=p.x+Math.cos(p.a)*dist,y=p.y+Math.sin(p.a)*dist+age*age*11;
-        var tail=p.s*.10*(1-life);
-        ctx.globalAlpha=(1-life)*.84;ctx.strokeStyle=p.c;ctx.lineWidth=p.size;ctx.lineCap="round";
-        ctx.beginPath();ctx.moveTo(x-Math.cos(p.a)*tail,y-Math.sin(p.a)*tail);ctx.lineTo(x,y);ctx.stroke();
-        ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=5;ctx.beginPath();ctx.arc(x,y,p.size*.68,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-      });
-      petals.forEach(function(p){
-        var x=(p.x+Math.sin(t*1.4+p.phase)*16+w)%w,y=(p.y+t*p.v)%h;
-        ctx.save();ctx.globalAlpha=.52;ctx.translate(x,y);ctx.rotate(p.phase+t*.55);ctx.fillStyle="#ffd0df";ctx.beginPath();ctx.ellipse(0,0,p.s,p.s*.52,0,0,Math.PI*2);ctx.fill();ctx.restore();
-      });
-      ctx.globalAlpha=1;
-    }
-    var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(reduced){paint(.7,true);return;}
-    function tick(now){
-      if(generation!==fireGeneration||!dialog.open||fireworks.hidden)return;
-      var t=(now-start)/1000;
-      if(t<3.35){paint(t,false);fireFrame=requestAnimationFrame(tick);}
-      else{paint(.7,true);fireFrame=0;}
-    }
-    paint(0,false);fireFrame=requestAnimationFrame(tick);
-  }
-  eggButton.addEventListener("click",function(){
-    if(!currentEgg)return;
-    var expanded=eggButton.getAttribute("aria-expanded")==="true";
-    eggButton.setAttribute("aria-expanded",String(!expanded));
-    eggLabel.textContent=expanded?currentEgg.label:"收起小彩蛋";
-    eggMessage.hidden=expanded;
-    eggMessage.textContent=expanded?"":currentEgg.message;
-    if(!expanded&&currentEgg===eggs["fuji-trip-1"])showFireworks();
-    else stopFireworks();
-  });
   document.querySelectorAll(".shop-book").forEach(function(btn){
     btn.addEventListener("click",function(){
       var card=btn.closest(".shop-product");
       var photo=card.querySelector(".shop-photo");
       var preview=document.getElementById("trip-preview-photo");
       if(photo&&preview){preview.src=photo.currentSrc||photo.src;preview.alt=photo.alt||"行程風景";}
-      stopFireworks();
-      currentEgg=card.id==="fuji-trip-1"?null:(eggs[card.id]||null);
-      eggButton.hidden=!currentEgg;
-      eggButton.setAttribute("aria-expanded","false");
-      eggLabel.textContent=currentEgg?currentEgg.label:"旅程小彩蛋";
-      eggMessage.hidden=true;
-      eggMessage.textContent="";
       document.getElementById("trip-name").textContent=card.querySelector("h4").textContent;
       document.getElementById("trip-duration").textContent=card.querySelector(".shop-duration").textContent;
       document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
       opener=btn;
-      if(typeof dialog.showModal==="function") { dialog.showModal(); closeButton.focus(); }
-      else { window.alert(document.getElementById("trip-name").textContent+"\n"+document.getElementById("trip-duration").textContent+"\n"+document.getElementById("trip-price").textContent+"\n此為課程展示，非實際交易。"); }
+      if(typeof dialog.showModal==="function"){dialog.showModal();closeButton.focus();}
+      else{window.alert(document.getElementById("trip-name").textContent+"\n"+document.getElementById("trip-duration").textContent+"\n"+document.getElementById("trip-price").textContent+"\n此為課程展示，非實際交易。");}
     });
   });
-  closeButton.addEventListener("click",function(){if(dialog.open) dialog.close();});
-  dialog.addEventListener("close",function(){stopFireworks();if(opener) opener.focus();});
-  dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+  closeButton.addEventListener("click",function(){if(dialog.open)dialog.close();});
+  dialog.addEventListener("close",function(){if(opener)opener.focus();});
+  dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 }());
 </script>
 </body>
