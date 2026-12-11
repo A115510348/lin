@@ -283,6 +283,30 @@ body { background:#fff; }
 #trip-dialog .trip-contact,#trip-dialog.trip-maple-theme .trip-contact{width:100%;min-width:0;padding:12px 10px;}
 }
 </style>
+<style id="trip-detail-experience">
+#trip-dialog{--trip-accent:#345b32;--trip-tint:#eff3e7;}
+#trip-dialog.trip-maple-theme{--trip-accent:#862d31;--trip-tint:#f5e8db;}
+#trip-dialog .trip-extra{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;position:relative;z-index:1;margin:0 0 16px;}
+#trip-dialog .trip-itinerary,#trip-dialog .trip-estimate{min-width:0;background:rgba(255,255,255,.82);border:1px solid rgba(100,90,70,.13);border-radius:14px;padding:15px 16px;color:#383d36;}
+#trip-dialog .trip-extra h4{font-size:1.07rem;font-weight:750;color:var(--trip-accent);margin:0 0 9px;}
+#trip-dialog .trip-extra h4 span{font-size:.62rem;font-weight:600;letter-spacing:.12em;margin-left:5px;opacity:.7;}
+#trip-dialog #trip-experience{font-size:.86rem;line-height:1.6;margin:0 0 9px;}
+#trip-dialog #trip-stops{list-style:none;margin:0 0 8px;padding:0 0 0 11px;border-left:1px solid var(--trip-accent);}
+#trip-dialog #trip-stops li{position:relative;display:flex;gap:10px;align-items:baseline;font-size:.83rem;line-height:1.5;padding:3px 0;}
+#trip-dialog #trip-stops li::before{content:"";position:absolute;left:-15px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--trip-accent);}
+#trip-dialog .trip-stop-time{white-space:nowrap;color:var(--trip-accent);font-weight:700;}
+#trip-dialog .trip-extra small{display:block;font-size:.72rem;line-height:1.45;color:#686b60;}
+#trip-dialog .trip-quantity-row,#trip-dialog .trip-total-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.87rem;}
+#trip-dialog .trip-stepper{display:flex;align-items:center;border:1px solid #d6d9ce;border-radius:9px;overflow:hidden;background:white;}
+#trip-dialog .trip-stepper button{border:0;background:var(--trip-tint);color:var(--trip-accent);width:34px;height:36px;font-size:1.2rem;cursor:pointer;}
+#trip-dialog .trip-stepper button:disabled{opacity:.4;cursor:default;}
+#trip-dialog .trip-stepper input{box-sizing:border-box;border:0;width:42px;text-align:center;font-size:1rem;color:#30352f;padding:5px 0;appearance:textfield;-moz-appearance:textfield;}
+#trip-dialog .trip-stepper input::-webkit-inner-spin-button,#trip-dialog .trip-stepper input::-webkit-outer-spin-button{appearance:none;margin:0;}
+#trip-dialog .trip-stepper button:focus-visible,#trip-dialog .trip-stepper input:focus-visible{outline:2px solid var(--trip-accent);outline-offset:-2px;}
+#trip-dialog .trip-total-row{margin:14px 0 7px;padding:10px 0 0;border-top:1px solid #dfdfd7;}
+#trip-dialog #trip-total{color:var(--trip-accent);font-size:clamp(1.05rem,2vw,1.4rem);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;}
+@media(max-width:575.98px){#trip-dialog .trip-extra{grid-template-columns:1fr;gap:9px;}#trip-dialog .trip-itinerary,#trip-dialog .trip-estimate{padding:13px;}}
+</style>
 </head>
 <body>
 <!-- 頁首/開始 -->
@@ -560,7 +584,21 @@ body { background:#fff; }
     <div class="trip-picture"><img id="trip-preview-photo" class="trip-preview-photo" src="images/fuji1.jpg" alt="行程風景"><span class="trip-picture-petal" aria-hidden="true">❀</span></div>
     <svg class="trip-bottom-wave" viewBox="0 0 800 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q55 2 110 12T220 12T330 11T440 11T550 12T660 10T800 12V30H0Z" fill="#b9d77c"/></svg>
   </div>
-  <a class="trip-contact" href="contact.html#contact-info" aria-label="立即預約，前往聯絡頁面"><svg class="trip-maple-icon" viewBox="-39 -44 78 83" aria-hidden="true"><g transform="translate(0 0) rotate(-12) scale(0.92)"><path d="M0 27C-1 18 -3 10 -7 5L-12 10 -13 5 -23 8 -20 2 -30 -2 -23 -5 -34 -15 -23 -12 -25 -18 -15 -14 -17 -24 -10 -18 -9 -29 -4 -21 0 -39 4 -21 9 -29 10 -18 17 -24 15 -14 25 -18 23 -12 34 -15 23 -5 30 -2 20 2 23 8 13 5 12 10 7 5C3 10 1 18 0 27Z" fill="#a32129"/><path d="M0 34Q-1 14 0 -32M0 7L-24 -11M0 7L24 -11M0 -2L-13 -19M0 -2L13 -19" stroke="#f1b67b" stroke-opacity=".65" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M0 34Q-1 26 0 17" fill="none" stroke="#77301e" stroke-width="1.7" stroke-linecap="round"/></g></svg><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f58da9" stroke="#fff8f8" stroke-width="1.7"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#ffdb69"/></svg><svg viewBox="0 0 24 24" class="trip-calendar" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m4 0h1M7 17h1m3 0h1m4 0h1"/></svg><span>立即預約</span><span class="trip-cta-arrow" aria-hidden="true">›</span><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f58da9" stroke="#fff8f8" stroke-width="1.7"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#ffdb69"/></svg><svg class="trip-maple-icon" viewBox="-39 -44 78 83" aria-hidden="true"><g transform="translate(0 0) rotate(-12) scale(0.92)"><path d="M0 27C-1 18 -3 10 -7 5L-12 10 -13 5 -23 8 -20 2 -30 -2 -23 -5 -34 -15 -23 -12 -25 -18 -15 -14 -17 -24 -10 -18 -9 -29 -4 -21 0 -39 4 -21 9 -29 10 -18 17 -24 15 -14 25 -18 23 -12 34 -15 23 -5 30 -2 20 2 23 8 13 5 12 10 7 5C3 10 1 18 0 27Z" fill="#a32129"/><path d="M0 34Q-1 14 0 -32M0 7L-24 -11M0 7L24 -11M0 -2L-13 -19M0 -2L13 -19" stroke="#f1b67b" stroke-opacity=".65" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M0 34Q-1 26 0 17" fill="none" stroke="#77301e" stroke-width="1.7" stroke-linecap="round"/></g></svg></a>
+  <section class="trip-extra" aria-label="行程詳細資訊">
+  <div class="trip-itinerary">
+    <h4>旅程亮點 <span>ITINERARY</span></h4>
+    <p id="trip-experience"></p>
+    <ol id="trip-stops"></ol>
+    <small>行程安排為網站示範，實際內容依確認為準。</small>
+  </div>
+  <div class="trip-estimate">
+    <h4>費用試算</h4>
+    <div class="trip-quantity-row"><label for="trip-quantity">同行人數</label><div class="trip-stepper"><button type="button" id="trip-minus" aria-label="減少一人">−</button><input id="trip-quantity" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" aria-label="同行人數"><button type="button" id="trip-plus" aria-label="增加一人">+</button></div></div>
+    <div class="trip-total-row"><span>預估總費用</span><output id="trip-total" for="trip-quantity" aria-live="polite"></output></div>
+    <small>以每人頁面標示價格試算，非正式訂單。</small>
+  </div>
+</section>
+<a class="trip-contact" href="contact.html#contact-info" aria-label="立即預約，前往聯絡頁面"><svg class="trip-maple-icon" viewBox="-39 -44 78 83" aria-hidden="true"><g transform="translate(0 0) rotate(-12) scale(0.92)"><path d="M0 27C-1 18 -3 10 -7 5L-12 10 -13 5 -23 8 -20 2 -30 -2 -23 -5 -34 -15 -23 -12 -25 -18 -15 -14 -17 -24 -10 -18 -9 -29 -4 -21 0 -39 4 -21 9 -29 10 -18 17 -24 15 -14 25 -18 23 -12 34 -15 23 -5 30 -2 20 2 23 8 13 5 12 10 7 5C3 10 1 18 0 27Z" fill="#a32129"/><path d="M0 34Q-1 14 0 -32M0 7L-24 -11M0 7L24 -11M0 -2L-13 -19M0 -2L13 -19" stroke="#f1b67b" stroke-opacity=".65" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M0 34Q-1 26 0 17" fill="none" stroke="#77301e" stroke-width="1.7" stroke-linecap="round"/></g></svg><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f58da9" stroke="#fff8f8" stroke-width="1.7"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#ffdb69"/></svg><svg viewBox="0 0 24 24" class="trip-calendar" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m4 0h1M7 17h1m3 0h1m4 0h1"/></svg><span>立即預約</span><span class="trip-cta-arrow" aria-hidden="true">›</span><svg class="trip-flower" viewBox="0 0 50 50" aria-hidden="true"><g fill="#f58da9" stroke="#fff8f8" stroke-width="1.7"><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(0 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(72 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(144 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(216 25 25)"/><path d="M25 25C12 19 14 5 21 6L25 10 29 6C36 5 38 19 25 25Z" transform="rotate(288 25 25)"/></g><circle cx="25" cy="25" r="4" fill="#ffdb69"/></svg><svg class="trip-maple-icon" viewBox="-39 -44 78 83" aria-hidden="true"><g transform="translate(0 0) rotate(-12) scale(0.92)"><path d="M0 27C-1 18 -3 10 -7 5L-12 10 -13 5 -23 8 -20 2 -30 -2 -23 -5 -34 -15 -23 -12 -25 -18 -15 -14 -17 -24 -10 -18 -9 -29 -4 -21 0 -39 4 -21 9 -29 10 -18 17 -24 15 -14 25 -18 23 -12 34 -15 23 -5 30 -2 20 2 23 8 13 5 12 10 7 5C3 10 1 18 0 27Z" fill="#a32129"/><path d="M0 34Q-1 14 0 -32M0 7L-24 -11M0 7L24 -11M0 -2L-13 -19M0 -2L13 -19" stroke="#f1b67b" stroke-opacity=".65" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M0 34Q-1 26 0 17" fill="none" stroke="#77301e" stroke-width="1.7" stroke-linecap="round"/></g></svg></a>
 </dialog>
 <script id="course-booking-behavior">
 (function(){
@@ -568,6 +606,26 @@ body { background:#fff; }
   if(!dialog)return;
   var opener=null;
   var closeButton=dialog.querySelector(".trip-close");
+  var trips={
+    "fuji-trip-1":{experience:"湖畔慢遊，從櫻花枝間捕捉富士山與湖水的倒影。",stops:[["1 小時","湖畔漫步"],["2 小時","賞櫻與風景攝影"],["1 小時","自由休憩與回程"]]},
+    "fuji-trip-2":{experience:"從新倉山的高處欣賞五重塔、櫻花與富士山交織的經典構圖。",stops:[["2 小時","前往新倉山與步行探索"],["3 小時","五重塔賞櫻與攝影"],["3 小時","休憩、自由活動與回程"]]},
+    "fuji-trip-3":{experience:"以悠閒步調探索富士山周邊景色，尋找不同角度的雪山與櫻花。",stops:[["2 小時","周邊自然景觀探索"],["3 小時","賞櫻與富士山取景"],["3 小時","自由活動與回程"]]}
+  };
+  var quantity=document.getElementById("trip-quantity"),minus=document.getElementById("trip-minus"),plus=document.getElementById("trip-plus"),total=document.getElementById("trip-total"),unitPrice=0;
+  function count(){return Math.max(1,Math.min(10,Math.trunc(Number(quantity.value)||1)));}
+  function updateTotal(){var n=count();quantity.value=n;minus.disabled=n<=1;plus.disabled=n>=10;total.textContent="NT$ "+(unitPrice*n).toLocaleString("en-US");}
+  minus.addEventListener("click",function(){quantity.value=count()-1;updateTotal();});
+  plus.addEventListener("click",function(){quantity.value=count()+1;updateTotal();});
+  quantity.addEventListener("input",function(){if(quantity.value!==""){var n=count();total.textContent="NT$ "+(unitPrice*n).toLocaleString("en-US");minus.disabled=n<=1;plus.disabled=n>=10;}});
+  quantity.addEventListener("change",updateTotal);
+  function loadDetails(card){
+    var data=trips[card.id];
+    document.getElementById("trip-experience").textContent=data.experience;
+    var list=document.getElementById("trip-stops");list.textContent="";
+    data.stops.forEach(function(stop){var li=document.createElement("li"),time=document.createElement("span"),label=document.createElement("span");time.className="trip-stop-time";time.textContent=stop[0];label.textContent=stop[1];li.appendChild(time);li.appendChild(label);list.appendChild(li);});
+    unitPrice=Number(card.querySelector(".shop-price h5").textContent.replace(/[^0-9]/g,""));
+    quantity.value=1;updateTotal();
+  }
   document.querySelectorAll(".shop-book").forEach(function(btn){
     btn.addEventListener("click",function(){
       var card=btn.closest(".shop-product");
@@ -587,6 +645,7 @@ body { background:#fff; }
       }
       document.getElementById("trip-duration").textContent=card.querySelector(".shop-duration").textContent;
       document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
+      loadDetails(card);
       opener=btn;
       if(typeof dialog.showModal==="function"){dialog.showModal();closeButton.focus();}
       else{window.alert(document.getElementById("trip-name").textContent+"\n"+document.getElementById("trip-duration").textContent+"\n"+document.getElementById("trip-price").textContent+"\n此為課程展示，非實際交易。");}
