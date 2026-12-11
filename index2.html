@@ -205,18 +205,30 @@ body { background:#fff; }
 <style id="conan-trip-theme">
 #trip-dialog .trip-conan-art[hidden]{display:none!important;}
 #trip-dialog .trip-conan-art{width:100%;max-width:330px;margin-top:auto;}
-#trip-dialog .trip-conan-art img{display:block;width:auto;height:clamp(140px,24vh,220px);max-width:100%;object-fit:contain;margin:0 auto;} #trip-dialog .trip-conan-credit{display:block;text-align:center;font-size:.65rem;color:#526986;line-height:1.4;margin:3px 0 12px;text-decoration:underline;}
-#trip-dialog.trip-conan-theme{background:radial-gradient(ellipse at 95% 0%,#f8d0dd,transparent 44%),linear-gradient(145deg,#f0f7ff,#e3eefb 58%,#fff0ed);color:#25476e;}
-#trip-dialog.trip-conan-theme .trip-cute-summary{background:linear-gradient(135deg,#e1edfc,#fffaf6 58%,#fae8ed);}
-#trip-dialog.trip-conan-theme h2,#trip-dialog.trip-conan-theme h3,#trip-dialog.trip-conan-theme .trip-close{color:#24486c;}
-#trip-dialog.trip-conan-theme .trip-duration-row{background:#dce9fa;color:#305477;}
-#trip-dialog.trip-conan-theme .trip-heading-wave path{stroke:#8badd8;}
-#trip-dialog.trip-conan-theme .trip-bottom-wave path{fill:#b0cde9;}
-#trip-dialog.trip-conan-theme .trip-garden>path:first-child{fill:#bdd6ee;}
-#trip-dialog.trip-conan-theme .trip-contact{background:linear-gradient(180deg,#86b7e9,#4b85c8 30%,#2c61a3 75%,#285991);box-shadow:0 7px 19px #4476b455,inset 0 3px 7px #ffffff50;text-shadow:0 1px 2px #214e7f;}
-#trip-dialog.trip-conan-theme .trip-contact:hover{background:linear-gradient(180deg,#9bc8f5,#518ed4 30%,#2d66ad 75%,#285991);}
+#trip-dialog .trip-conan-art img{display:block;width:auto;height:clamp(140px,24vh,220px);max-width:100%;object-fit:contain;margin:0 auto;}
+#trip-dialog .trip-conan-credit{display:block;text-align:center;font-size:.65rem;color:#526986;line-height:1.4;margin:3px 0 12px;text-decoration:underline;}
+#trip-dialog.trip-conan-theme{background:radial-gradient(ellipse at 100% 0%,#dce8f7 0%,transparent 55%),linear-gradient(145deg,#faf8f2,#edf2f8 65%,#dce6f3);color:#193858;border:4px solid #fff;box-shadow:0 18px 55px #182c4655;}
+#trip-dialog.trip-conan-theme .trip-blossom-branch,
+#trip-dialog.trip-conan-theme .trip-garden,
+#trip-dialog.trip-conan-theme .trip-flower,
+#trip-dialog.trip-conan-theme .trip-picture-petal,
+#trip-dialog.trip-conan-theme .trip-title-petal,
+#trip-dialog.trip-conan-theme .trip-bottom-wave{display:none!important;}
+#trip-dialog.trip-conan-theme .trip-heading-main{align-items:center;gap:12px;}
+#trip-dialog.trip-conan-theme .trip-heading-main::before{content:"";display:block;flex:none;width:clamp(32px,5vw,54px);aspect-ratio:1;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='26' cy='25' r='18' fill='%23f8fbff' stroke='%231d416c' stroke-width='5'/%3E%3Cpath d='M39 38L55 54' stroke='%231d416c' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M16 21Q19 15 26 15' fill='none' stroke='%2387b8df' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M47 7L55 11L47 15Z M63 7L55 11L63 15Z' fill='%23ba393b'/%3E%3C/svg%3E");}
+#trip-dialog.trip-conan-theme .trip-heading-wave{height:3px;margin-top:10px;background:linear-gradient(90deg,#b9383e 0 18%,#244b77 18% 100%);border-radius:3px;}
+#trip-dialog.trip-conan-theme .trip-heading-wave path{display:none;}
+#trip-dialog.trip-conan-theme h2,#trip-dialog.trip-conan-theme h3,#trip-dialog.trip-conan-theme .trip-close{color:#193858;}
+#trip-dialog.trip-conan-theme .trip-close{border-radius:50%;}
+#trip-dialog.trip-conan-theme .trip-cute-summary{background:linear-gradient(135deg,#fffdf8,#e8eff8);border:1px solid #d7e1ed;border-radius:19px;padding-bottom:12px;box-shadow:0 3px 12px #173a5d0a;}
+#trip-dialog.trip-conan-theme .trip-duration-row{background:#dfe9f5;color:#24486c;}
+#trip-dialog.trip-conan-theme .trip-price{color:#b82c36;text-shadow:none;}
+#trip-dialog.trip-conan-theme .trip-price-rays{display:none;}
+#trip-dialog.trip-conan-theme .trip-picture{border:2px solid #fff;border-radius:17px;margin-bottom:0;}
+#trip-dialog.trip-conan-theme .trip-contact{background:linear-gradient(165deg,#4777ad,#234b7e 55%,#173858);border:2px solid #fff;box-shadow:0 5px 16px #254b7b40;text-shadow:none;}
+#trip-dialog.trip-conan-theme .trip-contact:hover{background:linear-gradient(165deg,#5989bf,#2e598b 55%,#193c60);}
 #trip-dialog.trip-conan-theme .trip-contact:focus-visible{outline-color:#356da8;}
-@media(max-width:575.98px){#trip-dialog .trip-conan-art{max-width:230px;}}
+@media(max-width:575.98px){#trip-dialog .trip-conan-art{max-width:230px;}#trip-dialog.trip-conan-theme .trip-picture{height:150px;}}
 </style>
 <style id="trip-no-mascot-spacing">
 #trip-dialog:not(.trip-conan-theme) .trip-cute-info { justify-content:center; padding-bottom:22px; }
