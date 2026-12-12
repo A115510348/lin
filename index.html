@@ -234,19 +234,6 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
 .career-editorial .career-photo-caption{margin:10px 2px 0;text-align:right;color:#315f86;font-size:.85rem;letter-spacing:.08em;}
 @media(max-width:767.98px){.artist-panel.career-editorial{padding:22px 17px;}.artist-panel.career-editorial .artist-copy{padding:0 0 20px;}.career-editorial .career-item{grid-template-columns:36px minmax(0,1fr);gap:10px;}.career-editorial .career-icon{width:36px;height:36px;}}
 </style>
-<style id="stable-page-navigation">
-html{scrollbar-gutter:stable;}
-body{animation:none!important;}
-.course-reveal-now{animation:none!important;transform:none!important;opacity:1!important;}
-.navbar.bg789 .navbar-nav .nav-link,.navbar.bg789 .navbar-nav .nav-link.active{font-weight:600;transition:none;}
-.navbar.bg789 .navbar-brand{flex:0 0 auto;}
-.navbar.bg789 .navbar-brand img{width:50px;height:50px;display:block;}
-@media(min-width:992px){.navbar.bg789 .navbar-nav>.nav-item>.nav-link{min-width:3.25rem;text-align:center;white-space:nowrap;}.navbar.bg789 .navbar-nav>.nav-item:first-child>.nav-link{min-width:4.1rem;}}
-@supports not (scrollbar-gutter:stable){html{overflow-y:scroll;}}
-html.music-route-open{overflow:hidden;scrollbar-gutter:auto;}
-#site-inner-page,.site-route-pending{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#f7f5ef;}
-.site-route-pending{visibility:hidden;pointer-events:none;z-index:9999;}
-</style>
 </head>
     <body id="site-top">
         <header class="container">
@@ -571,7 +558,7 @@ html.music-route-open{overflow:hidden;scrollbar-gutter:auto;}
     var base = new URL("./", location.href);
     var home = new URL("index.html", base);
     var allowed = new Set(["index.html", "index2.html", "contact.html"]);
-    var started = false, activeFrame = null, pendingFrame = null, savedScroll = 0;
+    var started = false, activeFrame = null, savedScroll = 0;
     var bar = document.createElement("div");
     bar.id = "site-video-dock-bar";
     bar.hidden = true;
@@ -583,12 +570,10 @@ html.music-route-open{overflow:hidden;scrollbar-gutter:auto;}
         return allowed.has(name) ? name : "";
     }
     function syncDock() {
-        document.documentElement.classList.toggle("music-route-open", !!activeFrame);
         document.body.classList.toggle("music-page-open", !!activeFrame);
         bar.hidden = !activeFrame;
     }
     function restoreHome(url) {
-        if (pendingFrame) { pendingFrame.remove(); pendingFrame = null; }
         if (activeFrame) { activeFrame.remove(); activeFrame = null; }
         syncDock();
         document.title = originalTitle;
@@ -602,40 +587,29 @@ html.music-route-open{overflow:hidden;scrollbar-gutter:auto;}
         if (!name) return;
         if (push && url.href !== location.href) history.pushState({musicNavigation:true}, "", url.href);
         if (name === "index.html") { restoreHome(url); return; }
-        if (!activeFrame && !pendingFrame) savedScroll = window.scrollY;
-        if (pendingFrame) { pendingFrame.remove(); pendingFrame = null; }
+        if (!activeFrame) savedScroll = window.scrollY;
+        else activeFrame.remove();
         var frame = document.createElement("iframe");
-        frame.className = "site-route-pending";
+        frame.id = "site-inner-page";
         frame.title = name === "contact.html" ? "聯絡" : "商品";
         frame.setAttribute("allowfullscreen", "");
-        pendingFrame = frame;
+        activeFrame = frame;
         frame.addEventListener("load", function () {
-            if (pendingFrame !== frame && activeFrame !== frame) return;
-            var doc = null;
+            if (activeFrame !== frame) return;
             try {
+                var doc = frame.contentDocument;
                 var current = new URL(frame.contentWindow.location.href);
                 if (current.href === "about:blank") return;
-                if (pageName(current) === "index.html") {
-                    history.replaceState({musicNavigation:true},"",current.href);
-                    restoreHome(current); return;
+                if (pageName(current) === "index.html") { history.replaceState({musicNavigation:true},"",current.href); restoreHome(current); return; }
+                if (doc) {
+                    document.title = doc.title || originalTitle;
+                    doc.addEventListener("click", routeClick, true);
                 }
-                doc = frame.contentDocument;
             } catch(e) { /* External navigation remains under browser control. */ }
-            if (pendingFrame === frame) {
-                if (activeFrame) activeFrame.remove();
-                activeFrame = frame;
-                pendingFrame = null;
-                frame.id = "site-inner-page";
-                frame.className = "";
-                syncDock();
-            }
-            if (doc) {
-                document.title = doc.title || originalTitle;
-                doc.addEventListener("click", routeClick, true);
-            }
         });
         frame.src = url.href;
         document.body.appendChild(frame);
+        syncDock();
     }
     function routeClick(event) {
         if (!started || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -657,12 +631,10 @@ html.music-route-open{overflow:hidden;scrollbar-gutter:auto;}
         var url = new URL(location.href);
         if (pageName(url)) openRoute(url, false);
     });
-    window.addEventListener("site-video-playing", function () { started = true; if ("scrollRestoration" in history) history.scrollRestoration = "manual"; });
+    window.addEventListener("site-video-playing", function () { started = true; });
     bar.querySelector("button").addEventListener("click", function () {
         window.dispatchEvent(new Event("site-video-stop"));
         started = false;
-        if ("scrollRestoration" in history) history.scrollRestoration = "auto";
-        if (pendingFrame) { var pendingUrl = pendingFrame.src; pendingFrame.remove(); pendingFrame = null; location.replace(pendingUrl); return; }
         if (activeFrame) {
             var url = activeFrame.src;
             try { url = activeFrame.contentWindow.location.href; } catch(e) {}
