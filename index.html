@@ -217,22 +217,21 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
 @media(max-width:420px){.artist-profile .profile-facts > div{grid-template-columns:4.6em minmax(0,1fr);gap:.15em;}}
 </style>
 <style id="career-editorial">
-.artist-panel.career-editorial{position:relative;isolation:isolate;overflow:hidden;background:#f3eadd;border:1px solid #dfd3c2;border-radius:20px;padding:clamp(20px,3.2vw,40px);align-items:center;box-shadow:0 7px 24px #594a3810;}
-.career-editorial::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,.64),transparent 66%),repeating-linear-gradient(135deg,transparent 0 110px,rgba(151,129,94,.055) 110px 128px,transparent 128px 235px);mask-image:linear-gradient(90deg,#000,transparent 80%);}
-.career-editorial::after{content:"";position:absolute;bottom:0;left:0;right:0;height:7px;background:#cdb391;z-index:-1;}
-.artist-panel.career-editorial .artist-copy{padding:0 clamp(12px,2.3vw,30px) 0 0;}
-.career-editorial .artist-kicker{color:#315f86;font-size:clamp(.8rem,1.1vw,.95rem);font-weight:700;letter-spacing:.11em;margin:0 0 10px;}
-.artist-panel.career-editorial #a2{color:#214d76;font-size:clamp(1.65rem,2.8vw,2.15rem);font-weight:750;margin:0 0 18px;line-height:1.3;padding-bottom:13px;border-bottom:1px solid #9aafbd;}
-.career-editorial .career-item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;}
-.career-editorial .career-item+.career-item{border-top:1px solid #d6cbbb;}
-.career-editorial .career-icon{width:42px;height:42px;display:grid;place-items:center;background:#315f86;color:#fff;border-radius:50%;}
-.career-editorial .career-icon svg{width:22px;height:22px;}
-.artist-panel.career-editorial .artist-subheading{color:#214d76;font-size:clamp(1.12rem,1.6vw,1.35rem);font-weight:750;line-height:1.4;margin:0 0 5px;}
-.artist-panel.career-editorial .artist-paragraph{color:#355b65!important;font-size:clamp(1.05rem,1.45vw,1.2rem);font-weight:550;line-height:1.7;margin:0;}
+.artist-panel.career-editorial{background:#f5f5f7;border:1px solid #e8e8eb;border-radius:20px;padding:clamp(20px,3.2vw,40px);align-items:center;box-shadow:none;}
+.artist-panel.career-editorial .artist-copy{padding:0 clamp(16px,2.7vw,34px) 0 0;}
+.artist-panel.career-editorial .artist-kicker{color:#626269;font-size:clamp(.8rem,1.1vw,.95rem);font-weight:600;letter-spacing:.07em;margin:0 0 12px;}
+.artist-panel.career-editorial #a2{color:#1d1d1f;font-size:clamp(1.65rem,3vw,2.45rem);font-weight:800;line-height:1.25;margin:0 0 10px;padding:0;border:0;}
+.career-editorial #a2 .hope-accent{color:#008cba;}
+.career-editorial .career-item{display:block;padding:15px 0;}
+.career-editorial .career-item+.career-item{border-top:1px solid #dedee3;}
+.artist-panel.career-editorial .artist-subheading{font-size:clamp(1.1rem,1.65vw,1.4rem);font-weight:750;line-height:1.4;margin:0 0 7px;}
+.career-editorial .song-blue .artist-subheading{color:#0066cc;}
+.career-editorial .song-teal .artist-subheading{color:#008078;}
+.career-editorial .song-gold .artist-subheading{color:#966810;}
+.artist-panel.career-editorial .artist-paragraph{color:#424245!important;font-size:clamp(1.03rem,1.45vw,1.2rem);font-weight:500;line-height:1.75;margin:0;}
 .artist-panel.career-editorial .artist-photo{padding:0;}
-.artist-panel.career-editorial .artist-photo.guitar-portrait img{display:block;width:100%;aspect-ratio:4/3;height:auto;max-height:none;object-fit:cover;object-position:50% 19%;border-radius:12px;border:3px solid #fffdf8;box-shadow:0 6px 18px #4d3e2920;}
-.career-editorial .career-photo-caption{margin:10px 2px 0;text-align:right;color:#315f86;font-size:.85rem;letter-spacing:.08em;}
-@media(max-width:767.98px){.artist-panel.career-editorial{padding:22px 17px;}.artist-panel.career-editorial .artist-copy{padding:0 0 20px;}.career-editorial .career-item{grid-template-columns:36px minmax(0,1fr);gap:10px;}.career-editorial .career-icon{width:36px;height:36px;}}
+.artist-panel.career-editorial .artist-photo.guitar-portrait img{display:block;width:100%;aspect-ratio:6/5;height:auto;max-height:none;object-fit:cover;object-position:50% 16%;border-radius:12px;border:0;box-shadow:none;background:#ececef;}
+@media(max-width:767.98px){.artist-panel.career-editorial{padding:22px 18px;}.artist-panel.career-editorial .artist-copy{padding:0 0 18px;}.career-editorial .career-item{padding:13px 0;}}
 </style>
 </head>
     <body id="site-top">
@@ -249,7 +248,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
                         <a class="nav-link dropdown-toggle active" aria-current="page" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">首頁</a>
                         <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
                             <li><a class="dropdown-item" href="#a1">認識盧廣仲</a></li>
-                            <li><a class="dropdown-item" href="#a2">從創作到舞台</a></li>                        
+                            <li><a class="dropdown-item" href="#a2">音樂與希望</a></li>                        
                         </ul>
                     </li>
                     <li class="nav-item">
@@ -343,11 +342,11 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
         <div class="container">
             <div class="row artist-panel career-editorial course-reveal">
  <div class="col-md-6 artist-copy">
- <p class="artist-kicker">MUSIC &amp; CAREER — 音樂與演藝</p>
- <h2 id="a2">從創作到舞台</h2>
- <div class="career-item"><span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg></span><div><h3 class="artist-subheading">創作靈感</h3><p class="artist-paragraph">從生活中尋找靈感，以細膩的旋律表達真實情感。</p></div></div>
- <div class="career-item"><span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M7 12a5 5 0 0 1 5-5m5 5a5 5 0 0 1-5 5"/></svg></span><div><h3 class="artist-subheading">音樂突破</h3><p class="artist-paragraph">融合民謠、搖滾、爵士與藍調，不斷探索新的音樂可能。</p></div></div>
- <div class="career-item"><span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg></span><div><h3 class="artist-subheading">舞台魅力</h3><p class="artist-paragraph">用自然的幽默與真誠的演唱，拉近與觀眾的距離。</p></div></div>
+ <p class="artist-kicker">MUSIC &amp; LIFE — 音樂與生活</p>
+ <h2 id="a2">音樂與<span class="hope-accent">希望</span></h2>
+ <div class="career-item song-blue"><h3 class="artist-subheading">幾分之幾</h3><p class="artist-paragraph">透過細膩的旋律，描寫生命中的相遇、陪伴與思念。</p></div>
+ <div class="career-item song-teal"><h3 class="artist-subheading">刻在我心底的名字</h3><p class="artist-paragraph">以歌聲呈現青春歲月中難以忘懷的情感與愛。</p></div>
+ <div class="career-item song-gold"><h3 class="artist-subheading">早安，晨之美！</h3><p class="artist-paragraph">以早餐為創作主題，用輕快的節奏為日常生活注入活力。</p></div>
  </div>
  <div class="col-md-6 artist-photo guitar-portrait"><img src="https://keedan.com/track/files/2021/06/210615_plain-me_captain-22.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images.jpg';"  class="img-fluid" alt="盧廣仲彈奏木吉他" title="圖片來源：KEEDAN / plain-me"></div>
  </div>
@@ -412,7 +411,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
     <script>
 (function () {
     "use strict";
-    var entries = [{"title":"認識盧廣仲","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 黑框眼鏡 台南 金曲獎 100種生活 2026 2027 台北跨年 臺北跨年 12月31日 50分鐘 出生 生日 1985 7月15日 仁德 淡江大學 西班牙語文學系 學歷 畢業 興趣 慢跑 籃球 寫歌 吉他 巨蟹座 三金 大滿貫 金馬 金鐘 短褲 對啊對啊 幾分之幾 刻在我心底的名字","body":"藝人介紹 盧廣仲 Crowd Lu 小隊長 在音樂裡，找到生活的光。 生日：1985 年 7 月 15 日（巨蟹座） 出生地：台南仁德 學歷：淡江大學西班牙語文學系 代表作品：《早安，晨之美！》、《魚仔》、《幾分之幾》、《刻在我心底的名字》、電視劇《花甲男孩轉大人》 重要成就：史上最年輕的三金（金曲、金馬、金鐘）大滿貫得主 招牌特色：黑框眼鏡、短褲、木吉他、熱愛吃早餐、口頭禪「對啊對啊！」 2026 台北跨年 2026年12月31日，他將參與台北跨年晚會，在倒數後登台帶來50分鐘演出，以歌聲陪伴大家迎接2027年。"},{"title":"活動資訊與旗山老街","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山老街 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山老街","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山老街 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"從創作到舞台","href":"index.html#a2","words":"音樂 音乐 風格 創作 靈感 民謠 搖滾 爵士 藍調 舞台 演唱會 吉他 演藝 代表歌曲與演藝經歷","body":"MUSIC & CAREER 音樂與演藝 從創作到舞台 創作靈感 從生活中尋找靈感，以細膩的旋律表達真實情感。 音樂突破 融合民謠、搖滾、爵士與藍調，不斷探索新的音樂可能。 舞台魅力 用自然的幽默與真誠的演唱，拉近與觀眾的距離。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 幾分之幾 几分之几 You Complete Me 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【幾分之幾 You Complete Me】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"漫步河口湖畔，欣賞富士山與櫻花交織的美麗風景 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"探索富士山周邊秘境，欣賞櫻花與雪山交織的夢幻美景。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
+    var entries = [{"title":"認識盧廣仲","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 黑框眼鏡 台南 金曲獎 100種生活 2026 2027 台北跨年 臺北跨年 12月31日 50分鐘 出生 生日 1985 7月15日 仁德 淡江大學 西班牙語文學系 學歷 畢業 興趣 慢跑 籃球 寫歌 吉他 巨蟹座 三金 大滿貫 金馬 金鐘 短褲 對啊對啊 幾分之幾 刻在我心底的名字","body":"藝人介紹 盧廣仲 Crowd Lu 小隊長 在音樂裡，找到生活的光。 生日：1985 年 7 月 15 日（巨蟹座） 出生地：台南仁德 學歷：淡江大學西班牙語文學系 代表作品：《早安，晨之美！》、《魚仔》、《幾分之幾》、《刻在我心底的名字》、電視劇《花甲男孩轉大人》 重要成就：史上最年輕的三金（金曲、金馬、金鐘）大滿貫得主 招牌特色：黑框眼鏡、短褲、木吉他、熱愛吃早餐、口頭禪「對啊對啊！」 2026 台北跨年 2026年12月31日，他將參與台北跨年晚會，在倒數後登台帶來50分鐘演出，以歌聲陪伴大家迎接2027年。"},{"title":"活動資訊與旗山老街","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山老街 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山老街","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山老街 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"音樂與希望","href":"index.html#a2","words":"音樂 音乐 風格 創作 靈感 民謠 搖滾 爵士 藍調 舞台 演唱會 吉他 演藝 代表歌曲與演藝經歷 音樂與希望 音樂與生活 幾分之幾 刻在我心底的名字 早安晨之美 早安，晨之美","body":"MUSIC & LIFE 音樂與生活 音樂與希望 幾分之幾 透過細膩的旋律，描寫生命中的相遇、陪伴與思念。 刻在我心底的名字 以歌聲呈現青春歲月中難以忘懷的情感與愛。 早安，晨之美！ 以早餐為創作主題，用輕快的節奏為日常生活注入活力。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 幾分之幾 几分之几 You Complete Me 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【幾分之幾 You Complete Me】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"漫步河口湖畔，欣賞富士山與櫻花交織的美麗風景 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"探索富士山周邊秘境，欣賞櫻花與雪山交織的夢幻美景。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
     var form = document.getElementById("site-search-form");
     var input = document.getElementById("site-search-input");
     var panel = document.getElementById("site-search-results");
