@@ -204,6 +204,9 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
   .artist-profile .artist-tagline{padding-top:15px;margin-bottom:12px;}
   .artist-profile .artist-photo img{border-radius:9px;}
 }
+.artist-profile .profile-photo-frame{width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:12px;box-shadow:0 5px 16px rgba(77,56,12,.12);}
+.artist-profile .profile-photo-frame img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 38%;transform:scale(1.28);transform-origin:92% 32%;border-radius:0;box-shadow:none;}
+@media(max-width:767.98px){.artist-profile .profile-photo-frame{border-radius:9px;}}
 </style>
 </head>
     <body id="site-top">
@@ -275,7 +278,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
  
  
  </div>
- <div class="col-md-6 artist-photo"><img src="https://www.team-ear.com/source/News/2022/%E5%A4%A7%E6%B8%AF/276312138_439816251228290_2797985545231404407_n.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(5).jpg';" class="img-fluid" alt="盧廣仲笑著彈奏木吉他" title="圖片來源：添翼音樂｜我們回家吧"></div>
+ <div class="col-md-6 artist-photo"><div class="profile-photo-frame"><img src="https://www.team-ear.com/source/News/2022/%E5%A4%A7%E6%B8%AF/276312138_439816251228290_2797985545231404407_n.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(5).jpg';" class="img-fluid" alt="盧廣仲笑著彈奏木吉他" title="圖片來源：添翼音樂｜我們回家吧"></div></div>
 </div>
 <div class="row">    
                 <table id="event-info" class="col-md-6 mt-5">
