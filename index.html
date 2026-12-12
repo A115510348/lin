@@ -17,7 +17,7 @@
     .music-video-stage { position:relative; overflow:hidden; border-radius:8px; background:#202020; aspect-ratio:16/9; width:100%; }
     .music-video-stage video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#202020; }
     .music-video-cover { position:absolute; z-index:2; inset:0; width:100%; height:100%; margin:0; border:0; border-radius:8px; padding:0; background:#202020; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; overflow:hidden; isolation:isolate; font-family:inherit; }
-    .music-video-cover .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; z-index:-2; }
+    .music-video-cover .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; z-index:-2; }
     .music-video-cover::before { content:none; }
     .music-video-cover:hover .cover-play { background:#fff; color:#263c32; }
     .music-video-cover[hidden] { display:none!important; }
@@ -274,7 +274,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
                     <div class="music-video-stage" id="golden-video-stage">
                         <div id="site-feature-video" style="display:block;width:100%;aspect-ratio:16/9;background:#202020;"></div>
                         <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放幾分之幾官方MV">
-                            <img class="cover-photo" src="https://www.team-ear.com/source/News/2025/251126-A.jpg" alt="盧廣仲《傷心早餐店》宣傳海報" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(2).jpg';">
+                            <img class="cover-photo" src="https://img.ttshow.tw/images/author/CJ/photo_2023-07-21_16-22-07.jpg" alt="盧廣仲演唱會現場彈吉他演唱" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://www.team-ear.com/source/News/2025/251126-A.jpg';">
                             <span class="cover-play" id="site-video-play-label">▶ 播放</span>
                         </button>
                     </div>
