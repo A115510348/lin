@@ -99,6 +99,9 @@ body { background:#f7f5ef; }
 #carouselExampleControls .course-carousel-label { display:none; }
 .artist-panel .artist-photo img { max-height:620px; width:100%; object-fit:contain; object-position:center; background:#f0eee9; }
 @media(max-width:767.98px){ #carouselExampleControls .carousel-inner { max-height:none; aspect-ratio:4/3; } #carouselExampleControls .carousel-control-prev,#carouselExampleControls .carousel-control-next {width:12%;} }
+
+/* Frame the guitar portrait without stretching the original photograph. */
+.artist-panel .artist-photo.guitar-portrait img { width:100%; height:auto; aspect-ratio:4/3; max-height:none; object-fit:cover; object-position:50% 19%; }
 </style>
 <style id="soft-dropdown-colors">
 .navbar.bg789 .dropdown-menu { padding:6px; border:1px solid #d5d9c1; border-radius:10px; background:#fffdf7; box-shadow:0 5px 16px rgba(57,69,41,.12); }
@@ -254,7 +257,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
  <p class="artist-paragraph">除了在樂壇發光，他也在《花甲男孩轉大人》等戲劇作品中展現細膩演技，並曾登上台北小巨蛋、舉辦世界巡迴演唱會。</p>
  <p class="artist-paragraph">無論是自彈自唱，還是與全場歌迷大合唱，他始終以音樂傳遞溫暖與力量。</p>
  </div>
- <div class="col-md-6 artist-photo"><img src="https://keedan.com/track/files/2021/06/210615_plain-me_captain-22.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images.jpg';"  class="img-fluid" alt="盧廣仲彈奏木吉他" title="圖片來源：KEEDAN / plain-me"></div>
+ <div class="col-md-6 artist-photo guitar-portrait"><img src="https://keedan.com/track/files/2021/06/210615_plain-me_captain-22.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images.jpg';"  class="img-fluid" alt="盧廣仲彈奏木吉他" title="圖片來源：KEEDAN / plain-me"></div>
  </div>
         </div>   
         <div class="container mt-5 mb-5 music-section">
