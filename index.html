@@ -269,11 +269,11 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
                 <div class="col-md-6">
                     <figure class="mb-0 course-reveal" id="golden-hits">
                     <div class="music-video-stage" id="golden-video-stage">
-                        <div id="site-feature-video" style="display:block;width:100%;aspect-ratio:16/9;background:#202020;"></div>
-                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放幾分之幾官方MV">
+                        <video id="site-feature-video" controls playsinline webkit-playsinline preload="none" src="video/abc.mp4" aria-label="本機影片測試" style="display:block;width:100%;height:100%;object-fit:contain;background:#202020;"></video>
+                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放本機測試影片">
                             <img class="cover-photo" src="https://i.ytimg.com/vi/HQ_mU73VhEQ/maxresdefault.jpg" alt="" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://i.ytimg.com/vi/HQ_mU73VhEQ/hqdefault.jpg';}else{this.onerror=null;this.src='4b/images.jpg';}">
                             <span class="cover-kicker">CROWD LU</span>
-                            <span class="cover-title">幾分之幾｜官方 MV</span>
+                            <span class="cover-title">幾分之幾｜影片測試</span>
                             <span class="cover-play" id="site-video-play-label">▶ 播放</span>
                         </button>
                     </div>
@@ -358,72 +358,32 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
     });
 }());
 </script>
-    <script>
+    <script id="local-mp4-player">
 (function () {
     var cover = document.getElementById("site-video-cover");
     var label = document.getElementById("site-video-play-label");
-    var stage = document.getElementById("golden-video-stage");
-    if (!cover || !label || !stage) return;
-    var watchUrl = "https://www.youtube.com/watch?v=HQ_mU73VhEQ";
-    var player, ready = false, failed = false, pending = false, timer;
-    function fallback() {
-        clearTimeout(timer);
-        failed = true;
-        pending = false;
+    var video = document.getElementById("site-feature-video");
+    if (!cover || !label || !video) return;
+    function failed() {
         cover.hidden = false;
-        label.textContent = "▶ YouTube 觀看";
-        cover.setAttribute("aria-label", "在 YouTube 觀看官方影片");
-        var frame = stage.querySelector("iframe");
-        if (frame) frame.style.visibility = "hidden";
-    }
-    function start() {
-        if (!ready || failed || !player) return;
-        pending = true;
-        label.textContent = "載入中…";
-        clearTimeout(timer);
-        timer = setTimeout(fallback, 10000);
-        try { player.playVideo(); } catch (e) { fallback(); }
+        label.textContent = "▶ 重試播放";
+        cover.setAttribute("aria-label", "影片未能播放，點擊重試");
     }
     cover.addEventListener("click", function () {
-        if (failed) { window.open(watchUrl, "_blank", "noopener,noreferrer"); return; }
-        pending = true;
-        if (ready) start();
-        else { label.textContent = "載入中…"; clearTimeout(timer); timer = setTimeout(fallback, 10000); }
+        label.textContent = "載入中…";
+        if (video.error) video.load();
+        try {
+            var playback = video.play();
+            if (playback && playback.catch) playback.catch(failed);
+        } catch (e) { failed(); }
     });
-    function init() {
-        if (player || failed) return;
-        player = new YT.Player("site-feature-video", {
-            width:"100%", height:"100%", videoId:"HQ_mU73VhEQ",
-            playerVars:{playsinline:1, hl:"zh-TW", cc_lang_pref:"zh", rel:0, origin:window.location.origin},
-            events:{
-                onReady:function(e) {
-                    ready = true;
-                    var frame = e.target.getIframe();
-                    frame.style.cssText = "display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;";
-                    frame.title = "盧廣仲 幾分之幾 官方音樂錄影帶";
-                    if (pending) start();
-                },
-                onStateChange:function(e) {
-                    if (e.data === YT.PlayerState.PLAYING && !failed) {
-                        clearTimeout(timer); pending = false; cover.hidden = true;
-                        window.dispatchEvent(new Event("site-video-playing"));
-                    }
-                },
-                onError:fallback,
-                onAutoplayBlocked:fallback
-            }
-        });
-    }
-    window.addEventListener("site-video-stop", function () { if (player && ready) { try { player.pauseVideo(); } catch(e) {} } });
-    if (window.YT && window.YT.Player) init();
-    else {
-        var prior = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () { if (typeof prior === "function") prior(); init(); };
-        var api = document.createElement("script");
-        api.src = "https://www.youtube.com/iframe_api";
-        api.onerror = fallback;
-        document.head.appendChild(api);
-    }
+    video.addEventListener("playing", function () {
+        cover.hidden = true;
+        label.textContent = "▶ 播放";
+        window.dispatchEvent(new Event("site-video-playing"));
+    });
+    video.addEventListener("error", failed);
+    window.addEventListener("site-video-stop", function () { video.pause(); });
 }());
 </script>
     <a id="site-back-top" href="#site-top" aria-label="返回頂部" title="返回頂部" hidden>↑</a>
