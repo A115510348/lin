@@ -13,22 +13,7 @@
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.1/dist/umd/popper.min.js" integrity="sha384-W8fXfP3gkOKtndU4JGtKDvXbO53Wy8SZCQHczT5FMiiqmQfUpWbYdTil/SxwZgAN" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.min.js" integrity="sha384-skAcpIdS7UcVUC05LJ9Dxay8AXcDYfBJqt1CJ85S/CFujBsIzCIv+l9liuYLaMQ/" crossorigin="anonymous"></script>
     
-    <style>
-    .music-video-stage { position:relative; overflow:hidden; border-radius:8px; background:#202020; aspect-ratio:16/9; width:100%; }
-    .music-video-stage video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#202020; }
-    .music-video-cover { position:absolute; z-index:2; inset:0; width:100%; height:100%; margin:0; border:0; border-radius:8px; padding:0; background:#202020; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; overflow:hidden; isolation:isolate; font-family:inherit; }
-    .music-video-cover .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 48%; z-index:-2; }
-    .music-video-cover::before { content:none; }
-    .music-video-cover:hover .cover-play { background:#fff; color:#263c32; }
-    .music-video-cover[hidden] { display:none!important; }
-    .music-video-cover:focus-visible { outline:3px solid #ffc107; outline-offset:-4px; }
-    .music-video-cover .cover-kicker { grid-column:1; grid-row:2; font-size:clamp(10px,1.1vw,12px); letter-spacing:.12em; font-weight:600; color:#fff; line-height:1.2; }
-    .music-video-cover .cover-title { grid-column:1; grid-row:3; font-size:clamp(16px,2.1vw,24px); font-weight:700; line-height:1.25; text-shadow:0 1px 3px #0008; }
-    .music-video-cover .cover-play { position:absolute; right:12px; bottom:12px; font-size:clamp(12px,1.5vw,14px); font-weight:650; padding:7px 15px; border:1px solid #ffffffcc; border-radius:999px; background:rgba(20,24,23,.82); white-space:nowrap; transition:background .18s,color .18s; box-shadow:0 2px 8px #0003; }
-        #golden-video-stage > iframe, #golden-video-stage > #site-feature-video { display:block; width:100%!important; height:100%!important; aspect-ratio:16/9; border:0; }
-    #site-video-caption { font-size:.8rem; line-height:1.4; }
-    #site-video-caption a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
-    </style>
+    
     <style id="course-ui-enhancements">
     .navbar.bg789 .navbar-nav .nav-link { border-radius:5px; transition:background-color .2s ease,color .2s ease; }
     .navbar.bg789 .navbar-nav .nav-link.active { color:#253b25; font-weight:700; background:rgba(255,255,255,.35); box-shadow:inset 0 -2px #68784b; }
@@ -137,17 +122,7 @@ body { background:#f7f5ef; }
 #music-videos a:focus-visible { outline:2px solid #0a58ca; outline-offset:2px; }
 .music-section #site-video-caption { margin-bottom:0; }
 </style>
-<style id="continuous-video-style">
-:root { --music-mini-width: min(224px, calc(100vw - 24px)); --music-mini-bottom:calc(12px + env(safe-area-inset-bottom, 0px)); }
-#site-inner-page { position:fixed; inset:0; width:100%; height:100%; height:100dvh; background:#f7f5ef; border:0; z-index:10000; display:block; }
-#site-inner-page[hidden], #site-video-dock-bar[hidden] { display:none!important; }
-body.music-page-open { overflow:hidden!important; }
-body.music-page-open #golden-hits { animation:none!important; transform:none!important; opacity:1!important; }
-body.music-page-open #golden-video-stage { position:fixed!important; z-index:10002; width:var(--music-mini-width)!important; height:200px!important; left:auto; right:calc(12px + env(safe-area-inset-right, 0px)); bottom:var(--music-mini-bottom); transform:none; aspect-ratio:auto; border-radius:7px; }
-#site-video-dock-bar { position:fixed; z-index:10001; bottom:calc(var(--music-mini-bottom) - 5px); right:calc(7px + env(safe-area-inset-right, 0px)); width:calc(var(--music-mini-width) + 10px); height:241px; background:#f7f5ef; border:1px solid #d8ded1; border-radius:11px; box-shadow:0 3px 14px #0003; padding:4px 6px; box-sizing:border-box; }
-#site-video-dock-bar .dock-heading { display:flex; justify-content:space-between; align-items:center; gap:4px; color:#263c32; font-size:11px; font-weight:700; white-space:nowrap; }
-#site-video-dock-bar button { background:#e3eadb; color:#263c32; border:1px solid #becbb4; border-radius:6px; padding:3px 7px; min-height:28px; cursor:pointer; font:inherit; }
-</style>
+
 <style id="carousel-full-bleed">
 #carouselExampleControls,#carouselExampleControls .carousel-item{background:#e6e8d9;}
 #carouselExampleControls .carousel-inner{aspect-ratio:16/9;height:auto;max-height:none;overflow:hidden;}
@@ -244,6 +219,9 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
 .artist-panel.career-editorial .artist-photo{padding:0;}
 .artist-panel.career-editorial .artist-photo.guitar-portrait img{display:block;width:100%;aspect-ratio:6/5;height:auto;max-height:none;object-fit:cover;object-position:50% 16%;border-radius:12px;border:0;box-shadow:none;background:#ececef;}
 @media(max-width:767.98px){.artist-panel.career-editorial{padding:22px 18px;}.artist-panel.career-editorial .artist-copy{padding:0 0 18px;}.career-editorial .career-item{padding:13px 0;}}
+</style>
+<style id="original-video-layout">
+#golden-hits video{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#000;}
 </style>
 </head>
     <body id="site-top">
@@ -374,13 +352,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
                 </div>
                 <div class="col-md-6">
                     <figure class="mb-0 course-reveal" id="golden-hits">
-                    <div class="music-video-stage" id="golden-video-stage">
-                        <div id="site-feature-video" style="display:block;width:100%;aspect-ratio:16/9;background:#202020;"></div>
-                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放幾分之幾官方MV">
-                            <img class="cover-photo" src="https://4gtvimg2.4gtv.tv/4gtv-Image/Production/Article/2025092811000010/202509290602183151.jpg" alt="盧廣仲在傷心早餐店演唱會走入觀眾席，微笑舉手與歌迷互動" title="圖片來源：四季線上4gTV｜2025傷心早餐店演唱會" referrerpolicy="no-referrer" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://image.taisounds.com/newsimages/img/2025/0928/20250928202857.jpg';this.title='圖片來源：太報｜2025傷心早餐店演唱會';this.alt='盧廣仲在觀眾席演唱';}else{this.onerror=null;this.src='https://www.team-ear.com/source/News/2023/%E5%8B%B5%E5%BF%97%E7%9A%84%E5%9C%98%E5%9C%93%E5%B0%8F%E5%B7%A8%E8%9B%8B/CL0051.jpg';this.title='圖片來源：添翼音樂';this.alt='盧廣仲面向演唱會觀眾';}">
-                            <span class="cover-play" id="site-video-play-label">▶ 播放</span>
-                        </button>
-                    </div>
+                    <video src="video/ian_teaser.mp4" controls class="img-fluid"></video>
                     
                 </figure>    
                 </div>    
@@ -462,74 +434,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
     });
 }());
 </script>
-    <script>
-(function () {
-    var cover = document.getElementById("site-video-cover");
-    var label = document.getElementById("site-video-play-label");
-    var stage = document.getElementById("golden-video-stage");
-    if (!cover || !label || !stage) return;
-    var watchUrl = "https://www.youtube.com/watch?v=HQ_mU73VhEQ";
-    var player, ready = false, failed = false, pending = false, timer;
-    function fallback() {
-        clearTimeout(timer);
-        failed = true;
-        pending = false;
-        cover.hidden = false;
-        label.textContent = "▶ YouTube 觀看";
-        cover.setAttribute("aria-label", "在 YouTube 觀看官方影片");
-        var frame = stage.querySelector("iframe");
-        if (frame) frame.style.visibility = "hidden";
-    }
-    function start() {
-        if (!ready || failed || !player) return;
-        pending = true;
-        label.textContent = "載入中…";
-        clearTimeout(timer);
-        timer = setTimeout(fallback, 10000);
-        try { player.playVideo(); } catch (e) { fallback(); }
-    }
-    cover.addEventListener("click", function () {
-        if (failed) { window.open(watchUrl, "_blank", "noopener,noreferrer"); return; }
-        pending = true;
-        if (ready) start();
-        else { label.textContent = "載入中…"; clearTimeout(timer); timer = setTimeout(fallback, 10000); }
-    });
-    function init() {
-        if (player || failed) return;
-        player = new YT.Player("site-feature-video", {
-            width:"100%", height:"100%", videoId:"HQ_mU73VhEQ",
-            playerVars:{playsinline:1, hl:"zh-TW", cc_lang_pref:"zh", rel:0, origin:window.location.origin},
-            events:{
-                onReady:function(e) {
-                    ready = true;
-                    var frame = e.target.getIframe();
-                    frame.style.cssText = "display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;";
-                    frame.title = "盧廣仲 幾分之幾 官方音樂錄影帶";
-                    if (pending) start();
-                },
-                onStateChange:function(e) {
-                    if (e.data === YT.PlayerState.PLAYING && !failed) {
-                        clearTimeout(timer); pending = false; cover.hidden = true;
-                        window.dispatchEvent(new Event("site-video-playing"));
-                    }
-                },
-                onError:fallback,
-                onAutoplayBlocked:fallback
-            }
-        });
-    }
-    window.addEventListener("site-video-stop", function () { if (player && ready) { try { player.pauseVideo(); } catch(e) {} } });
-    if (window.YT && window.YT.Player) init();
-    else {
-        var prior = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () { if (typeof prior === "function") prior(); init(); };
-        var api = document.createElement("script");
-        api.src = "https://www.youtube.com/iframe_api";
-        api.onerror = fallback;
-        document.head.appendChild(api);
-    }
-}());
-</script>
+    
     <a id="site-back-top" href="#site-top" aria-label="返回頂部" title="返回頂部" hidden>↑</a>
     <script id="course-ui-behavior">
 (function () {
@@ -561,98 +466,6 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
     }
 }());
 </script>
-    <script id="continuous-video-navigation">
-(function () {
-    "use strict";
-    var stage = document.getElementById("golden-video-stage");
-    if (!stage || window.top !== window.self) return;
-    var base = new URL("./", location.href);
-    var home = new URL("index.html", base);
-    var allowed = new Set(["index.html", "index2.html", "contact.html"]);
-    var started = false, activeFrame = null, savedScroll = 0;
-    var bar = document.createElement("div");
-    bar.id = "site-video-dock-bar";
-    bar.hidden = true;
-    bar.innerHTML = '<div class="dock-heading"><span>盧廣仲・MV 持續播放</span><button type="button" aria-label="停止播放並關閉播放器">關閉 ✕</button></div>';
-    document.body.appendChild(bar);
-    function pageName(url) {
-        if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return "";
-        var name = url.pathname.slice(base.pathname.length) || "index.html";
-        return allowed.has(name) ? name : "";
-    }
-    function syncDock() {
-        document.body.classList.toggle("music-page-open", !!activeFrame);
-        bar.hidden = !activeFrame;
-    }
-    function restoreHome(url) {
-        if (activeFrame) { activeFrame.remove(); activeFrame = null; }
-        syncDock();
-        document.title = originalTitle;
-        if (url.hash) {
-            try { var el = document.getElementById(decodeURIComponent(url.hash.slice(1))); if (el) el.scrollIntoView(); else window.scrollTo(0, savedScroll); } catch(e) { window.scrollTo(0,savedScroll); }
-        } else window.scrollTo(0, savedScroll);
-    }
-    var originalTitle = document.title;
-    function openRoute(url, push) {
-        var name = pageName(url);
-        if (!name) return;
-        if (push && url.href !== location.href) history.pushState({musicNavigation:true}, "", url.href);
-        if (name === "index.html") { restoreHome(url); return; }
-        if (!activeFrame) savedScroll = window.scrollY;
-        else activeFrame.remove();
-        var frame = document.createElement("iframe");
-        frame.id = "site-inner-page";
-        frame.title = name === "contact.html" ? "聯絡" : "商品";
-        frame.setAttribute("allowfullscreen", "");
-        activeFrame = frame;
-        frame.addEventListener("load", function () {
-            if (activeFrame !== frame) return;
-            try {
-                var doc = frame.contentDocument;
-                var current = new URL(frame.contentWindow.location.href);
-                if (current.href === "about:blank") return;
-                if (pageName(current) === "index.html") { history.replaceState({musicNavigation:true},"",current.href); restoreHome(current); return; }
-                if (doc) {
-                    document.title = doc.title || originalTitle;
-                    doc.addEventListener("click", routeClick, true);
-                }
-            } catch(e) { /* External navigation remains under browser control. */ }
-        });
-        frame.src = url.href;
-        document.body.appendChild(frame);
-        syncDock();
-    }
-    function routeClick(event) {
-        if (!started || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        var a = event.target.closest && event.target.closest("a[href]");
-        if (!a || a.hasAttribute("download") || a.hasAttribute("data-bs-toggle") || (a.target && a.target !== "_self")) return;
-        var raw = a.getAttribute("href");
-        if (!raw || raw.startsWith("#")) return;
-        var url;
-        try { url = new URL(a.href); } catch(e) { return; }
-        var name = pageName(url);
-        if (!name) return;
-        event.preventDefault();
-        if (!activeFrame && name === "index.html") savedScroll = 0;
-        openRoute(url, true);
-    }
-    document.addEventListener("click", routeClick, true);
-    window.addEventListener("popstate", function () {
-        if (!started && !activeFrame) return;
-        var url = new URL(location.href);
-        if (pageName(url)) openRoute(url, false);
-    });
-    window.addEventListener("site-video-playing", function () { started = true; });
-    bar.querySelector("button").addEventListener("click", function () {
-        window.dispatchEvent(new Event("site-video-stop"));
-        started = false;
-        if (activeFrame) {
-            var url = activeFrame.src;
-            try { url = activeFrame.contentWindow.location.href; } catch(e) {}
-            location.replace(url);
-        }
-    });
-}());
-</script>
+    
 </body>
 </html>
