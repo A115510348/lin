@@ -261,7 +261,7 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
             <div class="row align-items-start gy-4">
                 <div class="col-md-6 music-list-column">
                     <ol id="music-videos" aria-label="盧廣仲精選音樂影片">
-                        <li><a href="https://www.youtube.com/watch?v=HQ_mU73VhEQ" target="_blank" rel="noopener noreferrer">盧廣仲－幾分之幾</a></li>
+                        <li><a href="#golden-hits" id="site-feature-song-link">盧廣仲－幾分之幾</a></li>
                         <li><a href="https://www.youtube.com/watch?v=m78lJuzftcc" target="_blank" rel="noopener noreferrer">盧廣仲－刻在我心底的名字</a></li>
                         <li><a href="https://www.youtube.com/watch?v=jAlWCr5cIjE" target="_blank" rel="noopener noreferrer">盧廣仲－早安，晨之美！</a></li>
                     </ol>
@@ -376,6 +376,12 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
             var playback = video.play();
             if (playback && playback.catch) playback.catch(failed);
         } catch (e) { failed(); }
+    });
+    var songLink = document.getElementById("site-feature-song-link");
+    if (songLink) songLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        document.getElementById("golden-hits").scrollIntoView({block:"center"});
+        if (video.paused) cover.click();
     });
     video.addEventListener("playing", function () {
         cover.hidden = true;
