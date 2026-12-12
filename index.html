@@ -16,12 +16,15 @@
     <style>
     .music-video-stage { position:relative; overflow:hidden; border-radius:8px; background:#202020; aspect-ratio:16/9; width:100%; }
     .music-video-stage video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#202020; }
-    .music-video-cover { position:absolute; z-index:2; inset:0; width:100%; height:100%; margin:0; border:0; border-radius:8px; padding:14px 18px; background:linear-gradient(90deg,rgba(20,25,24,.88),rgba(20,25,24,.24)),url('4b/images.jpg') center 40%/cover no-repeat #202020; color:#fff; text-align:left; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; font-family:inherit; }
+    .music-video-cover { position:absolute; z-index:2; inset:0; width:100%; height:100%; margin:0; border:0; border-radius:8px; padding:clamp(12px,2.4vw,20px); background:#202020; color:#fff; text-align:left; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:1fr auto auto; column-gap:12px; row-gap:3px; align-items:end; overflow:hidden; isolation:isolate; font-family:inherit; }
+    .music-video-cover .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:-2; }
+    .music-video-cover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(12,18,16,.80) 0%,rgba(12,18,16,.40) 23%,transparent 58%); pointer-events:none; }
+    .music-video-cover:hover .cover-play { background:#fff; color:#263c32; }
     .music-video-cover[hidden] { display:none!important; }
     .music-video-cover:focus-visible { outline:3px solid #ffc107; outline-offset:-4px; }
-    .music-video-cover .cover-kicker { font-size:clamp(11px,1.5vw,14px); letter-spacing:.16em; font-weight:700; color:#f9e6a3; }
-    .music-video-cover .cover-title { font-size:clamp(21px,3vw,32px); font-weight:750; line-height:1.25; text-shadow:0 2px 5px #000; }
-    .music-video-cover .cover-play { font-size:14px; font-weight:600; padding:4px 12px; border:1px solid #ffffff99; border-radius:999px; background:#0005; margin-top:7px; }
+    .music-video-cover .cover-kicker { grid-column:1; grid-row:2; font-size:clamp(10px,1.1vw,12px); letter-spacing:.12em; font-weight:600; color:#fff; line-height:1.2; }
+    .music-video-cover .cover-title { grid-column:1; grid-row:3; font-size:clamp(16px,2.1vw,24px); font-weight:700; line-height:1.25; text-shadow:0 1px 3px #0008; }
+    .music-video-cover .cover-play { grid-column:2; grid-row:2 / 4; align-self:end; font-size:clamp(12px,1.5vw,14px); font-weight:650; padding:7px 12px; border:1px solid #ffffffb0; border-radius:999px; background:#161b1a99; white-space:nowrap; transition:background .18s,color .18s; }
         #golden-video-stage > iframe, #golden-video-stage > #site-feature-video { display:block; width:100%!important; height:100%!important; aspect-ratio:16/9; border:0; }
     #site-video-caption { font-size:.8rem; line-height:1.4; }
     #site-video-caption a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
@@ -267,9 +270,10 @@ body.music-page-open #golden-video-stage { position:fixed!important; z-index:100
                     <figure class="mb-0 course-reveal" id="golden-hits">
                     <div class="music-video-stage" id="golden-video-stage">
                         <div id="site-feature-video" style="display:block;width:100%;aspect-ratio:16/9;background:#202020;"></div>
-                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放幾分之幾官方MV短片">
+                        <button id="site-video-cover" class="music-video-cover" type="button" aria-label="播放幾分之幾官方MV">
+                            <img class="cover-photo" src="https://i.ytimg.com/vi/HQ_mU73VhEQ/maxresdefault.jpg" alt="" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://i.ytimg.com/vi/HQ_mU73VhEQ/hqdefault.jpg';}else{this.onerror=null;this.src='4b/images.jpg';}">
                             <span class="cover-kicker">CROWD LU</span>
-                            <span class="cover-title">幾分之幾・MV</span>
+                            <span class="cover-title">幾分之幾｜官方 MV</span>
                             <span class="cover-play" id="site-video-play-label">▶ 播放</span>
                         </button>
                     </div>
