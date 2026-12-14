@@ -144,7 +144,7 @@ body {background-image:none;background-color:#fff;}
 #line-contact-help{position:relative;padding-top:42px;}
 #line-help-dismiss{position:absolute;right:4px;top:0;}
 </style>
-</head>
+<style id="multi-trip-summary">#course-booking-items{display:grid;gap:10px;margin:10px 0;text-align:left;}#course-booking-items>div{display:grid;gap:3px;padding:9px 0;border-bottom:1px solid #e4e9df;}#course-booking-items strong{font-size:.95rem;color:#26382d;}#course-booking-items span{font-size:.82rem;color:#526354;}#course-booking-summary .compact-trip-meta{flex-wrap:wrap;gap:6px;}</style></head>
     <body id="site-top">
     <header class="container">    
         <nav class="navbar navbar-expand-lg navbar-light bg789">
@@ -203,7 +203,7 @@ body {background-image:none;background-color:#fff;}
         
                             <a href="mailto:itc4331@g2.usc.edu.tw">itc4331@g2.usc.edu.tw</a>
                         </p>
-                <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><div class="booking-summary-heading"><h3 id="course-booking-heading">行程詢問</h3><button id="booking-dismiss" type="button" aria-label="關閉行程詢問">×</button></div><p id="course-booking-name"></p><p id="course-booking-date" hidden></p><p class="compact-trip-meta"><span id="course-booking-qty"></span><span class="course-total" id="course-booking-total"></span></p><div class="booking-summary-actions"><button id="booking-copy" type="button">複製行程資訊</button><button id="booking-open-line" type="button">開啟 LINE</button><a id="course-booking-return" class="course-return" href="index2.html">返回修改</a></div><textarea id="booking-copy-text" rows="4" readonly hidden aria-label="行程資訊"></textarea><p id="booking-copy-status" role="status" aria-live="polite"></p></section>
+                <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><div class="booking-summary-heading"><h3 id="course-booking-heading">行程詢問</h3><button id="booking-dismiss" type="button" aria-label="關閉行程詢問">×</button></div><div id="course-booking-items"></div><p class="compact-trip-meta"><span id="course-booking-qty"></span><span class="course-total" id="course-booking-total"></span></p><div class="booking-summary-actions"><button id="booking-copy" type="button">複製行程資訊</button><button id="booking-open-line" type="button">開啟 LINE</button><a id="course-booking-return" class="course-return" href="index2.html">返回修改</a></div><textarea id="booking-copy-text" rows="4" readonly hidden aria-label="行程資訊"></textarea><p id="booking-copy-status" role="status" aria-live="polite"></p></section>
                     
             </div>
         </div>
@@ -358,17 +358,16 @@ button.addEventListener("click",function(){if(navigator.clipboard&&navigator.cli
 (function(){
   var catalog={"fuji-trip-1":{"name":"河口湖櫻花賞景之旅","price":1200},"fuji-trip-2":{"name":"新倉山五重塔櫻花之旅","price":1600},"fuji-trip-3":{"name":"富士山櫻花秘境之旅","price":1600}};
   var params=new URLSearchParams(location.search),id=params.get("trip"),qty=Number(params.get("qty")),date=params.get("date")||"";
-  if(!Object.prototype.hasOwnProperty.call(catalog,id)||!Number.isInteger(qty)||qty<1||qty>10)return;
-  var data=catalog[id],box=document.getElementById("course-booking-summary"),back=document.getElementById("course-booking-return");
-  document.getElementById("course-booking-name").textContent=data.name;
-  document.getElementById("course-booking-qty").textContent=qty+" 人";
-  document.getElementById("course-booking-total").textContent="預估費用：NT$ "+(data.price*qty).toLocaleString("en-US");
-  var dateValid=/^\d{4}-\d{2}-\d{2}$/.test(date)&&!isNaN(Date.parse(date))&&new Date(date+"T00:00:00Z").toISOString().slice(0,10)===date;
-  var dateLabel=dateValid?date.replace(/-/g,"/"):"未選擇";
-  var dateField=document.getElementById("course-booking-date");dateField.textContent=dateLabel;dateField.hidden=!dateValid;
-  var url=new URL("index2.html",location.href);url.searchParams.set("trip",id);url.searchParams.set("qty",String(qty));if(dateValid)url.searchParams.set("date",date);url.searchParams.set("edit","1");url.hash=id;back.href=url.href;
+  function validDate(v){var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),a={};p.forEach(function(x){a[x.type]=x.value;});var min=new Date(Date.UTC(+a.year,+a.month-1,+a.day+1)).toISOString().slice(0,10);return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&v>=min&&!isNaN(Date.parse(v))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;}
+  var entries=[];try{if(params.has("items"))entries=JSON.parse(params.get("items"));else if(id)entries=[{id:id,qty:qty,date:date}];}catch(e){entries=[];}
+  if(!Array.isArray(entries))return;
+  var seen=new Set();entries=entries.filter(function(x){if(!x||!Object.prototype.hasOwnProperty.call(catalog,x.id)||!Number.isInteger(x.qty)||x.qty<1||x.qty>10||!validDate(x.date)||seen.has(x.id))return false;seen.add(x.id);return true;});if(!entries.length)return;
+  var box=document.getElementById("course-booking-summary"),back=document.getElementById("course-booking-return"),list=document.getElementById("course-booking-items"),total=0;
+  var lines=["您好，我想詢問以下行程："];entries.forEach(function(x,i){var info=catalog[x.id],cost=info.price*x.qty;total+=cost;var row=document.createElement("div"),title=document.createElement("strong"),meta=document.createElement("span");title.textContent=info.name;meta.textContent=x.date.replace(/-/g,"/")+" · "+x.qty+" 人 · NT$ "+cost.toLocaleString("en-US");row.append(title,meta);list.appendChild(row);lines.push((i+1)+". "+info.name,"出發日期："+x.date.replace(/-/g,"/")+"｜"+x.qty+" 人｜NT$ "+cost.toLocaleString("en-US"));});
+  document.getElementById("course-booking-total").textContent="預估總額：NT$ "+total.toLocaleString("en-US");document.getElementById("course-booking-qty").textContent=entries.length+" 個行程";
+  var url=new URL("index2.html",location.href);url.searchParams.set("items",JSON.stringify(entries));url.hash="fuji-cart";back.href=url.href;
   var copyButton=document.getElementById("booking-copy"),copyText=document.getElementById("booking-copy-text"),copyStatus=document.getElementById("booking-copy-status");
-  var message=["您好，我想詢問以下行程：",data.name,"出發日期："+dateLabel,"人數："+qty+" 人","預估費用：NT$ "+(data.price*qty).toLocaleString("en-US")].join("\n");
+  lines.push("預估總額：NT$ "+total.toLocaleString("en-US"));var message=lines.join("\n");
   function manualCopy(){copyText.hidden=false;copyText.value=message;copyText.focus();copyText.select();copyText.setSelectionRange(0,message.length);copyStatus.textContent="請長按或使用鍵盤複製。";}
   copyButton.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){copyText.hidden=true;copyButton.textContent="已複製 ✓";copyStatus.textContent="可貼到 LINE。";},manualCopy);}else{manualCopy();}});
   var lineButton=document.getElementById("booking-open-line"),lineAction=document.getElementById("line-contact-action");
@@ -377,7 +376,7 @@ button.addEventListener("click",function(){if(navigator.clipboard&&navigator.cli
     box.hidden=true;
     var help=document.getElementById("line-contact-help");if(help)help.hidden=true;
     lineAction.setAttribute("aria-expanded","false");
-    var clean=new URL(location.href);["trip","qty","date","edit"].forEach(function(key){clean.searchParams.delete(key);});
+    var clean=new URL(location.href);["trip","qty","date","edit","items"].forEach(function(key){clean.searchParams.delete(key);});
     try{history.replaceState(history.state,"",clean.href);}catch(e){}
     lineAction.focus({preventScroll:true});
   });
