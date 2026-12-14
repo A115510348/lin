@@ -401,6 +401,32 @@ body { background:#fff; }
 }
 @media(max-width:340px){#trip-dialog#trip-dialog .trip-cute-info{grid-template-columns:1fr;}#trip-dialog#trip-dialog .trip-picture{height:100px;}}
 </style>
+<style id="course-ux-enhancements">
+/* Add feedback without changing document flow or existing palette. */
+@media(prefers-reduced-motion:no-preference){
+.navbar.bg789 .nav-link,.navbar.bg789 .dropdown-item,.navbar.bg789 button,.shop-book,#trip-dialog .trip-contact,#trip-dialog button,#site-back-top,.course-share,.course-return,.course-song-link,.course-clear-search,#line-contact-copy{transition:transform .14s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease;}
+.navbar.bg789 .nav-link:active,.navbar.bg789 .dropdown-item:active,.navbar.bg789 button:active,.shop-book:active,#trip-dialog#trip-dialog .trip-contact:active,#trip-dialog button:not(:disabled):active,#site-back-top:active,.course-share:active,.course-return:active,.course-song-link:active,.course-clear-search:active,#line-contact-copy:active{transform:scale(.97);}
+}
+#site-search-form .course-search-wrap{position:relative;display:flex;flex:1 1 auto;min-width:0;}
+#site-search-form .course-search-wrap #site-search-input{width:100%;min-width:0;padding-right:2.35rem;}
+#site-search-input::-webkit-search-cancel-button{display:none;}
+#site-search-form .course-clear-search{position:absolute;right:3px;top:50%;translate:0 -50%;width:34px;height:34px;display:grid;place-items:center;border:0;background:transparent;color:#344c30;font-size:1.45rem;line-height:1;border-radius:5px;cursor:pointer;padding:0;}
+#site-search-form .course-clear-search[hidden],#course-booking-summary[hidden],#course-share-status[hidden]{display:none!important;}
+#site-search-form .course-clear-search:hover{background:#e6edd5;}
+.course-share,.course-return{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:7px 14px;border:1px solid #899465;border-radius:8px;background:#e6edd5;color:#253b25!important;font:inherit;font-size:.94rem;font-weight:600;text-decoration:none!important;cursor:pointer;}
+.course-share:hover,.course-return:hover{background:#dce5c6;}
+.course-share-row{text-align:center;margin:0 0 15px;}
+#course-share-status{font-size:.83rem;color:#344c30;margin:5px 0 0;}
+.course-song-link{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;}
+.course-song-link svg,.course-share svg,.course-return svg{width:1em;height:1em;flex:none;}
+#course-booking-summary{max-width:480px;margin:16px auto 18px;padding:12px 15px;background:#fff;border:1px solid #e0e4d5;border-radius:10px;text-align:left;color:#253b25;}
+#course-booking-summary h3{font-size:1rem;margin:0 0 8px;font-weight:700;}
+#course-booking-summary p{font-size:.94rem;line-height:1.55;margin:4px 0;color:#25292e;}
+#course-booking-summary .course-total{color:#a51e36;font-weight:700;}
+#course-booking-summary .course-demo-note{font-size:.8rem;color:#536458;}
+#course-booking-summary .course-return{margin-top:8px;}
+.course-share:focus-visible,.course-return:focus-visible,.course-clear-search:focus-visible,.course-song-link:focus-visible{outline:2px solid #344c30;outline-offset:2px;}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -428,7 +454,7 @@ body { background:#fff; }
                     </li>
                 </ul>
                 <form class="d-flex" id="site-search-form" role="search">
-                    <input class="form-control me-2" id="site-search-input" type="search" placeholder="搜索 Search" aria-label="搜索 Search">
+                    <div class="course-search-wrap me-2"><input class="form-control" id="site-search-input" type="search" placeholder="搜索 Search" aria-label="搜索 Search"><button type="button" class="course-clear-search" id="course-clear-search" aria-label="清除搜尋文字" title="清除搜尋" hidden>×</button></div>
                     <button class="btn btn-outline-success" type="submit">Search</button>
                 </form>
             </div>
@@ -562,7 +588,8 @@ body { background:#fff; }
               <li><a href="contact.html">聯絡</a></li>
             </ul>
 
-            <div class="social cl-mb-4">
+            <div class="course-share-row"><button type="button" class="course-share" id="course-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>分享網站</span></button><p id="course-share-status" role="status" aria-live="polite" hidden></p></div>
+<div class="social cl-mb-4">
               <h3>Stay Connected</h3>
               <ul class="cl-list-unstyled">
                 <li class="in"><a href="https://www.instagram.com/captain.lu/" target="_blank" rel="noopener noreferrer" aria-label="盧廣仲 Instagram" title="盧廣仲 Instagram"><span class="icon-instagram"><svg class="cl-icon" viewBox="0 0 878 1024" style="vertical-align:-0.0625em" aria-hidden="true" focusable="false"><g transform="translate(0,960) scale(1,-1)"><path d="M585 439Q585 499 542.0 542.0Q499 585 439 585Q378 585 335.5 542.0Q293 499 293 439Q293 378 335.5 335.5Q378 293 439 293Q499 293 542.0 335.5Q585 378 585 439ZM664 439Q664 392 646 351Q629 310 598.5 279.5Q568 249 527 231Q486 214 439 214Q392 214 351 231Q310 249 279.5 279.5Q249 310 231 351Q214 392 214 439Q214 486 231 527Q249 568 279.5 598.5Q310 629 351 646Q392 664 439 664Q486 664 527 646Q568 629 598.5 598.5Q629 568 646 527Q664 486 664 439ZM726 673Q726 651 710.5 636.0Q695 621 673 621Q651 621 636.0 636.0Q621 651 621 673Q621 695 636.0 710.5Q651 726 673 726Q695 726 710.5 710.5Q726 695 726 673ZM439 799Q415 799 380 799Q344 800 307.0 798.5Q270 797 236 794Q202 790 180 781Q165 775 153.0 767.5Q141 760 130 748Q118 736 110.5 724.5Q103 713 97 698Q88 676 84 642Q80 608 79.0 571.0Q78 534 78 498Q79 463 79 439Q79 415 78 380Q78 344 79.0 307.0Q80 270 84 236Q88 202 97 180Q103 165 110.5 153.0Q118 141 130 130Q141 118 153.0 110.5Q165 103 180 97Q202 88 236 84Q270 80 307.0 79.0Q344 78 380 78Q415 79 439 79Q463 79 498 78Q534 78 571.0 79.0Q608 80 642 84Q676 88 698 97Q713 103 724.5 110.5Q736 118 748 130Q760 141 767.5 153.0Q775 165 781 180Q790 202 794 236Q797 270 798.5 307.0Q800 344 799 380Q799 415 799 439Q799 463 799 498Q800 534 798.5 571.0Q797 608 794 642Q790 676 781 698Q775 713 767.5 724.5Q760 736 748 748Q736 760 724.5 767.5Q713 775 698 781Q676 790 642 794Q608 797 571.0 798.5Q534 800 498 799Q463 799 439 799ZM878 439Q878 393 877.5 348.0Q877 303 875 258Q872 205 857.5 158.5Q843 112 804 74Q765 35 719.0 20.0Q673 5 620 3Q575 0 529.5 0.0Q484 0 439 0Q393 0 348.0 0.0Q303 0 258 3Q205 5 158.5 20.0Q112 35 74 74Q35 112 20.0 158.5Q5 205 3 258Q0 303 0.0 348.0Q0 393 0 439Q0 484 0.0 529.5Q0 575 3 620Q5 673 20.0 719.0Q35 765 74 804Q112 843 158.5 857.5Q205 872 258 875Q303 877 348.0 877.5Q393 878 439 878Q484 878 529.5 877.5Q575 877 620 875Q673 872 719.0 857.5Q765 843 804 804Q843 765 857.5 719.0Q872 673 875 620Q877 575 877.5 529.5Q878 484 878 439Z"/></g></svg></span></a></li>
@@ -696,7 +723,9 @@ body { background:#fff; }
 (function(){
   var dialog=document.getElementById("trip-dialog");
   if(!dialog)return;
-  var opener=null;
+  var opener=null,selectedCard=null;
+  var returnParams=new URLSearchParams(location.search),returnTrip=returnParams.get("trip"),returnQty=Number(returnParams.get("qty"));
+  if(!Number.isInteger(returnQty)||returnQty<1||returnQty>10)returnQty=1;
   var closeButton=dialog.querySelector(".trip-close");
   var trips={
     "fuji-trip-1":{experience:"湖畔漫步、賞櫻攝影與自由休憩。"},
@@ -714,7 +743,7 @@ body { background:#fff; }
     var data=trips[card.id];
     document.getElementById("trip-experience").textContent=data.experience;
     unitPrice=Number(card.querySelector(".shop-price h5").textContent.replace(/[^0-9]/g,""));
-    quantity.value=1;updateTotal();
+    quantity.value=card.id===returnTrip?returnQty:1;returnTrip=null;updateTotal();
   }
   document.querySelectorAll(".shop-book").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -728,16 +757,62 @@ body { background:#fff; }
       title.textContent=card.querySelector("h4").textContent;
       document.getElementById("trip-duration").textContent=card.querySelector(".shop-duration").textContent;
       document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
+      selectedCard=card;
       loadDetails(card);
       opener=btn;
       if(typeof dialog.showModal==="function"){dialog.showModal();closeButton.focus();}
       else{window.alert(document.getElementById("trip-name").textContent+"\n"+document.getElementById("trip-duration").textContent+"\n"+document.getElementById("trip-price").textContent+"\n此為課程展示，非實際交易。");}
     });
   });
+  var contact=dialog.querySelector(".trip-contact");
+  function syncBookingLink(){if(!selectedCard)return;var url=new URL("contact.html",location.href);url.searchParams.set("trip",selectedCard.id);url.searchParams.set("qty",String(count()));url.hash="contact-info";contact.href=url.href;}
+  dialog.addEventListener("input",syncBookingLink);
+  dialog.addEventListener("change",syncBookingLink);
+  contact.addEventListener("click",syncBookingLink);
+  dialog.addEventListener("click",syncBookingLink);
+  document.querySelectorAll(".shop-book").forEach(function(btn){btn.addEventListener("click",syncBookingLink);});
   closeButton.addEventListener("click",function(){if(dialog.open)dialog.close();});
   dialog.addEventListener("close",function(){if(opener)opener.focus();});
   dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 }());
 </script>
+<script id="course-ux-behavior">
+(function(){
+  "use strict";
+  var input=document.getElementById("site-search-input"),clear=document.getElementById("course-clear-search"),panel=document.getElementById("site-search-results"),list=document.getElementById("site-search-list"),status=document.getElementById("site-search-status");
+  function syncClear(){clear.hidden=!input.value;if(!input.value.trim())panel.hidden=true;}
+  if(input&&clear&&panel){input.addEventListener("input",syncClear);input.addEventListener("search",syncClear);clear.addEventListener("click",function(){input.value="";if(list)list.textContent="";if(status)status.textContent="";syncClear();input.focus();});syncClear();window.addEventListener("pageshow",syncClear);}
+  var nav=document.getElementById("navbarScroll"), reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  function samePage(path){return path.replace(/\/$/,"/index.html");}
+  if(nav){nav.querySelectorAll("a.dropdown-item").forEach(function(link){
+    link.addEventListener("click",function(e){
+      if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.matchMedia("(max-width:991.98px)").matches)return;
+      var dest=new URL(link.href,location.href);
+      if(dest.origin!==location.origin||samePage(dest.pathname)!==samePage(location.pathname))return;
+      var target=document.getElementById(dest.hash.slice(1));if(!target)return;
+      e.preventDefault();
+      function jump(){if(location.hash!==dest.hash)history.pushState(null,"",dest.hash);target.scrollIntoView({behavior:reduced.matches?"auto":"smooth",block:"start"});}
+      var toggle=document.getElementById("navbarScrollingDropdown");
+      if(window.bootstrap&&toggle&&bootstrap.Dropdown){var dropdown=bootstrap.Dropdown.getInstance(toggle);if(dropdown)dropdown.hide();}
+      if(nav.classList.contains("show")&&window.bootstrap&&bootstrap.Collapse){
+        nav.addEventListener("hidden.bs.collapse",jump,{once:true});
+        bootstrap.Collapse.getOrCreateInstance(nav,{toggle:false}).hide();
+      }else{jump();}
+    });
+  });}
+  var share=document.getElementById("course-share"),shareStatus=document.getElementById("course-share-status");
+  function announce(message){shareStatus.textContent=message;shareStatus.hidden=false;}
+  async function copyShare(url){
+    try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error("clipboard");await navigator.clipboard.writeText(url);announce("已複製網站連結");}
+    catch(err){window.prompt("請複製網站連結",url);}
+  }
+  if(share&&shareStatus)share.addEventListener("click",async function(){
+    var url=new URL("index.html",location.href).href;
+    if(navigator.share){try{await navigator.share({title:"盧廣仲 Crowd Lu",url:url});return;}catch(err){if(err&&err.name==="AbortError")return;}}
+    await copyShare(url);
+  });
+}());
+</script>
+
 </body>
 </html>
