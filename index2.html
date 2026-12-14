@@ -550,6 +550,14 @@ body { background:#fff; }
 #trip-confirmation #confirm-next:hover{background:#34572f;}
 #trip-confirmation :focus-visible{outline:2px solid #426b3c;outline-offset:2px;}
 </style>
+<style id="confirm-flow-refinement">
+#trip-confirmation .confirm-date-wrap{min-width:0;}
+#confirm-season{display:block;font-size:.8rem;line-height:1.5;color:#566b50;margin-top:5px;}
+#trip-confirmation .confirm-fields{align-items:start;}
+#trip-confirmation .confirm-fields label{padding-top:11px;}
+#trip-confirmation #confirm-next{background:#426b3c;min-height:46px;}
+#trip-dialog.trip-confirm-mode .trip-close{min-width:44px;min-height:44px;}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -854,7 +862,7 @@ body { background:#fff; }
     <div><h3 id="confirm-name"></h3><p id="confirm-duration"></p><p id="confirm-unit"></p></div>
   </div>
   <div class="confirm-fields">
-    <label for="confirm-date">出發日期</label><input id="confirm-date" type="date" required>
+    <label for="confirm-date">出發日期</label><div class="confirm-date-wrap"><input id="confirm-date" type="date" required aria-describedby="confirm-season"><small id="confirm-season"></small></div>
     <label for="confirm-qty">旅遊人數</label><select id="confirm-qty"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option><option value="9">9 人</option><option value="10">10 人</option></select>
   </div>
   <p class="confirm-total"><span>預估總金額</span><output id="confirm-total" aria-live="polite"></output></p>
@@ -884,7 +892,7 @@ body { background:#fff; }
   function showDetails(){dialog.classList.remove("trip-confirm-mode");confirmForm.hidden=true;heading.textContent="行程介紹";}
   function storeDraft(){if(selectedCard)drafts[selectedCard.id]={qty:count(),date:validDate(confirmDate.value)?confirmDate.value:""};}
   function updateConfirmation(){quantity.value=confirmQty.value;updateTotal();confirmTotal.textContent=total.textContent;storeDraft();}
-  function showConfirmation(){if(!selectedCard)return;updateTotal();confirmQty.value=String(count());confirmDate.min=localToday();if(!validDate(confirmDate.value))confirmDate.value="";document.getElementById("confirm-name").textContent=document.getElementById("trip-name").textContent;document.getElementById("confirm-duration").textContent=document.getElementById("trip-duration").textContent;document.getElementById("confirm-unit").textContent="NT$ "+unitPrice.toLocaleString("en-US")+"／人";var img=document.getElementById("trip-preview-photo"),pic=document.getElementById("confirm-photo");pic.src=img.currentSrc||img.src;pic.alt=img.alt;confirmTotal.textContent=total.textContent;confirmForm.hidden=false;dialog.classList.add("trip-confirm-mode");heading.textContent="確認行程";dialog.scrollTop=0;confirmDate.focus();}
+  function showConfirmation(){if(!selectedCard)return;updateTotal();confirmQty.value=String(count());confirmDate.min=localToday();if(!validDate(confirmDate.value))confirmDate.value="";document.getElementById("confirm-season").textContent="推薦賞花："+trips[selectedCard.id].month;document.getElementById("confirm-name").textContent=document.getElementById("trip-name").textContent;document.getElementById("confirm-duration").textContent=document.getElementById("trip-duration").textContent;document.getElementById("confirm-unit").textContent="NT$ "+unitPrice.toLocaleString("en-US")+"／人";var img=document.getElementById("trip-preview-photo"),pic=document.getElementById("confirm-photo");pic.src=img.currentSrc||img.src;pic.alt=img.alt;confirmTotal.textContent=total.textContent;confirmForm.hidden=false;dialog.classList.add("trip-confirm-mode");heading.textContent="確認行程";dialog.scrollTop=0;confirmDate.focus();}
   var trips={
     "fuji-trip-1":{experience:"湖畔漫步、欣賞富士山與櫻花。",month:"春季｜4 月中旬前後",event:"河口湖櫻花祭、湖畔夜櫻點燈（依公告）",time:"清晨拍照；傍晚至夜間賞燈",source:"https://www.japan.travel/en/spot/1329/"},
     "fuji-trip-2":{experience:"新倉山散步、五重塔賞櫻與攝影。",month:"春季｜4 月上旬至中旬",event:"新倉山賞櫻、神社參道夜間點燈（依公告）",time:"清晨賞景；傍晚可留意參道點燈",source:"https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/cherry-blossom-arakurayama-sengen-park.html"},
@@ -921,6 +929,7 @@ body { background:#fff; }
       document.getElementById("trip-price").textContent=card.querySelector(".shop-price h5").textContent;
       selectedCard=card;
       showDetails();
+      dialog.scrollTop=0;
       loadDetails(card);
       opener=btn;
       if(typeof dialog.showModal==="function"){dialog.showModal();closeButton.focus();}
@@ -932,7 +941,7 @@ body { background:#fff; }
   contact.addEventListener("click",function(e){if(!selectedCard)return;e.preventDefault();showConfirmation();});
   confirmQty.addEventListener("change",updateConfirmation);
   confirmDate.addEventListener("change",storeDraft);
-  document.getElementById("confirm-back").addEventListener("click",function(){updateConfirmation();showDetails();contact.focus();});
+  document.getElementById("confirm-back").addEventListener("click",function(){updateConfirmation();showDetails();dialog.scrollTop=0;contact.focus({preventScroll:true});});
   confirmForm.addEventListener("submit",function(e){e.preventDefault();confirmDate.min=localToday();if(!validDate(confirmDate.value)){confirmDate.reportValidity();return;}updateConfirmation();syncBookingLink();location.href=contact.href;});
   dialog.addEventListener("input",syncBookingLink);
   dialog.addEventListener("change",syncBookingLink);
@@ -942,7 +951,7 @@ body { background:#fff; }
   closeButton.addEventListener("click",function(){if(dialog.open)dialog.close();});
   dialog.addEventListener("close",function(){storeDraft();showDetails();if(opener)opener.focus();});
   dialog.addEventListener("click",function(e){if(e.target===dialog){var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-  if(returnParams.get("edit")==="1"&&Object.prototype.hasOwnProperty.call(trips,returnTrip)){var previous=document.getElementById(returnTrip);if(previous)previous.querySelector(".shop-book").click();}
+  if(returnParams.get("edit")==="1"&&Object.prototype.hasOwnProperty.call(trips,returnTrip)){var previous=document.getElementById(returnTrip);if(previous){previous.querySelector(".shop-book").click();if(dialog.open)showConfirmation();}}
 }());
 </script>
 <script id="course-ux-behavior">
