@@ -682,6 +682,10 @@ body { background:#fff; }
 #trip-dialog .pilgrimage-credit{font-size:.68rem;color:#66736a;}
 #trip-dialog .pilgrimage-credit a{color:inherit;text-decoration:underline;}
 </style>
+<style id="pilgrimage-distinct">
+#trip-dialog .pilgrimage-card img{filter:none;object-fit:cover;}
+#trip-dialog .pilgrimage-credit[hidden],#trip-dialog #pilgrimage-fallback[hidden]{display:none!important;}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -979,7 +983,7 @@ body { background:#fff; }
       <button type="button" id="feature-copy">複製官方網站</button>
     </div>
     <div id="feature-anime" hidden>
-  <figure class="pilgrimage-card"><img id="pilgrimage-photo" alt="本栖湖與富士山" decoding="async"><figcaption><h4>搖曳露營△・聖地巡禮</h4><p>本栖湖，撫子與凜初次相遇的地方。</p><small class="pilgrimage-credit"><a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Motosu.jpg" target="_blank" rel="noopener">Alpsdake</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></figcaption></figure>
+  <figure class="pilgrimage-card"><img id="pilgrimage-photo" alt="" decoding="async"><figcaption><h4 id="pilgrimage-title"></h4><p id="pilgrimage-description"></p><small class="pilgrimage-credit" id="pilgrimage-credit"><a id="pilgrimage-source" target="_blank" rel="noopener">Alpsdake</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small><small id="pilgrimage-fallback" hidden>照片暫時無法載入</small></figcaption></figure>
 </div>
     <p id="feature-status" role="status" aria-live="polite"></p>
     <input id="feature-link" type="text" readonly hidden aria-label="官方網站網址">
@@ -1161,7 +1165,9 @@ function render(){var token=++revision,a=images[currentId][season];title.textCon
 panel.addEventListener("toggle",function(){if(panel.open)render();});
 panel.querySelectorAll("[data-season]").forEach(function(b){b.addEventListener("click",function(){season=b.dataset.season;render();});});
 var guide=document.getElementById("feature-guide"),anime=document.getElementById("feature-anime"),status=document.getElementById("feature-status"),field=document.getElementById("feature-link");
-function selectFeature(mode){guide.hidden=mode!=="guide";anime.hidden=mode!=="anime";feature.querySelectorAll("[data-feature]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.feature===mode));});status.textContent="";field.hidden=true;if(mode==="anime"){var p=document.getElementById("pilgrimage-photo");if(!p.getAttribute("src")){p.src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mount_Fuji_from_Lake_Motosu.jpg/960px-Mount_Fuji_from_Lake_Motosu.jpg";p.addEventListener("error",function(){p.hidden=true;},{once:true});}}}
+var pilgrimages={"fuji-trip-1":{"title":"室內露營△・河口湖大橋","desc":"第三集的單車旅程，從湖上遠眺富士山。","alt":"河口湖大橋","file":"Kawaguchiko_Bridge.JPG","hash":"2/22","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Kawaguchiko_Bridge.JPG/960px-Kawaguchiko_Bridge.JPG","page":"https://commons.wikimedia.org/wiki/File:Kawaguchiko_Bridge.JPG"},"fuji-trip-2":{"title":"搖曳露營△・富士山雷達館","desc":"富士吉田周邊景點，曾在漫畫第六卷登場。","alt":"富士山雷達館","file":"Mount_Fuji_Radar_Dome_Museum_s2.JPG","hash":"d/df","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Mount_Fuji_Radar_Dome_Museum_s2.JPG/960px-Mount_Fuji_Radar_Dome_Museum_s2.JPG","page":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_Radar_Dome_Museum_s2.JPG"},"fuji-trip-3":{"title":"搖曳露營△・本栖湖","desc":"動畫第一集，撫子與凜相遇的湖畔。","alt":"本栖湖與富士山","file":"Mount_Fuji_from_Lake_Motosu.jpg","hash":"c/c9","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mount_Fuji_from_Lake_Motosu.jpg/960px-Mount_Fuji_from_Lake_Motosu.jpg","page":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Motosu.jpg"}},pilgrimageRevision=0;
+function updatePilgrimage(){var item=pilgrimages[currentId],p=document.getElementById("pilgrimage-photo"),credit=document.getElementById("pilgrimage-credit"),fallback=document.getElementById("pilgrimage-fallback"),token=++pilgrimageRevision;document.getElementById("pilgrimage-title").textContent=item.title;document.getElementById("pilgrimage-description").textContent=item.desc;document.getElementById("pilgrimage-source").href=item.page;p.hidden=true;credit.hidden=true;fallback.hidden=true;loadAsset(item).then(function(url){if(token!==pilgrimageRevision)return;p.src=url;p.alt=item.alt;p.hidden=false;credit.hidden=false;},function(){if(token!==pilgrimageRevision)return;fallback.hidden=false;});}
+function selectFeature(mode){guide.hidden=mode!=="guide";anime.hidden=mode!=="anime";feature.querySelectorAll("[data-feature]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.feature===mode));});status.textContent="";field.hidden=true;if(mode==="anime")updatePilgrimage();else pilgrimageRevision++;}
 feature.querySelectorAll("[data-feature]").forEach(function(b){b.addEventListener("click",function(){selectFeature(b.dataset.feature);});});
 function updateGuide(){var pic=document.getElementById("feature-photo");if(pic.getAttribute("src")!==current.photo)pic.src=current.photo;pic.alt=current.name;document.getElementById("feature-title").textContent=current.name;document.getElementById("feature-description").textContent=current.guide;}
 function copyUrl(url){function manual(){field.hidden=false;field.value=url;field.focus();field.select();status.textContent="請複製網址。";}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){status.textContent="已複製網址";field.hidden=true;},manual);else manual();}
