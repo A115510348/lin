@@ -686,6 +686,13 @@ body { background:#fff; }
 #trip-dialog .pilgrimage-card img{filter:none;object-fit:cover;}
 #trip-dialog .pilgrimage-credit[hidden],#trip-dialog #pilgrimage-fallback[hidden]{display:none!important;}
 </style>
+<style id="anime-travel-finish">
+#trip-dialog .pilgrimage-card img{aspect-ratio:16/9;object-fit:contain;background:#f4f5ef;filter:none;}
+#trip-dialog .pilgrimage-card figcaption{padding-top:8px;}
+#trip-dialog .pilgrimage-card h4{font-size:1rem;line-height:1.5;margin:0 0 3px!important;}
+#trip-dialog .pilgrimage-card p{font-size:.88rem;line-height:1.55;}
+#trip-dialog .pilgrimage-credit{font-size:.67rem;}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -977,13 +984,13 @@ body { background:#fff; }
 <details class="trip-itinerary travel-feature" id="travel-feature">
   <summary><span>富士山旅遊特輯</span><span class="feature-more" aria-hidden="true"></span></summary>
   <div class="feature-content">
-    <div class="feature-tabs" role="group" aria-label="旅遊特輯"><button type="button" data-feature="guide" aria-pressed="true">景點指南</button><button type="button" data-feature="anime" aria-pressed="false">聖地巡禮</button></div>
+    <div class="feature-tabs" role="group" aria-label="旅遊特輯"><button type="button" data-feature="guide" aria-pressed="true">景點指南</button><button type="button" data-feature="anime" aria-pressed="false">動漫旅行</button></div>
     <div id="feature-guide">
       <div class="feature-guide-card"><img id="feature-photo" alt="" decoding="async"><div><h4 id="feature-title"></h4><p id="feature-description"></p><small>山梨縣官方觀光資訊</small></div></div>
       <button type="button" id="feature-copy">複製官方網站</button>
     </div>
     <div id="feature-anime" hidden>
-  <figure class="pilgrimage-card"><img id="pilgrimage-photo" alt="" decoding="async"><figcaption><h4 id="pilgrimage-title"></h4><p id="pilgrimage-description"></p><small class="pilgrimage-credit" id="pilgrimage-credit"><a id="pilgrimage-source" target="_blank" rel="noopener">Alpsdake</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small><small id="pilgrimage-fallback" hidden>照片暫時無法載入</small></figcaption></figure>
+  <figure class="pilgrimage-card"><img id="pilgrimage-photo" alt="" decoding="async"><figcaption><h4 id="pilgrimage-title"></h4><p id="pilgrimage-description"></p><small class="pilgrimage-credit" id="pilgrimage-credit"><a id="pilgrimage-source" target="_blank" rel="noopener"></a></small><small id="pilgrimage-fallback" hidden>照片暫時無法載入</small></figcaption></figure>
 </div>
     <p id="feature-status" role="status" aria-live="polite"></p>
     <input id="feature-link" type="text" readonly hidden aria-label="官方網站網址">
@@ -1165,8 +1172,8 @@ function render(){var token=++revision,a=images[currentId][season];title.textCon
 panel.addEventListener("toggle",function(){if(panel.open)render();});
 panel.querySelectorAll("[data-season]").forEach(function(b){b.addEventListener("click",function(){season=b.dataset.season;render();});});
 var guide=document.getElementById("feature-guide"),anime=document.getElementById("feature-anime"),status=document.getElementById("feature-status"),field=document.getElementById("feature-link");
-var pilgrimages={"fuji-trip-1":{"title":"室內露營△・河口湖大橋","desc":"第三集的單車旅程，從湖上遠眺富士山。","alt":"河口湖大橋","file":"Kawaguchiko_Bridge.JPG","hash":"2/22","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Kawaguchiko_Bridge.JPG/960px-Kawaguchiko_Bridge.JPG","page":"https://commons.wikimedia.org/wiki/File:Kawaguchiko_Bridge.JPG"},"fuji-trip-2":{"title":"搖曳露營△・富士山雷達館","desc":"富士吉田周邊景點，曾在漫畫第六卷登場。","alt":"富士山雷達館","file":"Mount_Fuji_Radar_Dome_Museum_s2.JPG","hash":"d/df","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Mount_Fuji_Radar_Dome_Museum_s2.JPG/960px-Mount_Fuji_Radar_Dome_Museum_s2.JPG","page":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_Radar_Dome_Museum_s2.JPG"},"fuji-trip-3":{"title":"搖曳露營△・本栖湖","desc":"動畫第一集，撫子與凜相遇的湖畔。","alt":"本栖湖與富士山","file":"Mount_Fuji_from_Lake_Motosu.jpg","hash":"c/c9","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mount_Fuji_from_Lake_Motosu.jpg/960px-Mount_Fuji_from_Lake_Motosu.jpg","page":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Motosu.jpg"}},pilgrimageRevision=0;
-function updatePilgrimage(){var item=pilgrimages[currentId],p=document.getElementById("pilgrimage-photo"),credit=document.getElementById("pilgrimage-credit"),fallback=document.getElementById("pilgrimage-fallback"),token=++pilgrimageRevision;document.getElementById("pilgrimage-title").textContent=item.title;document.getElementById("pilgrimage-description").textContent=item.desc;document.getElementById("pilgrimage-source").href=item.page;p.hidden=true;credit.hidden=true;fallback.hidden=true;loadAsset(item).then(function(url){if(token!==pilgrimageRevision)return;p.src=url;p.alt=item.alt;p.hidden=false;credit.hidden=false;},function(){if(token!==pilgrimageRevision)return;fallback.hidden=false;});}
+var pilgrimages={"fuji-trip-1":{"title":"哆啦A夢｜春日小旅行","desc":"帶上相機，一起去河口湖賞櫻。","alt":"哆啦A夢與大雄的戶外動畫畫面","src":"https://shin-ei-animation.jp/tw/works/doraemon/images/cut_tv_6.jpg","page":"https://shin-ei-animation.jp/tw/works/doraemon/","credit":"© 藤子・F・不二雄製作公司等"},"fuji-trip-2":{"title":"名偵探柯南｜迷宮的十字路","desc":"電影中的京都櫻花，讓人想到新倉山的日式春景。","alt":"柯南與服部平次站在櫻花花瓣間的動畫劇照","src":"https://image.pmgstatic.com/cache/resized/w936/files/images/film/photos/162/338/162338712_d32aea.jpg","page":"https://www.csfd.cz/en/film/323687-detective-conan-crossroad-in-the-ancient-capital/gallery/posters/","credit":"© 2003 青山剛昌／電影製作委員會等"},"fuji-trip-3":{"title":"蠟筆小新｜一家人的旅行","desc":"和家人一起出門，看看不一樣的風景。","alt":"蠟筆小新與家人旅行的動畫畫面","src":"https://shin-ei-animation.jp/tw/works/shinchan/images/cut_mv19_1.jpg","page":"https://shin-ei-animation.jp/tw/works/shinchan/","credit":"© 臼井儀人／電影製作委員會等"}},pilgrimageRevision=0;
+function updatePilgrimage(){var item=pilgrimages[currentId],p=document.getElementById("pilgrimage-photo"),credit=document.getElementById("pilgrimage-credit"),fallback=document.getElementById("pilgrimage-fallback"),token=++pilgrimageRevision;document.getElementById("pilgrimage-title").textContent=item.title;document.getElementById("pilgrimage-description").textContent=item.desc;document.getElementById("pilgrimage-source").href=item.page;document.getElementById("pilgrimage-source").textContent=item.credit;p.hidden=true;credit.hidden=true;fallback.hidden=true;loadAsset(item).then(function(url){if(token!==pilgrimageRevision)return;p.src=url;p.alt=item.alt;p.hidden=false;credit.hidden=false;},function(){if(token!==pilgrimageRevision)return;fallback.hidden=false;});}
 function selectFeature(mode){guide.hidden=mode!=="guide";anime.hidden=mode!=="anime";feature.querySelectorAll("[data-feature]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.feature===mode));});status.textContent="";field.hidden=true;if(mode==="anime")updatePilgrimage();else pilgrimageRevision++;}
 feature.querySelectorAll("[data-feature]").forEach(function(b){b.addEventListener("click",function(){selectFeature(b.dataset.feature);});});
 function updateGuide(){var pic=document.getElementById("feature-photo");if(pic.getAttribute("src")!==current.photo)pic.src=current.photo;pic.alt=current.name;document.getElementById("feature-title").textContent=current.name;document.getElementById("feature-description").textContent=current.guide;}
