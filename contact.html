@@ -26,7 +26,7 @@
     @media(max-width:575.98px) { #site-search-input { min-width:0; } #site-search-form { gap:4px; } #site-search-form .btn { flex-shrink:0; } #site-back-top { right:12px; } }
     @media(prefers-reduced-motion:reduce) { .course-reveal-now { animation:none!important; } .navbar.bg789 .nav-link { transition:none; } }
     </style>
-    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEUAAAD58u7urKo1HBH7+/mqnZdKMidsV0+PdG2qraZaQzju7+ju7+h1d3PaxL2Ug3ybpnKlsJWntZp0j2H//3/Dy7jb4bs6JRdELiJgUEdwY1N//3+5x7D/AADKzbk1GRB5W8R/AAAAIHRSTlMA/f7+Cf79/f0P/Z1fA/X+F6VTIAKiG5yfZp8C2gFlbbdubuMAAANqSURBVHja7VfZltsgDEUgdsdZZl86/f+/7AVjjGOcSR/bM3qaMOii9UoW4kf+CWEhLiPFKB6EePzu8uGDma+OxCXSJOI7hKLL67MLkXTBWA0IL/iGvhfiATcO0yV+5iyCyCllrVEBCJd0a9/Xp2wp41lfXxpIK5uOtVEjnfcBHoXP1/RIQ7bnKcbJeROmECSguOuDZ+jroCBGRx5K3EYptdLlh1MpCrsOEB2hKxNK0tAObk9iaTZB0gNi1A9g9ZXIKg2HlbFOT1IBiE7Cd53gB+iZcpHSq7NWI8bgEAHqGcEnqLl601JP4JMdM8RHJwQDKU3fCTwDdjxtc+GZ995dC4pK9yvyCxbqOxAoJFdPfFXwp3O27x4AJMmlgmoRTiLpq/ssSAhHIPhW/5L0w83wWXtsEDRywUsRnWipoj3PbRuiAGefZycOfPgkefv9jbR95VMAgvkrfbSNJq4VOf3eROqmT+jxGoVzr3bNNylJTT4DfKK8rm+77fP66JxsXrAT8YAHF865nXwTTInUmDsLYcxyIX1HG5Eur0uSmtzELlMtPWWqulekkeAZWDKmPJQc2H4OpTVm3OQvkJHOtUHY4w+nzExLDQx0dY1iLAALFa30dRtx3TwyjlNx52EnROwD0JwynUq/U1YAGMvo6QPUskf2tNvmqboALusAyMXvYz/J0BpmgJV50iFSyFY3LxC91HLhlLhOo7WEAdUc1dGCYkxT2tY5V5ox6lUhKWhjIjZMrgy0JBnlJMRNCCj/OFPqqpQlOka2XWeSmsN6oOQkDpSYPSiU5OHDdTONcwglnp7VXPlLhpDaHYXsC6ez2+0ma2YtWfVR4hoMtLAqiGmX0aoBi+g89W1sxsoBUdipJbMFSOMDRuSH62Rl23VitOkxt9IvpHI0b6v1wocOQppVOW0rA2ozcjOcDsLbrRelQnVrQ+XvYId2RGM5tNdEXIkqtCaoMuGU49XKlya+QdHo27lMMZBlPPJ6SUBM/ZtJkjHiwBy3qRDGghz0MeSxsN4y0qDiy/n9/SlpF6qYDKgI7hVnWJwT2TFvNu9fq50j7clYOFE3qDsVcke84AoPwzlvs911zx/SuOZlb/fi95nyDmucfUnpmv/Dd31s5Fv+eYjYXMNrOUuvMN/7vVIKlof41aSNf77k/iv5A2yCHukRBCFXAAAAAElFTkSuQmCC">
+    
 <style id="course-final-polish">
 @keyframes page-appear { from { opacity:.86; } to { opacity:1; } }
 body { animation:page-appear .35s ease-out; }
@@ -90,6 +90,8 @@ body { animation:page-appear .35s ease-out; }
 #course-booking-summary .course-return{margin-top:8px;}
 .course-share:focus-visible,.course-return:focus-visible,.course-clear-search:focus-visible,.course-song-link:focus-visible{outline:2px solid #344c30;outline-offset:2px;}
 </style>
+    <link rel="icon" type="image/svg+xml" href="site-note.svg">
+    <link rel="stylesheet" href="css/visual-finish.css">
 </head>
     <body id="site-top">
     <header class="container">    
@@ -131,7 +133,9 @@ body { animation:page-appear .35s ease-out; }
     <div class="container text-center course-reveal">
         <div class="row">
             <div class="col-md-12 contact-info-panel">
+                <p class="contact-card-kicker">CONTACT</p>
                 <h2 id="contact-info">聯絡資訊</h2>
+                <p class="contact-card-intro">有任何問題，歡迎與我聯絡。</p>
 <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><h3 id="course-booking-heading">你選的行程</h3><p id="course-booking-name"></p><p id="course-booking-qty"></p><p class="course-total" id="course-booking-total"></p><p class="course-demo-note">目前還沒有預約成功，請先聯絡我們。</p><a id="course-booking-return" class="course-return" href="index2.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg>回到行程</a></section>
                         <p class="contact-detail"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> 
                             <span>845 高雄市內門區大學路200號</span>
