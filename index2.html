@@ -487,6 +487,27 @@ body { background:#fff; }
 </style>
     <link rel="icon" type="image/svg+xml" href="site-note.svg">
     <link rel="stylesheet" href="css/visual-finish.css?v=3">
+<style id="trip-season-editorial">
+#trip-dialog#trip-dialog{background:#f7faf4;color:#25292e;border:1px solid #d9e1d3;border-radius:16px;padding:clamp(12px,2vw,20px);}
+#trip-dialog.trip-lake-theme#trip-dialog{background:#f0f7fa;border-color:#cbdde7;}
+#trip-dialog.trip-maple-theme#trip-dialog{background:#faf5ef;border-color:#e6d7c9;}
+#trip-dialog .trip-heading-wave,#trip-dialog .trip-bottom-wave,#trip-dialog .trip-price-rays,#trip-dialog .trip-title-petal,#trip-dialog .trip-picture-petal,#trip-dialog .trip-garden,#trip-dialog .trip-maple-branch,#trip-dialog .trip-maple-corners,#trip-dialog .trip-blossom-branch,#trip-dialog.trip-lake-theme .trip-lake-waves{display:none!important;}
+#trip-dialog#trip-dialog .trip-cute-summary,#trip-dialog#trip-dialog .trip-itinerary,#trip-dialog#trip-dialog .trip-estimate{background:#fff;box-shadow:none;border:1px solid rgba(80,90,75,.13);border-radius:10px;}
+#trip-dialog#trip-dialog .trip-cute-summary{gap:13px;padding:12px;}
+#trip-dialog#trip-dialog .trip-extra{gap:10px;}
+#trip-dialog#trip-dialog .trip-itinerary,#trip-dialog#trip-dialog .trip-estimate{padding:12px 14px;}
+#trip-dialog#trip-dialog .trip-extra h4{font-size:1.05rem;font-weight:700;margin:0 0 9px;border:0;}
+#trip-dialog .trip-season-facts{margin:0;}
+#trip-dialog .trip-season-facts>div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px;align-items:baseline;padding:5px 0;}
+#trip-dialog .trip-season-facts dt{color:#58625b;font-weight:500;font-size:.9rem;white-space:nowrap;}
+#trip-dialog .trip-season-facts dd{color:#25292e;font-weight:500;font-size:.94rem;line-height:1.55;margin:0;overflow-wrap:anywhere;}
+#trip-dialog .trip-season-facts>div:first-child dd{font-weight:750;color:var(--trip-accent);}
+#trip-dialog .trip-season-foot{font-size:.76rem;color:#60676b;line-height:1.5;margin-top:7px;}
+#trip-dialog .trip-season-foot a{color:#285f83;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
+#trip-dialog#trip-dialog .trip-contact{box-shadow:none;border:1px solid #aab8cc;border-radius:9px;font-size:1rem;font-weight:650;}
+#trip-dialog .trip-contact .trip-flower,#trip-dialog .trip-contact .trip-maple-icon,#trip-dialog .trip-contact .trip-cta-arrow{display:none!important;}
+@media(max-width:575.98px){#trip-dialog#trip-dialog .trip-itinerary,#trip-dialog#trip-dialog .trip-estimate{padding:10px 12px;}#trip-dialog .trip-season-facts>div{grid-template-columns:4.5em minmax(0,1fr);gap:5px;}#trip-dialog .trip-season-facts dd{font-size:.9rem;}}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -765,12 +786,21 @@ body { background:#fff; }
   </div>
   <section class="trip-extra" aria-label="行程詳細資訊">
   <div class="trip-itinerary">
-    <h4>好玩的地方</h4>
+    <h4>旅遊季節</h4>
+    <dl class="trip-season-facts">
+      <div><dt>最佳賞花</dt><dd id="trip-season-month"></dd></div>
+      <div><dt>季節活動</dt><dd id="trip-season-event"></dd></div>
+      <div><dt>建議時段</dt><dd id="trip-season-time"></dd></div>
+    </dl>
+    <div class="trip-season-foot"><span>花期及活動依當年公告為準。</span> <a id="trip-season-source" href="https://www.japan.travel/" target="_blank" rel="noopener noreferrer">官方資訊</a></div>
+  </div>
+  <div class="trip-itinerary">
+    <h4>行程特色</h4>
     <p id="trip-experience"></p>
     
   </div>
   <div class="trip-estimate">
-    <h4>算一算費用</h4>
+    <h4>費用試算</h4>
     <div class="trip-quantity-row"><label for="trip-quantity">幾個人</label><div class="trip-stepper"><button type="button" id="trip-minus" aria-label="減少一人">−</button><input id="trip-quantity" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" aria-label="幾個人"><button type="button" id="trip-plus" aria-label="增加一人">+</button></div></div>
     <div class="trip-total-row"><span>預估費用</span><output id="trip-total" for="trip-quantity" aria-live="polite"></output></div>
   </div>
@@ -794,9 +824,9 @@ body { background:#fff; }
   if(!Number.isInteger(returnQty)||returnQty<1||returnQty>10)returnQty=1;
   var closeButton=dialog.querySelector(".trip-close");
   var trips={
-    "fuji-trip-1":{experience:"湖畔漫步、賞櫻攝影與自由休憩。"},
-    "fuji-trip-2":{experience:"新倉山散步、五重塔賞櫻與攝影。"},
-    "fuji-trip-3":{experience:"探索富士山秘境、賞櫻與自由活動。"}
+    "fuji-trip-1":{experience:"湖畔漫步、欣賞富士山與櫻花。",month:"春季｜4 月中旬前後",event:"河口湖櫻花祭、湖畔夜櫻點燈（依公告）",time:"清晨拍照；傍晚至夜間賞燈",source:"https://www.japan.travel/en/spot/1329/"},
+    "fuji-trip-2":{experience:"新倉山散步、五重塔賞櫻與攝影。",month:"春季｜4 月上旬至中旬",event:"新倉山賞櫻、神社參道夜間點燈（依公告）",time:"清晨賞景；傍晚可留意參道點燈",source:"https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/cherry-blossom-arakurayama-sengen-park.html"},
+    "fuji-trip-3":{experience:"探索富士山周邊秘境、賞櫻與自由活動。",month:"春季｜4 月；芝櫻另為 4 月中旬至 5 月下旬",event:"周邊活動：富士芝櫻祭（非固定行程）",time:"白天賞花；未確認夜間點燈",source:"https://www.japan.travel/en/spot/1325/"}
   };
   var quantity=document.getElementById("trip-quantity"),minus=document.getElementById("trip-minus"),plus=document.getElementById("trip-plus"),total=document.getElementById("trip-total"),unitPrice=0;
   function count(){return Math.max(1,Math.min(10,Math.trunc(Number(quantity.value)||1)));}
@@ -808,6 +838,10 @@ body { background:#fff; }
   function loadDetails(card){
     var data=trips[card.id];
     document.getElementById("trip-experience").textContent=data.experience;
+    document.getElementById("trip-season-month").textContent=data.month;
+    document.getElementById("trip-season-event").textContent=data.event;
+    document.getElementById("trip-season-time").textContent=data.time;
+    document.getElementById("trip-season-source").href=data.source;
     unitPrice=Number(card.querySelector(".shop-price h5").textContent.replace(/[^0-9]/g,""));
     quantity.value=card.id===returnTrip?returnQty:1;returnTrip=null;updateTotal();
   }
