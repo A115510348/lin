@@ -123,6 +123,13 @@ body {background-image:none;background-color:#fff;}
 #booking-copy-status{color:#426b3c;font-size:.88rem;margin:6px 0 0;}
 #booking-copy-text{display:block;width:100%;margin:8px 0;padding:8px;border:1px solid #bfcbb7;border-radius:6px;font:inherit;font-size:.9rem;}
 </style>
+<style id="booking-contact-flow">
+#course-booking-summary .booking-summary-actions{gap:8px 10px;}
+#course-booking-summary #booking-open-line{min-height:42px;padding:7px 15px;color:#426b3c;background:#fff;border:1px solid #a9b6a2;border-radius:7px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;}
+#course-booking-summary #booking-open-line:hover{background:#edf3e7;}
+#course-booking-summary #course-booking-return{flex-basis:100%;}
+#course-booking-summary button:focus-visible{outline:2px solid #426b3c;outline-offset:3px;}
+</style>
 </head>
     <body id="site-top">
     <header class="container">    
@@ -182,7 +189,7 @@ body {background-image:none;background-color:#fff;}
         
                             <a href="mailto:itc4331@g2.usc.edu.tw">itc4331@g2.usc.edu.tw</a>
                         </p>
-                <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><h3 id="course-booking-heading">行程詢問（尚未預約）</h3><p id="course-booking-name"></p><p id="course-booking-date" hidden></p><p class="compact-trip-meta"><span id="course-booking-qty"></span><span class="course-total" id="course-booking-total"></span></p><div class="booking-summary-actions"><button id="booking-copy" type="button">複製行程資訊</button><a id="course-booking-return" class="course-return" href="index2.html">返回修改</a></div><textarea id="booking-copy-text" rows="4" readonly hidden aria-label="行程資訊"></textarea><p id="booking-copy-status" role="status" aria-live="polite"></p></section>
+                <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><h3 id="course-booking-heading">行程詢問（尚未預約）</h3><p id="course-booking-name"></p><p id="course-booking-date" hidden></p><p class="compact-trip-meta"><span id="course-booking-qty"></span><span class="course-total" id="course-booking-total"></span></p><div class="booking-summary-actions"><button id="booking-copy" type="button">複製行程資訊</button><button id="booking-open-line" type="button">開啟 LINE</button><a id="course-booking-return" class="course-return" href="index2.html">返回修改</a></div><textarea id="booking-copy-text" rows="4" readonly hidden aria-label="行程資訊"></textarea><p id="booking-copy-status" role="status" aria-live="polite"></p></section>
                     
             </div>
         </div>
@@ -348,7 +355,9 @@ button.addEventListener("click",function(){if(navigator.clipboard&&navigator.cli
   var copyButton=document.getElementById("booking-copy"),copyText=document.getElementById("booking-copy-text"),copyStatus=document.getElementById("booking-copy-status");
   var message=["您好，我想詢問以下行程：",data.name,"出發日期："+dateLabel,"人數："+qty+" 人","預估費用：NT$ "+(data.price*qty).toLocaleString("en-US")].join("\n");
   function manualCopy(){copyText.hidden=false;copyText.value=message;copyText.focus();copyText.select();copyText.setSelectionRange(0,message.length);copyStatus.textContent="請長按或使用鍵盤複製。";}
-  copyButton.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){copyText.hidden=true;copyStatus.textContent="已複製，可貼到 LINE。";},manualCopy);}else{manualCopy();}});
+  copyButton.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){copyText.hidden=true;copyButton.textContent="已複製 ✓";copyStatus.textContent="開啟 LINE 後貼上行程資訊。";},manualCopy);}else{manualCopy();}});
+  var lineButton=document.getElementById("booking-open-line"),lineAction=document.getElementById("line-contact-action");
+  lineButton.addEventListener("click",function(){lineAction.click();var help=document.getElementById("line-contact-help");if(help&&!help.hidden){help.scrollIntoView({block:"nearest",behavior:"smooth"});}});
   box.hidden=false;
 }());
 </script>
