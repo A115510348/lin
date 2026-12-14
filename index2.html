@@ -852,7 +852,11 @@ body { background:#fff; }
 #trip-dialog #fuji-season-credit{display:block;font-size:.65rem;line-height:1.45;}
 #trip-dialog #fuji-season-credit[hidden]{display:none!important;}
 #fuji-cart[hidden],#fuji-cart-dialog [hidden]{display:none!important;}
-#fuji-cart{position:fixed;z-index:950;right:16px;bottom:max(15px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;min-height:46px;border:0;border-radius:9px;padding:10px 15px;background:#36573c;color:#fff;font:inherit;font-size:.88rem;box-shadow:0 5px 18px #20312835;cursor:pointer;}
+#fuji-cart{position:static;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;max-width:100%;border:1px solid #d5dfd1;border-radius:7px;padding:8px 14px;background:#f1f4ec;color:#36573c;font:inherit;font-size:.88rem;box-shadow:none;cursor:pointer;}
+.fuji-cart-inline{text-align:right;}
+.fuji-cart-inline:has(#fuji-cart:not([hidden])){margin:8px 0 14px;}
+#fuji-cart:hover{background:#e7eee1;}
+@media(max-width:575px){.fuji-cart-inline{text-align:center;}#fuji-cart{width:100%;}}
 #fuji-cart-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,470px);max-height:88vh;max-height:88dvh;overflow:auto;padding:16px;background:#fdfdfa;color:#26372e;border:1px solid #dce4d7;border-radius:14px;box-sizing:border-box;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;}
 #fuji-cart-dialog::backdrop{background:#17271f66;backdrop-filter:blur(4px);}
 #fuji-cart-dialog header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px;}
@@ -943,6 +947,7 @@ body { background:#fff; }
 		<!-- 標題/開始 -->
 		<div class="col-md-12">
 			<h1 class="text-success text-center">精選旅遊行程</h1>
+<div class="fuji-cart-inline"><button type="button" id="fuji-cart" hidden aria-haspopup="dialog" aria-controls="fuji-cart-dialog"><span>預約清單 <strong id="fuji-cart-count"></strong></span><strong id="fuji-cart-sum"></strong><span aria-hidden="true">›</span></button></div>
 <p id="discovery-status" role="status" aria-live="polite" class="discovery-status" hidden></p>
 		</div>
 		<!-- 標題/結束 -->
@@ -1157,7 +1162,7 @@ body { background:#fff; }
     <button type="submit" id="fuji-submit">加入行程</button>
   </form>
 </div></dialog>
-<button type="button" id="fuji-cart" hidden aria-haspopup="dialog" aria-controls="fuji-cart-dialog"><span>預約清單 <strong id="fuji-cart-count"></strong></span><strong id="fuji-cart-sum"></strong><span aria-hidden="true">›</span></button>
+
 <dialog id="fuji-cart-dialog" aria-labelledby="fuji-cart-title">
 <header><h2 id="fuji-cart-title">預約清單</h2><button type="button" id="fuji-cart-close" aria-label="關閉清單">×</button></header><div id="fuji-cart-list"></div><p class="fuji-cart-total"><span>預估總額</span><strong id="fuji-cart-total"></strong></p><p id="fuji-cart-warning" role="status" hidden>有行程日期相同，請確認時間是否重疊。</p><div class="fuji-cart-actions"><button type="button" id="fuji-cart-continue">繼續選擇</button><button type="button" id="fuji-cart-contact">一起預約</button></div></dialog>
 <dialog id="discovery-dialog" aria-labelledby="discovery-title">
