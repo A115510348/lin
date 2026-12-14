@@ -1,28 +1,18 @@
-/* Unified visual finish — keep existing layout and content. */
-body {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");}
-.navbar.bg789 .navbar-nav .nav-link {border-radius:10px;padding-left:12px;padding-right:12px;}
-.navbar.bg789 .navbar-nav .nav-link.active,.navbar.bg789 .navbar-nav .nav-link[aria-current="page"] {background:#e6edd5;color:#253b25;font-weight:700;box-shadow:inset 0 -3px #78936a;}
-.navbar.bg789 .navbar-nav .nav-link.active:hover,.navbar.bg789 .navbar-nav .nav-link.active:focus-visible {background:#d9e5c8;color:#253b25;}
-.navbar.bg789 .navbar-toggler,#site-search-form .btn,.course-share,.course-return,#line-contact-copy,.shop-products .shop-book,#trip-dialog .trip-contact {border-radius:12px;box-shadow:0 2px 6px rgba(49,68,42,.12);}
-.shop-products .shop-book:hover,.shop-products .shop-book:focus-visible {box-shadow:0 4px 10px rgba(49,68,42,.20);}
-.shop-products .shop-book:active {box-shadow:0 1px 3px rgba(49,68,42,.16);}
-#site-search-form .btn:hover,.course-share:hover,.course-return:hover,#line-contact-copy:hover {box-shadow:0 4px 9px rgba(49,68,42,.17);}
-#a1::after,#a2::after,.shop-products h1::after,#contact-info::after {content:"";display:block;width:42px;height:3px;background:#78936a;border-radius:4px;margin:10px 0 0;}
-.shop-products h1::after,#contact-info::after {margin:11px auto 0;}
-@keyframes visual-soft-enter {from{opacity:.55;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-.course-reveal-now,.shop-enter {animation:visual-soft-enter .42s ease-out both;}
-/* Contact card: preserve all original links and booking summary. */
-.contact-info-panel {width:calc(100% - 24px);max-width:570px;margin:34px auto;padding:clamp(22px,5vw,36px);border:1px solid #dce5d3;border-radius:20px;background:#fcfdf9;box-shadow:0 8px 26px rgba(49,68,42,.09);}
-.contact-info-panel #contact-info {color:#344d36;margin:0 0 12px;font-weight:750;font-size:clamp(1.55rem,4vw,2rem);}
-.contact-card-kicker {color:#65794f;font-size:.75rem;letter-spacing:.18em;font-weight:700;margin:0 0 9px;}
-.contact-card-intro {color:#50634d;font-size:.95rem;line-height:1.7;margin:0 0 20px;}
-.contact-info-panel .contact-detail {justify-content:flex-start;gap:12px;text-align:left;background:#f0f4e9;border:1px solid #e3e9db;border-radius:12px;padding:12px 14px;margin:12px 0;color:#344d36;}
-.contact-info-panel .contact-detail svg {color:#536e4a;}
-.contact-info-panel .contact-detail span {color:#344d36;}
+/* Restrained visual finish; preserve original layout and content. */
+body {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");}
+.navbar.bg789 .navbar-nav .nav-link {border-radius:6px;}
+.navbar.bg789 .navbar-nav .nav-link.active,.navbar.bg789 .navbar-nav .nav-link.active:hover,.navbar.bg789 .navbar-nav .nav-link.active:focus,.navbar.bg789 .navbar-nav .nav-link[aria-current="page"] {background:#e6edd5;color:#253b25;font-weight:600;box-shadow:none;}
+.navbar.bg789 .navbar-toggler,#site-search-form .btn,.course-share,.course-return,#line-contact-copy,.shop-products .shop-book,#trip-dialog .trip-contact {border-radius:7px;box-shadow:none;}
+.shop-products .shop-book,.shop-products .shop-book:hover,.shop-products .shop-book:focus-visible,.shop-products .shop-book:active {background:#e2ead5;color:#344b26;border:1px solid #aab99a;border-radius:7px;box-shadow:none;transform:none;font-weight:600;}
+.shop-products .shop-book:hover,.shop-products .shop-book:focus-visible {background:#d6e2c5;}
+.shop-products .shop-book::before,.shop-products .shop-book .book-ticket,.shop-products .shop-book .book-arrow {display:none;}
+@keyframes visual-soft-enter {from{opacity:.8;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+.course-reveal-now,.shop-enter {animation:visual-soft-enter .35s ease-out both;}
+.contact-info-panel {width:calc(100% - 24px);max-width:680px;margin:28px auto;padding:clamp(20px,4vw,30px);border:1px solid #e0e4d5;border-radius:12px;background:#fafbf5;box-shadow:none;}
+.contact-info-panel #contact-info {color:#344d36;margin:0 0 20px;font-weight:650;font-size:clamp(1.5rem,3.8vw,1.9rem);}
+.contact-info-panel .contact-detail {justify-content:center;gap:10px;background:none;border:0;padding:4px 0;margin:14px 0;color:#344d36;}
+.contact-info-panel .contact-detail svg,.contact-info-panel .contact-detail span {color:#344d36;}
 .contact-info-panel .contact-detail a,.contact-info-panel .contact-detail a:visited {color:#345c37!important;text-decoration:underline;text-underline-offset:3px;}
-.contact-info-panel .contact-detail:has(#line-contact-action) {background:#e1edd7;border-color:#d0e0c2;}
-.contact-info-panel #line-contact-action,.contact-info-panel #line-contact-action:visited {flex:1;display:block;padding:6px 9px;background:#426b3c;color:#fff!important;text-align:center;font-weight:650;text-decoration:none;border-radius:12px;box-shadow:0 2px 6px rgba(49,68,42,.12);}
-.contact-info-panel #line-contact-action:hover,.contact-info-panel #line-contact-action:focus-visible {background:#34572f;color:#fff!important;}
 #line-contact-copy {background:#426b3c;color:white;}
-@media(max-width:575.98px){.contact-info-panel {margin:22px auto;padding:22px 15px;}.contact-info-panel .contact-detail {font-size:.9rem;padding:10px;gap:9px;}}
+@media(max-width:575.98px){.contact-info-panel {margin:22px auto;padding:20px 12px;}.contact-info-panel .contact-detail {font-size:.9rem;gap:8px;}}
 @media(prefers-reduced-motion:reduce){.course-reveal-now,.shop-enter{animation:none!important;}}
