@@ -588,6 +588,30 @@ body { background:#fff; }
 .shop-products .discovery-map svg{width:20px;height:20px;flex:0 0 20px;}
 .shop-products .discovery-map:hover,.shop-products .discovery-map:focus-visible{background:#e8eedb;color:#344b26;text-decoration:none;}
 </style>
+<style id="season-explore-style">
+#trip-dialog .season-explore{min-width:0;}
+#trip-dialog .season-explore>summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:700;color:var(--trip-accent);min-height:36px;gap:8px;}
+#trip-dialog .season-explore>summary::-webkit-details-marker{display:none;}
+#trip-dialog .season-explore>summary::after{content:"+";font-size:1.2rem;font-weight:500;}
+#trip-dialog .season-explore[open]>summary::after{content:"−";}
+#trip-dialog .season-explore-content{display:grid;gap:10px;margin-top:10px;}
+#trip-dialog .season-scenes,#trip-dialog .season-months{display:grid;gap:5px;}
+#trip-dialog .season-scenes{grid-template-columns:repeat(2,minmax(0,1fr));}
+#trip-dialog .season-months{grid-template-columns:repeat(6,minmax(0,1fr));}
+#trip-dialog .season-scenes button,#trip-dialog .season-months button{min-width:0;min-height:40px;padding:6px 2px;background:#f6f8f2;border:1px solid #dfe5d7;border-radius:7px;color:#354735;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap;box-shadow:none;}
+#trip-dialog .season-months .recommended-month{background:#f9e6ea;color:#9e3045;border-color:#e6bac3;}
+#trip-dialog .season-scenes button[aria-pressed=true],#trip-dialog .season-months button[aria-pressed=true]{background:#426b3c;color:#fff;border-color:#426b3c;font-weight:650;}
+#trip-dialog .season-scenes button:focus-visible,#trip-dialog .season-months button:focus-visible{outline:2px solid #426b3c;outline-offset:2px;}
+#trip-dialog .season-months[hidden],#trip-dialog #season-photo-error[hidden],#trip-dialog #season-photo[hidden]{display:none!important;}
+#trip-dialog .season-figure{margin:0;min-width:0;}
+#trip-dialog #season-photo{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#eef0ec;border-radius:8px;animation:season-fade .25s ease;}
+#trip-dialog .season-figure figcaption{display:grid;gap:3px;padding-top:8px;color:#354735;font-size:.9rem;line-height:1.5;}
+#trip-dialog .season-credit{font-size:.69rem;color:#69736a;}
+#trip-dialog .season-credit a,#trip-dialog #season-photo-original{color:#45647b;text-decoration:underline;}
+@keyframes season-fade{from{opacity:.55}to{opacity:1}}
+@media(max-width:400px){#trip-dialog .season-months{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){#trip-dialog #season-photo{animation:none;}}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -865,6 +889,21 @@ body { background:#fff; }
     <svg class="trip-bottom-wave" viewBox="0 0 800 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12Q55 2 110 12T220 12T330 11T440 11T550 12T660 10T800 12V30H0Z" fill="#b9d77c"/></svg>
   </div>
   <section class="trip-extra" aria-label="行程詳細資訊">
+<details class="trip-itinerary season-explore" id="season-explore">
+  <summary>探索四季風景</summary>
+  <div class="season-explore-content">
+    <div class="season-scenes" role="group" aria-label="風景時段">
+      <button type="button" data-scene="day" aria-pressed="true">☀ 白天</button>
+      <button type="button" data-scene="night" aria-pressed="false">☾ 夜晚</button>
+    </div>
+    <div class="season-months" role="group" aria-label="月份"><button type="button" data-month="1" aria-pressed="false">1 月</button><button type="button" data-month="2" aria-pressed="false">2 月</button><button type="button" data-month="3" aria-pressed="false">3 月</button><button type="button" data-month="4" aria-pressed="true" class="recommended-month">4 月</button><button type="button" data-month="5" aria-pressed="false">5 月</button><button type="button" data-month="6" aria-pressed="false">6 月</button><button type="button" data-month="7" aria-pressed="false">7 月</button><button type="button" data-month="8" aria-pressed="false">8 月</button><button type="button" data-month="9" aria-pressed="false">9 月</button><button type="button" data-month="10" aria-pressed="false">10 月</button><button type="button" data-month="11" aria-pressed="false">11 月</button><button type="button" data-month="12" aria-pressed="false">12 月</button></div>
+    <figure class="season-figure">
+      <img id="season-photo" alt="" decoding="async" loading="lazy" referrerpolicy="no-referrer">
+      <p id="season-photo-error" hidden>照片暫時無法載入，<a id="season-photo-original" target="_blank" rel="noopener noreferrer">查看原圖</a></p>
+      <figcaption><strong id="season-title" aria-live="polite"></strong><span id="season-description"></span><span class="season-credit"><a id="season-credit" target="_blank" rel="noopener noreferrer"></a> · <a id="season-license" target="_blank" rel="noopener noreferrer"></a></span></figcaption>
+    </figure>
+  </div>
+</details>
   <div class="trip-itinerary">
     <h4>旅遊季節</h4>
     <dl class="trip-season-facts">
@@ -1021,6 +1060,31 @@ dialog.querySelector(".discovery-close").addEventListener("click",function(){dia
 dialog.addEventListener("click",function(e){if(e.target!==dialog)return;var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
 dialog.addEventListener("close",function(){if(opener)opener.focus({preventScroll:true});});
 document.querySelectorAll(".discovery-zoom").forEach(function(zoom){zoom.addEventListener("click",function(){if(typeof dialog.showModal!=="function"){if(status){status.hidden=false;status.textContent="目前瀏覽器不支援彈出視窗。";}return;}var img=zoom.querySelector("img");photo.src=img.currentSrc||img.src;photo.alt=img.alt;document.getElementById("discovery-image-title").textContent=img.alt;opener=zoom;dialog.showModal();dialog.querySelector(".discovery-close").focus();});});
+}());
+</script>
+<script id="season-explore-behavior">
+(function(){
+"use strict";
+var panel=document.getElementById("season-explore");if(!panel)return;
+var files={"spring":{"name":"Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG","hash":"3/36","author":"Midori","license":"CC BY 3.0","lic":"https://creativecommons.org/licenses/by/3.0/","alt":"河口湖春日櫻花與富士山","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG/960px-Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG","page":"https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG"},"summer":{"name":"ラベンダーと夏の湖(Field_of_Lavender_in_Kawaguchiko)_17_Jul,_2015_-_panoramio.jpg","hash":"6/65","author":"Hiroaki Kaneko","license":"CC BY-SA 3.0","lic":"https://creativecommons.org/licenses/by-sa/3.0/","alt":"河口湖八木崎公園七月薰衣草","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/%E3%83%A9%E3%83%99%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E5%A4%8F%E3%81%AE%E6%B9%96%28Field_of_Lavender_in_Kawaguchiko%29_17_Jul%2C_2015_-_panoramio.jpg/960px-%E3%83%A9%E3%83%99%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E5%A4%8F%E3%81%AE%E6%B9%96%28Field_of_Lavender_in_Kawaguchiko%29_17_Jul%2C_2015_-_panoramio.jpg","page":"https://commons.wikimedia.org/wiki/File:%E3%83%A9%E3%83%99%E3%83%B3%E3%83%80%E3%83%BC%E3%81%A8%E5%A4%8F%E3%81%AE%E6%B9%96%28Field_of_Lavender_in_Kawaguchiko%29_17_Jul%2C_2015_-_panoramio.jpg"},"autumn":{"name":"Kawaguchiko,_Part_II_-_Kawaguchiko6805.jpg","hash":"e/e3","author":"lumoplank","license":"CC0","lic":"https://creativecommons.org/publicdomain/zero/1.0/","alt":"十一月河口湖與富士山","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kawaguchiko%2C_Part_II_-_Kawaguchiko6805.jpg/960px-Kawaguchiko%2C_Part_II_-_Kawaguchiko6805.jpg","page":"https://commons.wikimedia.org/wiki/File:Kawaguchiko%2C_Part_II_-_Kawaguchiko6805.jpg"},"winter":{"name":"Mount_Fuji_view_from_Lake_Kawaguchi_2024-12-01.jpg","hash":"e/e9","author":"LMP 2001","license":"CC BY-SA 4.0","lic":"https://creativecommons.org/licenses/by-sa/4.0/","alt":"十二月河口湖雪山風景","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Mount_Fuji_view_from_Lake_Kawaguchi_2024-12-01.jpg/960px-Mount_Fuji_view_from_Lake_Kawaguchi_2024-12-01.jpg","page":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_view_from_Lake_Kawaguchi_2024-12-01.jpg"},"night":{"name":"Mount_Fuji_at_night,_Kawaguchiko.jpg","hash":"9/99","author":"Sergiy Galyonkin","license":"CC BY-SA 2.0","lic":"https://creativecommons.org/licenses/by-sa/2.0/","alt":"河口湖地區七月富士山夜景","src":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mount_Fuji_at_night%2C_Kawaguchiko.jpg/960px-Mount_Fuji_at_night%2C_Kawaguchiko.jpg","page":"https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_night%2C_Kawaguchiko.jpg"}};
+var notes=["冬季雪山","冬季雪山","初春湖景，櫻花尚未進入盛期","春季賞櫻，4 月中旬前後","初夏湖景，櫻花季已過","夏季花田，6 月下旬起可留意薰衣草","夏季薰衣草","夏季湖畔散步","初秋湖景","秋季山景","秋季紅葉，11 月前後","冬季雪山"];
+var month=4,scene="day",photo=document.getElementById("season-photo"),error=document.getElementById("season-photo-error"),original=document.getElementById("season-photo-original"),credit=document.getElementById("season-credit"),license=document.getElementById("season-license"),title=document.getElementById("season-title"),desc=document.getElementById("season-description"),months=panel.querySelector(".season-months");
+function render(){
+var type=scene==="night"?"night":month===12||month<=3?"winter":month===4?"spring":month<=8?"summer":"autumn",f=files[type];
+title.textContent=scene==="night"?"河口湖・夜晚":month+" 月・"+(month===4?"櫻花季":month===12||month<=2?"冬季":month===3?"初春":month<=5?"春末":month<=8?"夏季":"秋季");
+desc.textContent=scene==="night"?"7 月富士山夜景。4 月可留意湖畔夜櫻點燈。":notes[month-1]+"（"+({winter:"12 月",spring:"4 月",summer:"7 月",autumn:"11 月"}[type])+"風景照片）";
+photo.alt=f.alt;original.href=f.page;credit.href=f.page;credit.textContent=f.author;license.href=f.lic;license.textContent=f.license;
+photo.hidden=false;error.hidden=true;if(photo.getAttribute("src")!==f.src)photo.src=f.src;
+months.hidden=scene==="night";
+panel.querySelectorAll("[data-month]").forEach(function(b){b.setAttribute("aria-pressed",String(Number(b.dataset.month)===month));});
+panel.querySelectorAll("[data-scene]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.scene===scene));});
+}
+photo.addEventListener("error",function(){photo.hidden=true;error.hidden=false;});
+photo.addEventListener("load",function(){photo.hidden=false;error.hidden=true;});
+panel.addEventListener("toggle",function(){if(panel.open)render();});
+panel.querySelectorAll("[data-scene]").forEach(function(b){b.addEventListener("click",function(){scene=b.dataset.scene;render();});});
+panel.querySelectorAll("[data-month]").forEach(function(b){b.addEventListener("click",function(){month=Number(b.dataset.month);scene="day";render();});});
+document.querySelectorAll(".shop-book").forEach(function(b){b.addEventListener("click",function(){panel.open=false;scene="day";month=4;});});
 }());
 </script>
 </body>
