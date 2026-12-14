@@ -558,6 +558,31 @@ body { background:#fff; }
 #trip-confirmation #confirm-next{background:#426b3c;min-height:46px;}
 #trip-dialog.trip-confirm-mode .trip-close{min-width:44px;min-height:44px;}
 </style>
+<style id="confirm-minimal-final">
+#trip-dialog.trip-confirm-mode#trip-dialog{width:min(92vw,470px);padding:16px;background:#fff;border:1px solid #dce3d6;border-radius:14px;box-sizing:border-box;}
+#trip-dialog.trip-confirm-mode .trip-dialog-heading{margin:0 0 12px;}
+#trip-dialog.trip-confirm-mode .trip-dialog-heading svg{display:none!important;}
+#trip-dialog.trip-confirm-mode#trip-dialog .trip-close{width:44px;height:44px;flex:0 0 44px;background:#f2f4ef;border:0;box-shadow:none;}
+#trip-confirmation{gap:15px;min-width:0;}
+#trip-confirmation .confirm-card{padding:0;background:none;border:0;border-radius:0;gap:12px;}
+#trip-confirmation .confirm-card img{width:32%;max-width:110px;flex:0 0 32%;border-radius:7px;}
+#trip-confirmation .confirm-card>div{min-width:0;flex:1;}
+#trip-confirmation .confirm-card h3{font-size:1.05rem;line-height:1.45;margin:0 0 4px;}
+#trip-confirmation .confirm-card p{font-size:.88rem;line-height:1.5;margin:0;display:inline;}
+#trip-confirmation #confirm-unit::before{content:" · ";}
+#trip-confirmation .confirm-fields{padding:0;background:none;border:0;border-radius:0;grid-template-columns:3em minmax(0,1fr);gap:10px 8px;align-items:start;}
+#trip-confirmation .confirm-fields label{padding-top:10px;font-weight:600;}
+#trip-confirmation .confirm-date-wrap{width:100%;max-width:100%;min-width:0;overflow:hidden;}
+#trip-confirmation input,#trip-confirmation select{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-inline-size:0;max-inline-size:100%;min-height:44px;margin:0;padding:8px 10px;font-size:16px;border-radius:7px;}
+#trip-confirmation input[type=date]{appearance:none;-webkit-appearance:none;text-align:left;}
+#trip-confirmation input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0;}
+#confirm-season{font-size:.8rem;margin-top:3px;line-height:1.4;}
+#trip-confirmation .confirm-total{padding:10px 0 0;border:0;background:none;border-radius:0;}
+#confirm-total{font-size:1.4rem;}
+#trip-confirmation .confirm-actions{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:9px;}
+#trip-confirmation .confirm-actions button{font-size:.95rem;min-height:44px;}
+@media(max-width:360px){#trip-dialog.trip-confirm-mode#trip-dialog{padding:12px;}#trip-confirmation .confirm-card p{display:block;}#trip-confirmation #confirm-unit::before{content:none;}}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -862,10 +887,10 @@ body { background:#fff; }
     <div><h3 id="confirm-name"></h3><p id="confirm-duration"></p><p id="confirm-unit"></p></div>
   </div>
   <div class="confirm-fields">
-    <label for="confirm-date">出發日期</label><div class="confirm-date-wrap"><input id="confirm-date" type="date" required aria-describedby="confirm-season"><small id="confirm-season"></small></div>
-    <label for="confirm-qty">旅遊人數</label><select id="confirm-qty"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option><option value="9">9 人</option><option value="10">10 人</option></select>
+    <label for="confirm-date">日期</label><div class="confirm-date-wrap"><input id="confirm-date" type="date" required aria-describedby="confirm-season"><small id="confirm-season"></small></div>
+    <label for="confirm-qty">人數</label><select id="confirm-qty"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option><option value="9">9 人</option><option value="10">10 人</option></select>
   </div>
-  <p class="confirm-total"><span>預估總金額</span><output id="confirm-total" aria-live="polite"></output></p>
+  <p class="confirm-total"><span>預估總額</span><output id="confirm-total" aria-live="polite"></output></p>
   <div class="confirm-actions"><button type="button" id="confirm-back">返回修改</button><button type="submit" id="confirm-next">前往聯絡</button></div>
 </form>
 </dialog>
@@ -892,7 +917,7 @@ body { background:#fff; }
   function showDetails(){dialog.classList.remove("trip-confirm-mode");confirmForm.hidden=true;heading.textContent="行程介紹";}
   function storeDraft(){if(selectedCard)drafts[selectedCard.id]={qty:count(),date:validDate(confirmDate.value)?confirmDate.value:""};}
   function updateConfirmation(){quantity.value=confirmQty.value;updateTotal();confirmTotal.textContent=total.textContent;storeDraft();}
-  function showConfirmation(){if(!selectedCard)return;updateTotal();confirmQty.value=String(count());confirmDate.min=localToday();if(!validDate(confirmDate.value))confirmDate.value="";document.getElementById("confirm-season").textContent="推薦賞花："+trips[selectedCard.id].month;document.getElementById("confirm-name").textContent=document.getElementById("trip-name").textContent;document.getElementById("confirm-duration").textContent=document.getElementById("trip-duration").textContent;document.getElementById("confirm-unit").textContent="NT$ "+unitPrice.toLocaleString("en-US")+"／人";var img=document.getElementById("trip-preview-photo"),pic=document.getElementById("confirm-photo");pic.src=img.currentSrc||img.src;pic.alt=img.alt;confirmTotal.textContent=total.textContent;confirmForm.hidden=false;dialog.classList.add("trip-confirm-mode");heading.textContent="確認行程";dialog.scrollTop=0;confirmDate.focus();}
+  function showConfirmation(){if(!selectedCard)return;updateTotal();confirmQty.value=String(count());confirmDate.min=localToday();if(!validDate(confirmDate.value))confirmDate.value="";document.getElementById("confirm-season").textContent="賞櫻："+({"fuji-trip-1":"4 月中旬","fuji-trip-2":"4 月上旬至中旬","fuji-trip-3":"4 月"}[selectedCard.id]);document.getElementById("confirm-name").textContent=document.getElementById("trip-name").textContent;document.getElementById("confirm-duration").textContent=document.getElementById("trip-duration").textContent.replace(/^行程時間[：:]\s*/,"");document.getElementById("confirm-unit").textContent="NT$ "+unitPrice.toLocaleString("en-US")+"／人";var img=document.getElementById("trip-preview-photo"),pic=document.getElementById("confirm-photo");pic.src=img.currentSrc||img.src;pic.alt=img.alt;confirmTotal.textContent=total.textContent;confirmForm.hidden=false;dialog.classList.add("trip-confirm-mode");heading.textContent="確認行程";dialog.scrollTop=0;closeButton.focus({preventScroll:true});}
   var trips={
     "fuji-trip-1":{experience:"湖畔漫步、欣賞富士山與櫻花。",month:"春季｜4 月中旬前後",event:"河口湖櫻花祭、湖畔夜櫻點燈（依公告）",time:"清晨拍照；傍晚至夜間賞燈",source:"https://www.japan.travel/en/spot/1329/"},
     "fuji-trip-2":{experience:"新倉山散步、五重塔賞櫻與攝影。",month:"春季｜4 月上旬至中旬",event:"新倉山賞櫻、神社參道夜間點燈（依公告）",time:"清晨賞景；傍晚可留意參道點燈",source:"https://www.yamanashi-kankou.jp/english/explore-by-area/fujisan-fujigoko/cherry-blossom-arakurayama-sengen-park.html"},
@@ -942,7 +967,7 @@ body { background:#fff; }
   confirmQty.addEventListener("change",updateConfirmation);
   confirmDate.addEventListener("change",storeDraft);
   document.getElementById("confirm-back").addEventListener("click",function(){updateConfirmation();showDetails();dialog.scrollTop=0;contact.focus({preventScroll:true});});
-  confirmForm.addEventListener("submit",function(e){e.preventDefault();confirmDate.min=localToday();if(!validDate(confirmDate.value)){confirmDate.reportValidity();return;}updateConfirmation();syncBookingLink();location.href=contact.href;});
+  confirmForm.addEventListener("submit",function(e){e.preventDefault();confirmDate.min=localToday();if(!validDate(confirmDate.value)){confirmDate.reportValidity();return;}updateConfirmation();syncBookingLink();var destination=contact.href;if(dialog.open)dialog.close();location.assign(destination);});
   dialog.addEventListener("input",syncBookingLink);
   dialog.addEventListener("change",syncBookingLink);
   contact.addEventListener("click",syncBookingLink);
