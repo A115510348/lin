@@ -429,26 +429,27 @@ body { background:#fff; }
 </style>
 <style id="shop-book-inviting">
 .shop-products .shop-book{
-  background:#B43C59;border:1px solid #A53450;color:#fff;
-  padding:10px 14px 10px 19px;min-height:48px;gap:12px;
+  background:#D4E2B5;border:1px solid #A8B783;color:#344B26;
+  padding:10px 14px 10px 16px;min-height:48px;gap:8px;
   font-weight:750;letter-spacing:.025em;
-  box-shadow:0 4px 0 #86263F,0 7px 16px #B43C5933;
+  box-shadow:0 3px 0 #9BAE72,0 6px 14px #76895025;
   border-radius:999px;white-space:nowrap;
   transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease;
 }
 .shop-products .shop-book::before{display:none;}
+.shop-products .shop-book .book-compass{width:19px;height:19px;flex:none;}
 .shop-products .shop-book .book-arrow{
-  display:inline-grid;place-items:center;flex:none;width:28px;height:28px;
-  border-radius:50%;background:rgba(255,255,255,.19);color:#fff;
+  display:inline-grid;place-items:center;flex:none;width:26px;height:26px;
+  border-radius:50%;background:rgba(255,255,255,.48);color:#344B26;
   font-size:1.12em;line-height:1;transition:transform .18s ease,background-color .18s ease;
 }
-.shop-products .shop-book:focus-visible{outline:2px solid #A53450;outline-offset:4px;}
+.shop-products .shop-book:focus-visible{outline:2px solid #68784B;outline-offset:4px;background:#C8D9A4;border-color:#899D61;color:#344B26;}
 @media(hover:hover) and (pointer:fine){
-  .shop-products .shop-book:hover{background:#A53450;border-color:#A53450;color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 #86263F,0 10px 20px #B43C5944;}
-  .shop-products .shop-book:hover .book-arrow{transform:translateX(2px);background:rgba(255,255,255,.29);}
+  .shop-products .shop-book:hover{background:#C8D9A4;border-color:#899D61;color:#344B26;transform:translateY(-2px);box-shadow:0 5px 0 #9BAE72,0 9px 18px #76895035;}
+  .shop-products .shop-book:hover .book-arrow{transform:translateX(2px);background:rgba(255,255,255,.7);}
 }
-.shop-products .shop-book:active{background:#A53450;color:#fff;transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #86263F,0 3px 8px #B43C5922;}
-@media(max-width:480px){.shop-products .shop-book{padding:10px 12px 10px 16px;gap:8px;}}
+.shop-products .shop-book:active{background:#C1D398;border-color:#899D61;color:#344B26;transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #9BAE72,0 3px 8px #76895020;}
+@media(max-width:480px){.shop-products .shop-book{padding:10px 12px;gap:6px;}}
 @media(prefers-reduced-motion:reduce){.shop-products .shop-book,.shop-products .shop-book .book-arrow{transition:none!important;}.shop-products .shop-book:hover,.shop-products .shop-book:active,.shop-products .shop-book:hover .book-arrow{transform:none;}}
 </style>
 </head>
@@ -541,7 +542,7 @@ body { background:#fff; }
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 1600</del></p><h5 class="text-danger"><strong>NT$ 1200</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><span>立即預約</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4L16 8Z"/></svg><span>探索旅程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
@@ -565,7 +566,7 @@ body { background:#fff; }
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><span>立即預約</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4L16 8Z"/></svg><span>探索旅程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
@@ -589,7 +590,7 @@ body { background:#fff; }
 				</div>
 				<div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><span>立即預約</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
+				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4L16 8Z"/></svg><span>探索旅程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
