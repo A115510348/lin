@@ -276,6 +276,19 @@ body { background:#f7f5ef; }
 #site-main:focus{outline:none;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
 </style>
+<style id="shop-nav-press-color">
+/* 商品：平時沿用導覽列原色，按下時才顯示淺綠色。 */
+.navbar.bg789 .navbar-nav .nav-link[href="index2.html"],
+.navbar.bg789 .navbar-nav .nav-link[href="index2.html"].active,
+.navbar.bg789 .navbar-nav .nav-link[href="index2.html"]:hover,
+.navbar.bg789 .navbar-nav .nav-link[href="index2.html"]:focus{
+  background:transparent;box-shadow:none;
+}
+.navbar.bg789 .navbar-nav .nav-link[href="index2.html"]:active,
+.navbar.bg789 .navbar-nav .nav-link[href="index2.html"].active:active{
+  background:#E6EDD5;box-shadow:inset 0 -2px #68784b;
+}
+</style>
 </head>
     <body id="site-top">
 <a class="site-skip-link" href="#site-main">跳至主要內容</a>
