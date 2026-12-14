@@ -918,6 +918,45 @@ body { background:#fff; }
 #trip-dialog .fuji-place-links button,#trip-dialog .fuji-place-links a{min-height:44px;}
 #trip-dialog .fuji-place [hidden]{display:none!important;}
 </style>
+<style id="fuji-refined-palette-v3">
+/* Compact editorial introduction */
+.shop-features .shop-feature{padding-top:12px;padding-bottom:12px;margin-bottom:0;}
+.shop-features .shop-feature h2{font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:.07em;margin:0 0 7px;}
+.shop-features .shop-feature p{margin:0 auto!important;max-width:24em;font-size:clamp(.9rem,1.1vw,1rem);line-height:1.65;text-align:center;color:#515a58;}
+@media(max-width:767.98px){.shop-features .shop-feature{padding-top:13px;padding-bottom:13px;margin-bottom:0;}.shop-features .shop-feature p{max-width:29em;}}
+/* A muted, four-tone navigation system */
+#trip-dialog#trip-dialog{background:#fdfcf9;color:#26372f;}
+#trip-dialog#trip-dialog .fuji-modal-head{background:#fdfcf9;color:#4c5855;}
+#trip-dialog #fuji-map-panel{--panel-bg:#edf3f6;--panel-edge:#d4e0e6;--panel-ink:#3d5d70;--panel-active:#e1ebf0;}
+#trip-dialog #fuji-seasons{--panel-bg:#f7eef0;--panel-edge:#e9d8dd;--panel-ink:#885366;--panel-active:#f0e0e5;}
+#trip-dialog #fuji-stay-panel{--panel-bg:#f3efe7;--panel-edge:#e6dccc;--panel-ink:#795c3c;--panel-active:#ede4d5;}
+#trip-dialog #fuji-food-panel{--panel-bg:#edf2eb;--panel-edge:#d8e3d5;--panel-ink:#45634a;--panel-active:#e0eadc;}
+#trip-dialog#trip-dialog .fuji-folds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 15px;}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold{margin:0!important;border:1px solid var(--panel-edge);border-radius:10px;background:#fff;overflow:hidden;min-width:0;}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold>summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:46px;padding:10px 12px;background:var(--panel-bg);color:var(--panel-ink);font-size:.85rem;font-weight:600;letter-spacing:.025em;border:0;outline-offset:-3px;transition:background .15s ease;}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold>summary:hover,#trip-dialog#trip-dialog .fuji-folds>.fuji-fold[open]>summary{background:var(--panel-active);}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold[open]>summary{border-bottom:1px solid var(--panel-edge);}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold .fuji-nearby-label{display:inline-flex!important;align-items:center;gap:7px;line-height:1.4;transform:none!important;}
+#trip-dialog#trip-dialog .fuji-nearby-label svg{width:18px;height:18px;flex:none;}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold .fuji-fold-icon{font-size:1rem;line-height:1;opacity:.8;color:var(--panel-ink);flex:none;transform:none;transition:transform .15s ease;}
+#trip-dialog#trip-dialog .fuji-folds>.fuji-fold[open] .fuji-fold-icon{transform:rotate(45deg);}
+#trip-dialog#trip-dialog .fuji-nearby-list{padding:0 13px;background:#fff;}
+#trip-dialog#trip-dialog .fuji-nearby-list article{border-bottom:1px solid #e9e6df;}
+#trip-dialog#trip-dialog .fuji-nearby-list article:last-child{border-bottom:0;}
+#trip-dialog#trip-dialog .fuji-place>summary{padding:12px 0;min-height:54px;gap:12px;}
+#trip-dialog#trip-dialog .fuji-nearby-list strong{font-size:.94rem;font-weight:650;color:#293632;line-height:1.45;overflow-wrap:anywhere;}
+#trip-dialog#trip-dialog .fuji-nearby-list small{font-size:.76rem;color:#656b67;line-height:1.5;}
+#trip-dialog#trip-dialog .fuji-place-hint{background:var(--panel-bg);color:var(--panel-ink);border-color:var(--panel-edge);padding:7px 9px;border-radius:6px;font-weight:550;letter-spacing:0;}
+#trip-dialog#trip-dialog .fuji-place[open]>summary .fuji-place-hint{background:var(--panel-active);}
+#trip-dialog#trip-dialog .fuji-place-gallery figure{flex-basis:90%;}
+#trip-dialog#trip-dialog .fuji-place-gallery img{border-radius:7px;}
+#trip-dialog#trip-dialog .fuji-place-links button,#trip-dialog#trip-dialog .fuji-place-links a{color:var(--panel-ink);text-decoration:underline;text-underline-offset:4px;}
+#trip-dialog#trip-dialog .fuji-season-tabs button{background:#faf6f7;color:#885366;border-color:#e9d8dd;}
+#trip-dialog#trip-dialog .fuji-season-tabs button[aria-pressed="true"]{background:#885366;color:#fff;border-color:#885366;}
+#trip-dialog#trip-dialog #fuji-book-form{border-color:#e5e4dd;}
+#trip-dialog#trip-dialog #fuji-submit{background:#365344;color:#fff;border-radius:8px;}
+@media(max-width:360px){#trip-dialog#trip-dialog .fuji-folds{gap:7px;}#trip-dialog#trip-dialog .fuji-folds>.fuji-fold>summary{padding:9px 8px;font-size:.8rem;}#trip-dialog#trip-dialog .fuji-nearby-label svg{width:16px;height:16px;}#trip-dialog#trip-dialog .fuji-nearby-list{padding:0 10px;}#trip-dialog#trip-dialog .fuji-place-hint{padding:6px;}}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -963,15 +1002,15 @@ body { background:#fff; }
 	<div class="row">
 		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-danger"><strong>絕美風景</strong></h2>
-			<p>從河口湖的清澈湖景，到新倉山五重塔與富士山相映的經典景色，沿途可欣賞春櫻、夏日山景、秋楓與冬季雪山。</p>
+			<p>河口湖的湖景、新倉山五重塔，以及富士山的四季風光。</p>
 		</div>
 		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-warning">深度體驗</h2>
-			<p>	沿著湖畔散步，登上新倉山展望台，欣賞日式建築與山林風光；也能在春季安排賞櫻與攝影，感受富士山周邊的自然景致。</p>
+			<p>湖畔漫步、登高賞景，春季可安排賞櫻與攝影。</p>
 		</div>
 		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-success">旅遊推薦</h2>
-			<p>提供河口湖、新倉山五重塔與富士山周邊三種賞景行程，可依喜愛的風景、出發日期與同行人數自由選擇，也能一次安排多個行程。</p>
+			<p>三種行程可自由搭配，並提供周邊住宿及美食資訊。</p>
 		</div>
 	</div>
 </section>
@@ -1191,8 +1230,8 @@ body { background:#fff; }
     <dl class="fuji-facts"><div><dt>賞花時節</dt><dd id="fuji-month"></dd></div><div><dt>景點資訊</dt><dd id="fuji-event"></dd></div></dl>
     <div class="fuji-source-row"><button type="button" id="fuji-copy">複製官方網址</button><span id="fuji-copy-status" role="status"></span></div><input id="fuji-copy-url" readonly hidden aria-label="官方網站網址">
   </div>
-  <div class="fuji-folds"><details id="fuji-map-panel" class="fuji-fold"><summary><span>看地圖</span><span class="fuji-fold-icon" aria-hidden="true">+</span></summary><div class="fuji-map-content"><iframe id="fuji-map-frame" title="景點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a id="fuji-map" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟</a></div></details>
-  <details id="fuji-seasons" class="fuji-fold"><summary><span>四季風景</span><span class="fuji-fold-icon" aria-hidden="true">+</span></summary>
+  <div class="fuji-folds"><details id="fuji-map-panel" class="fuji-fold"><summary><span class="fuji-nearby-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>看地圖</span><span class="fuji-fold-icon" aria-hidden="true">+</span></summary><div class="fuji-map-content"><iframe id="fuji-map-frame" title="景點地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a id="fuji-map" target="_blank" rel="noopener noreferrer">在 Google 地圖開啟</a></div></details>
+  <details id="fuji-seasons" class="fuji-fold"><summary><span class="fuji-nearby-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12C5 12 3 8 5 5c3-2 7 0 7 7Zm0 0c0-7 4-9 7-7 2 3 0 7-7 7Zm0 0c7 0 9 4 7 7-3 2-7 0-7-7Zm0 0c0 7-4 9-7 7-2-3 0-7 7-7Z"/><circle cx="12" cy="12" r="1.5"/></svg>四季風景</span><span class="fuji-fold-icon" aria-hidden="true">+</span></summary>
     <div class="fuji-season-tabs" role="group" aria-label="選擇季節"><button type="button" data-season="spring" aria-pressed="true">春</button><button type="button" data-season="summer" aria-pressed="false">夏</button><button type="button" data-season="autumn" aria-pressed="false">秋</button><button type="button" data-season="winter" aria-pressed="false">冬</button></div>
     <figure class="fuji-season-figure"><img id="fuji-season-image" alt="" decoding="async"><figcaption><span id="fuji-season-caption"></span><span id="fuji-season-credit" hidden><span id="fuji-season-author"></span> · <span id="fuji-season-license"></span></span></figcaption></figure>
   </details><details id="fuji-stay-panel" class="fuji-fold fuji-nearby"><summary><span class="fuji-nearby-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6m18 12v-7M3 14h18M6 14V9h5v5m2 0V9h5a3 3 0 0 1 3 3v2M3 18h18"/></svg>周邊住宿</span><span class="fuji-fold-icon" aria-hidden="true">+</span></summary><div id="fuji-stay-list" class="fuji-nearby-list"></div></details><details id="fuji-food-panel" class="fuji-fold fuji-nearby"><summary><span class="fuji-nearby-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M19 3c-3 3-4 6-4 10h4m0-10v18"/></svg>周邊美食</span><span class="fuji-fold-icon" aria-hidden="true">+</span></summary><div id="fuji-food-list" class="fuji-nearby-list"></div></details></div>
