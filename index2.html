@@ -427,6 +427,30 @@ body { background:#fff; }
 #course-booking-summary .course-return{margin-top:8px;}
 .course-share:focus-visible,.course-return:focus-visible,.course-clear-search:focus-visible,.course-song-link:focus-visible{outline:2px solid #344c30;outline-offset:2px;}
 </style>
+<style id="shop-book-inviting">
+.shop-products .shop-book{
+  background:#B43C59;border:1px solid #A53450;color:#fff;
+  padding:10px 14px 10px 19px;min-height:48px;gap:12px;
+  font-weight:750;letter-spacing:.025em;
+  box-shadow:0 4px 0 #86263F,0 7px 16px #B43C5933;
+  border-radius:999px;white-space:nowrap;
+  transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease;
+}
+.shop-products .shop-book::before{display:none;}
+.shop-products .shop-book .book-arrow{
+  display:inline-grid;place-items:center;flex:none;width:28px;height:28px;
+  border-radius:50%;background:rgba(255,255,255,.19);color:#fff;
+  font-size:1.12em;line-height:1;transition:transform .18s ease,background-color .18s ease;
+}
+.shop-products .shop-book:focus-visible{outline:2px solid #A53450;outline-offset:4px;}
+@media(hover:hover) and (pointer:fine){
+  .shop-products .shop-book:hover{background:#A53450;border-color:#A53450;color:#fff;transform:translateY(-2px);box-shadow:0 6px 0 #86263F,0 10px 20px #B43C5944;}
+  .shop-products .shop-book:hover .book-arrow{transform:translateX(2px);background:rgba(255,255,255,.29);}
+}
+.shop-products .shop-book:active{background:#A53450;color:#fff;transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #86263F,0 3px 8px #B43C5922;}
+@media(max-width:480px){.shop-products .shop-book{padding:10px 12px 10px 16px;gap:8px;}}
+@media(prefers-reduced-motion:reduce){.shop-products .shop-book,.shop-products .shop-book .book-arrow{transition:none!important;}.shop-products .shop-book:hover,.shop-products .shop-book:active,.shop-products .shop-book:hover .book-arrow{transform:none;}}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
