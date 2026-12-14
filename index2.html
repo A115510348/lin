@@ -856,7 +856,7 @@ body { background:#fff; }
 .fuji-cart-inline:has(#fuji-cart[hidden]){display:none!important;}
 #fuji-cart{position:static;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;max-width:100%;border:1px solid #d5dfd1;border-radius:7px;padding:8px 14px;background:#f1f4ec;color:#36573c;font:inherit;font-size:.88rem;box-shadow:none;cursor:pointer;}
 .fuji-cart-inline{text-align:right;}
-.fuji-cart-inline:has(#fuji-cart:not([hidden])){margin:8px 0 14px;}
+.fuji-cart-inline:has(#fuji-cart:not([hidden])){margin:16px 0 4px;}
 #fuji-cart:hover{background:#e7eee1;}
 @media(max-width:575px){.fuji-cart-inline{text-align:center;}#fuji-cart{width:100%;}}
 #fuji-cart-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,470px);max-height:88vh;max-height:88dvh;overflow:auto;padding:16px;background:#fdfdfa;color:#26372e;border:1px solid #dce4d7;border-radius:14px;box-sizing:border-box;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;}
@@ -1028,7 +1028,7 @@ body { background:#fff; }
 		<!-- 標題/開始 -->
 		<div class="col-md-12">
 			<h1 class="text-success text-center">精選旅遊行程</h1>
-<div class="fuji-cart-inline"><button type="button" id="fuji-cart" hidden aria-haspopup="dialog" aria-controls="fuji-cart-dialog"><span>預約清單 <strong id="fuji-cart-count"></strong></span><strong id="fuji-cart-sum"></strong><span aria-hidden="true">›</span></button></div>
+
 <p id="discovery-status" role="status" aria-live="polite" class="discovery-status" hidden></p>
 		</div>
 		<!-- 標題/結束 -->
@@ -1100,6 +1100,7 @@ body { background:#fff; }
 		</div>
 		<!-- 課程3/結束 -->
 	</div>
+  <div class="fuji-cart-inline"><button type="button" id="fuji-cart" hidden aria-haspopup="dialog" aria-controls="fuji-cart-dialog"><span>預約清單 <strong id="fuji-cart-count"></strong></span><strong id="fuji-cart-sum"></strong><span aria-hidden="true">›</span></button></div>
 </section>
 <!-- 推薦課程/結束 -->
 <!-- 頁腳/開始 -->
@@ -1308,7 +1309,7 @@ seasons.addEventListener("toggle",function(){if(seasons.open)renderSeason();});
 seasons.querySelectorAll("[data-season]").forEach(function(btn){btn.addEventListener("click",function(){season=btn.dataset.season;renderSeason();});});
 el("fuji-copy").addEventListener("click",function(){if(!active)return;var url=facts[active][2],field=el("fuji-copy-url"),status=el("fuji-copy-status");function fallback(){field.hidden=false;field.value=url;field.focus();field.select();status.textContent="請複製網址";}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){field.hidden=true;status.textContent="已複製";},fallback);else fallback();});
 el("fuji-minus").addEventListener("click",function(){qty.value=count()-1;total(true);save();});el("fuji-plus").addEventListener("click",function(){qty.value=count()+1;total(true);save();});qty.addEventListener("input",function(){total(false);});qty.addEventListener("change",function(){total(true);save();});date.addEventListener("change",save);
-form.addEventListener("submit",function(e){e.preventDefault();if(!validDate(date.value)){date.value="";updateDateLabel();el("fuji-date-error").textContent="請選擇明天或之後的日期。";el("fuji-date-error").hidden=false;setCalendar(true);dateToggle.focus();return;}if(!active)return;total(true);save();var entry={id:active,qty:count(),date:date.value},index=cart.findIndex(function(x){return x.id===active;});if(index<0)cart.push(entry);else cart[index]=entry;renderCart();d.close();cartButton.scrollIntoView({block:"nearest",behavior:"auto"});});
+form.addEventListener("submit",function(e){e.preventDefault();if(!validDate(date.value)){date.value="";updateDateLabel();el("fuji-date-error").textContent="請選擇明天或之後的日期。";el("fuji-date-error").hidden=false;setCalendar(true);dateToggle.focus();return;}if(!active)return;total(true);save();var entry={id:active,qty:count(),date:date.value},index=cart.findIndex(function(x){return x.id===active;});if(index<0)cart.push(entry);else cart[index]=entry;renderCart();d.close();});
 el("fuji-map-panel").addEventListener("toggle",function(){if(!this.open||!active)return;var frame=el("fuji-map-frame");if(!frame.getAttribute("src")){var q=new URL(mapUrls[active]).searchParams.get("query");frame.src="https://maps.google.com/maps?q="+encodeURIComponent(q)+"&output=embed";}});
 close.addEventListener("click",function(){if(typeof d.close==="function")d.close();else{d.removeAttribute("open");save();}});d.addEventListener("close",function(){save();if(opener&&!cartDialog.open)opener.focus({preventScroll:true});});d.addEventListener("click",function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});
 if(params.get("edit")==="1"&&locations[returnId]){var card=document.getElementById(returnId);if(card)card.querySelector(".shop-book").click();}
