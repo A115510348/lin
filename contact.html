@@ -130,6 +130,20 @@ body {background-image:none;background-color:#fff;}
 #course-booking-summary #course-booking-return{flex-basis:100%;}
 #course-booking-summary button:focus-visible{outline:2px solid #426b3c;outline-offset:3px;}
 </style>
+<style id="contact-minimal-dismiss">
+#course-booking-summary{max-width:420px;padding:13px 14px;margin:20px auto 0;box-shadow:none;border:0;}
+#course-booking-summary .booking-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;}
+#course-booking-summary .booking-summary-heading h3{margin:0;font-size:1rem;}
+#booking-dismiss,#line-help-dismiss{display:inline-grid;place-items:center;width:44px;height:44px;flex:0 0 44px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:#344d36;font:400 1.6rem/1 sans-serif;cursor:pointer;}
+#booking-dismiss:hover,#line-help-dismiss:hover{background:#e6eddf;}
+#course-booking-summary #course-booking-name{margin:2px 0 5px;}
+#course-booking-summary #course-booking-date{margin:4px 0;}
+#course-booking-summary .compact-trip-meta{gap:10px;}
+#course-booking-summary .booking-summary-actions{margin-top:9px;}
+#course-booking-summary .course-return{min-height:38px;}
+#line-contact-help{position:relative;padding-top:42px;}
+#line-help-dismiss{position:absolute;right:4px;top:0;}
+</style>
 </head>
     <body id="site-top">
     <header class="container">    
@@ -180,7 +194,7 @@ body {background-image:none;background-color:#fff;}
                             
                             <a id="line-contact-action" href="https://line.me/ti/p/Sp3Qz4Thzz" target="_blank" rel="noopener noreferrer" aria-controls="line-contact-help">添加仕斌的 LINE</a>
                         </p>
-<div id="line-contact-help" hidden>
+<div id="line-contact-help" hidden><button type="button" id="line-help-dismiss" aria-label="關閉 LINE 聯絡提示">×</button>
   <p>請將好友連結傳到手機，再使用 LINE 開啟。</p>
   <div class="line-copy-row"><input id="line-contact-url" type="text" readonly aria-label="LINE 好友連結" value="https://line.me/ti/p/Sp3Qz4Thzz"><button id="line-contact-copy" type="button">複製連結</button></div>
   <p id="line-contact-status" role="status" aria-live="polite"></p>
@@ -189,7 +203,7 @@ body {background-image:none;background-color:#fff;}
         
                             <a href="mailto:itc4331@g2.usc.edu.tw">itc4331@g2.usc.edu.tw</a>
                         </p>
-                <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><h3 id="course-booking-heading">行程詢問（尚未預約）</h3><p id="course-booking-name"></p><p id="course-booking-date" hidden></p><p class="compact-trip-meta"><span id="course-booking-qty"></span><span class="course-total" id="course-booking-total"></span></p><div class="booking-summary-actions"><button id="booking-copy" type="button">複製行程資訊</button><button id="booking-open-line" type="button">開啟 LINE</button><a id="course-booking-return" class="course-return" href="index2.html">返回修改</a></div><textarea id="booking-copy-text" rows="4" readonly hidden aria-label="行程資訊"></textarea><p id="booking-copy-status" role="status" aria-live="polite"></p></section>
+                <section id="course-booking-summary" aria-labelledby="course-booking-heading" hidden><div class="booking-summary-heading"><h3 id="course-booking-heading">行程詢問</h3><button id="booking-dismiss" type="button" aria-label="關閉行程詢問">×</button></div><p id="course-booking-name"></p><p id="course-booking-date" hidden></p><p class="compact-trip-meta"><span id="course-booking-qty"></span><span class="course-total" id="course-booking-total"></span></p><div class="booking-summary-actions"><button id="booking-copy" type="button">複製行程資訊</button><button id="booking-open-line" type="button">開啟 LINE</button><a id="course-booking-return" class="course-return" href="index2.html">返回修改</a></div><textarea id="booking-copy-text" rows="4" readonly hidden aria-label="行程資訊"></textarea><p id="booking-copy-status" role="status" aria-live="polite"></p></section>
                     
             </div>
         </div>
@@ -309,6 +323,7 @@ if(!a||!help||!field||!button||!status)return;
 function mobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);}
 a.addEventListener("click",function(e){if(mobile())return;e.preventDefault();help.hidden=false;a.setAttribute("aria-expanded","true");});
 if(!mobile())a.setAttribute("aria-expanded","false");
+document.getElementById("line-help-dismiss").addEventListener("click",function(){help.hidden=true;a.setAttribute("aria-expanded","false");a.focus({preventScroll:true});});
 function manual(){field.focus();field.select();status.textContent="請按 Ctrl+C 或 Command+C 複製連結。";}
 button.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(field.value).then(function(){status.textContent="已複製連結，請傳到手機開啟。";},manual);}else{manual();}});
 }());
@@ -346,18 +361,26 @@ button.addEventListener("click",function(){if(navigator.clipboard&&navigator.cli
   if(!Object.prototype.hasOwnProperty.call(catalog,id)||!Number.isInteger(qty)||qty<1||qty>10)return;
   var data=catalog[id],box=document.getElementById("course-booking-summary"),back=document.getElementById("course-booking-return");
   document.getElementById("course-booking-name").textContent=data.name;
-  document.getElementById("course-booking-qty").textContent="人數："+qty+" 人";
+  document.getElementById("course-booking-qty").textContent=qty+" 人";
   document.getElementById("course-booking-total").textContent="預估費用：NT$ "+(data.price*qty).toLocaleString("en-US");
   var dateValid=/^\d{4}-\d{2}-\d{2}$/.test(date)&&!isNaN(Date.parse(date))&&new Date(date+"T00:00:00Z").toISOString().slice(0,10)===date;
   var dateLabel=dateValid?date.replace(/-/g,"/"):"未選擇";
-  var dateField=document.getElementById("course-booking-date");dateField.textContent="出發日期："+dateLabel;dateField.hidden=!dateValid;
+  var dateField=document.getElementById("course-booking-date");dateField.textContent=dateLabel;dateField.hidden=!dateValid;
   var url=new URL("index2.html",location.href);url.searchParams.set("trip",id);url.searchParams.set("qty",String(qty));if(dateValid)url.searchParams.set("date",date);url.searchParams.set("edit","1");url.hash=id;back.href=url.href;
   var copyButton=document.getElementById("booking-copy"),copyText=document.getElementById("booking-copy-text"),copyStatus=document.getElementById("booking-copy-status");
   var message=["您好，我想詢問以下行程：",data.name,"出發日期："+dateLabel,"人數："+qty+" 人","預估費用：NT$ "+(data.price*qty).toLocaleString("en-US")].join("\n");
   function manualCopy(){copyText.hidden=false;copyText.value=message;copyText.focus();copyText.select();copyText.setSelectionRange(0,message.length);copyStatus.textContent="請長按或使用鍵盤複製。";}
-  copyButton.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){copyText.hidden=true;copyButton.textContent="已複製 ✓";copyStatus.textContent="開啟 LINE 後貼上行程資訊。";},manualCopy);}else{manualCopy();}});
+  copyButton.addEventListener("click",function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(message).then(function(){copyText.hidden=true;copyButton.textContent="已複製 ✓";copyStatus.textContent="可貼到 LINE。";},manualCopy);}else{manualCopy();}});
   var lineButton=document.getElementById("booking-open-line"),lineAction=document.getElementById("line-contact-action");
   lineButton.addEventListener("click",function(){lineAction.click();var help=document.getElementById("line-contact-help");if(help&&!help.hidden){help.scrollIntoView({block:"nearest",behavior:"smooth"});}});
+  document.getElementById("booking-dismiss").addEventListener("click",function(){
+    box.hidden=true;
+    var help=document.getElementById("line-contact-help");if(help)help.hidden=true;
+    lineAction.setAttribute("aria-expanded","false");
+    var clean=new URL(location.href);["trip","qty","date","edit"].forEach(function(key){clean.searchParams.delete(key);});
+    try{history.replaceState(history.state,"",clean.href);}catch(e){}
+    lineAction.focus({preventScroll:true});
+  });
   box.hidden=false;
 }());
 </script>
