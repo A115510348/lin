@@ -370,6 +370,37 @@ body { background:#fff; }
 #trip-dialog .trip-contact,#trip-dialog.trip-maple-theme .trip-contact,#trip-dialog.trip-lake-theme .trip-contact{color:#fff;background:linear-gradient(165deg,var(--trip-cta),color-mix(in srgb,var(--trip-cta) 78%,#000));text-shadow:none;}
 #trip-dialog .trip-contact:hover,#trip-dialog.trip-maple-theme .trip-contact:hover,#trip-dialog.trip-lake-theme .trip-contact:hover{color:#fff;background:var(--trip-cta);}
 </style>
+<style id="trip-compact-layout">
+#trip-dialog#trip-dialog{width:min(94vw,740px);max-height:94vh;max-height:94dvh;padding:clamp(10px,2vw,18px);border-width:3px;border-radius:20px;overflow:auto;}
+#trip-dialog#trip-dialog .trip-dialog-heading{margin:0 0 9px;gap:8px;}
+#trip-dialog#trip-dialog h2{font-size:clamp(1.05rem,2.2vw,1.45rem);line-height:1.3;}
+#trip-dialog#trip-dialog .trip-heading-wave{height:4px;margin-top:3px;}
+#trip-dialog#trip-dialog .trip-close{width:36px;height:36px;flex-basis:36px;}
+#trip-dialog#trip-dialog .trip-cute-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px;gap:12px;border-radius:15px;margin:0 0 9px;}
+#trip-dialog#trip-dialog .trip-cute-info{padding:0;}
+#trip-dialog#trip-dialog .trip-cute-info h3{font-size:clamp(1.08rem,2.5vw,1.6rem);line-height:1.3;margin:0 0 8px;}
+#trip-dialog#trip-dialog .trip-duration-row{font-size:.92rem;padding:4px 8px;gap:5px;}
+#trip-dialog#trip-dialog .trip-price{font-size:clamp(1.55rem,3.6vw,2.35rem);margin:8px 0 0;}
+#trip-dialog#trip-dialog .trip-picture{aspect-ratio:16/10;height:auto;min-height:0;margin:0;border-radius:10px;}
+#trip-dialog#trip-dialog .trip-preview-photo{height:100%;min-height:0;max-height:none;}
+#trip-dialog#trip-dialog .trip-extra{grid-template-columns:minmax(0,1fr);gap:7px;margin:0 0 9px;}
+#trip-dialog#trip-dialog .trip-itinerary,#trip-dialog#trip-dialog .trip-estimate{padding:9px 12px;border-radius:12px;}
+#trip-dialog#trip-dialog .trip-extra h4{font-size:1rem;margin:0 0 4px;padding:0;border:0;}
+#trip-dialog#trip-dialog #trip-experience{font-size:.92rem;line-height:1.45;margin:0;}
+#trip-dialog#trip-dialog .trip-quantity-row,#trip-dialog#trip-dialog .trip-total-row{font-size:.92rem;line-height:1.4;}
+#trip-dialog#trip-dialog .trip-total-row{padding-top:7px;margin:7px 0 0;}
+#trip-dialog#trip-dialog .trip-contact{width:100%;min-width:0;font-size:1.15rem;padding:10px 12px;margin:0;gap:8px;}
+@media(max-width:575.98px){
+#trip-dialog#trip-dialog .trip-cute-summary{grid-template-columns:minmax(0,1fr);gap:8px;}
+#trip-dialog#trip-dialog .trip-picture{grid-row:1;aspect-ratio:auto;height:clamp(100px,22vh,170px);height:clamp(100px,22dvh,170px);}
+#trip-dialog#trip-dialog .trip-cute-info h3{margin-bottom:6px;}
+#trip-dialog#trip-dialog .trip-cute-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;}
+#trip-dialog#trip-dialog .trip-cute-info h3{grid-column:1/-1;}
+#trip-dialog#trip-dialog .trip-duration-row{justify-self:start;}
+#trip-dialog#trip-dialog .trip-price{margin:0;white-space:nowrap;}
+}
+@media(max-width:340px){#trip-dialog#trip-dialog .trip-cute-info{grid-template-columns:1fr;}#trip-dialog#trip-dialog .trip-picture{height:100px;}}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -649,9 +680,9 @@ body { background:#fff; }
   </div>
   <section class="trip-extra" aria-label="行程詳細資訊">
   <div class="trip-itinerary">
-    <h4>旅程亮點 <span>ITINERARY</span></h4>
+    <h4>旅程亮點</h4>
     <p id="trip-experience"></p>
-    <ol id="trip-stops"></ol>
+    
   </div>
   <div class="trip-estimate">
     <h4>費用試算</h4>
@@ -668,9 +699,9 @@ body { background:#fff; }
   var opener=null;
   var closeButton=dialog.querySelector(".trip-close");
   var trips={
-    "fuji-trip-1":{experience:"湖畔慢遊，從櫻花枝間捕捉富士山與湖水的倒影。",stops:[["1 小時","湖畔漫步"],["2 小時","賞櫻與風景攝影"],["1 小時","自由休憩與回程"]]},
-    "fuji-trip-2":{experience:"從新倉山的高處欣賞五重塔、櫻花與富士山交織的經典構圖。",stops:[["2 小時","前往新倉山與步行探索"],["3 小時","五重塔賞櫻與攝影"],["3 小時","休憩、自由活動與回程"]]},
-    "fuji-trip-3":{experience:"以悠閒步調探索富士山周邊景色，尋找不同角度的雪山與櫻花。",stops:[["2 小時","周邊自然景觀探索"],["3 小時","賞櫻與富士山取景"],["3 小時","自由活動與回程"]]}
+    "fuji-trip-1":{experience:"湖畔漫步、賞櫻攝影與自由休憩。"},
+    "fuji-trip-2":{experience:"新倉山散步、五重塔賞櫻與攝影。"},
+    "fuji-trip-3":{experience:"探索富士山秘境、賞櫻與自由活動。"}
   };
   var quantity=document.getElementById("trip-quantity"),minus=document.getElementById("trip-minus"),plus=document.getElementById("trip-plus"),total=document.getElementById("trip-total"),unitPrice=0;
   function count(){return Math.max(1,Math.min(10,Math.trunc(Number(quantity.value)||1)));}
@@ -682,8 +713,6 @@ body { background:#fff; }
   function loadDetails(card){
     var data=trips[card.id];
     document.getElementById("trip-experience").textContent=data.experience;
-    var list=document.getElementById("trip-stops");list.textContent="";
-    data.stops.forEach(function(stop){var li=document.createElement("li"),time=document.createElement("span"),label=document.createElement("span");time.className="trip-stop-time";time.textContent=stop[0];label.textContent=stop[1];li.appendChild(time);li.appendChild(label);list.appendChild(li);});
     unitPrice=Number(card.querySelector(".shop-price h5").textContent.replace(/[^0-9]/g,""));
     quantity.value=1;updateTotal();
   }
