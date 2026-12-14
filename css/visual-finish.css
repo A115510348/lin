@@ -21,3 +21,10 @@ body {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 #a1::after,#a2::after,.shop-products h1::after,#contact-info::after {content:none!important;display:none!important;}
 .artist-profile .artist-kicker::before {content:none!important;display:none!important;}
 .navbar.bg789 .navbar-nav .nav-link.active,.navbar.bg789 .navbar-nav .nav-link[aria-current="page"] {box-shadow:none!important;border-bottom:0!important;}
+
+/* Consistent, quiet navigation and readable controls. */
+.navbar.bg789 .navbar-nav .nav-link{font-size:1rem;line-height:1.5;}
+#site-search-form .form-control,#site-search-form .btn{border-radius:7px;font-size:1rem;min-height:40px;}
+.navbar.bg789 .navbar-toggler{min-width:44px;min-height:44px;}
+.navbar.bg789 .dropdown-menu .dropdown-item{line-height:1.5;}
+@media(max-width:991.98px){.navbar.bg789 .navbar-nav .nav-link{min-height:44px;display:flex;align-items:center;gap:5px;}.navbar.bg789 .dropdown-menu .dropdown-item{min-height:44px;display:flex;align-items:center;}}
