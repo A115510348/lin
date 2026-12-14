@@ -975,6 +975,20 @@ body { background:#fff; }
 #site-main:focus{outline:none;}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
 </style>
+<style id="shop-interactive-cta">
+.shop-products .shop-book{max-width:100%;min-width:0;min-height:60px;padding:10px 12px;gap:9px;white-space:normal;text-align:left;background:#B52B40;border:1px solid #982236;border-radius:12px;color:#fff;box-shadow:0 3px 0 #872033,0 5px 12px rgba(130,32,42,.18);letter-spacing:0;}
+.shop-products .shop-book .book-ticket-label{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;line-height:1.35;}
+.shop-products .shop-book .book-main-label{font-size:1.04rem;font-weight:800;}
+.shop-products .shop-book .book-preview-label{font-size:.72rem;font-weight:500;color:#fff2f4;letter-spacing:0;}
+.shop-products .shop-book .book-ticket{width:24px;height:24px;flex:none;}
+.shop-products .shop-book .book-arrow{width:24px;height:32px;padding-left:6px;border-left:1px dashed #ffffff80;color:#fff;font-size:1.25rem;}
+.shop-products .shop-book:hover,.shop-products .shop-book:focus-visible{background:#982236;border-color:#982236;color:#fff;box-shadow:0 4px 0 #721729,0 7px 15px rgba(130,32,42,.24);}
+.shop-products .shop-book:focus-visible{outline:2px solid #982236;outline-offset:4px;}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.shop-products .shop-book:hover{transform:translateY(-2px)}.shop-products .shop-book:hover .book-arrow{transform:translateX(2px)}}
+.shop-products .shop-book:active{transform:translateY(2px);box-shadow:0 1px 0 #872033;}
+@media(max-width:480px){.shop-products .shop-book{padding:9px 10px;gap:7px}.shop-products .shop-book .book-preview-label{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.shop-products .shop-book,.shop-products .shop-book .book-arrow{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body id="site-top">
 <a class="site-skip-link" href="#site-main">跳至主要內容</a>
@@ -1068,7 +1082,7 @@ body { background:#fff; }
 				
 <div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 1600</del></p><h5 class="text-danger"><strong>NT$ 1200</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-label="查看河口湖櫻花賞景之旅行程資訊" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label">查看行程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
+				</div><button type="button" class="btn shop-book" aria-label="查看河口湖櫻花賞景之旅互動行程：四季風景、地圖、費用試算" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label"><span class="book-main-label">查看互動行程</span><span class="book-preview-label">四季風景・地圖・費用試算</span></span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
@@ -1091,7 +1105,7 @@ body { background:#fff; }
 				
 <div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-label="查看新倉山五重塔櫻花之旅行程資訊" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label">查看行程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
+				</div><button type="button" class="btn shop-book" aria-label="查看新倉山五重塔櫻花之旅互動行程：四季風景、地圖、費用試算" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label"><span class="book-main-label">查看互動行程</span><span class="book-preview-label">四季風景・地圖・費用試算</span></span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
@@ -1114,7 +1128,7 @@ body { background:#fff; }
 				
 <div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
-				</div><button type="button" class="btn shop-book" aria-label="查看富士山櫻花秘境之旅行程資訊" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label">查看行程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
+				</div><button type="button" class="btn shop-book" aria-label="查看富士山櫻花秘境之旅互動行程：四季風景、地圖、費用試算" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label"><span class="book-main-label">查看互動行程</span><span class="book-preview-label">四季風景・地圖・費用試算</span></span><span class="book-arrow" aria-hidden="true">→</span></button></div>
 </div>
 			</div>
 		</div>
