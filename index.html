@@ -268,8 +268,8 @@ body { background:#f7f5ef; }
                     </li>
                 </ul>
                 <form class="d-flex" id="site-search-form" role="search">
-                    <div class="course-search-wrap me-2"><input class="form-control" id="site-search-input" type="search" placeholder="搜索 Search" aria-label="搜索 Search"><button type="button" class="course-clear-search" id="course-clear-search" aria-label="清除搜尋文字" title="清除搜尋" hidden>×</button></div>
-                    <button class="btn btn-outline-success" type="submit">Search</button>
+                    <div class="course-search-wrap me-2"><input class="form-control" id="site-search-input" type="search" placeholder="搜尋關鍵字" aria-label="搜尋關鍵字"><button type="button" class="course-clear-search" id="course-clear-search" aria-label="清除搜尋文字" title="清除搜尋" hidden>×</button></div>
+                    <button class="btn btn-outline-success" type="submit">搜尋</button>
                 </form>
             </div>
             </div>
@@ -390,7 +390,7 @@ body { background:#f7f5ef; }
               <li><a href="contact.html">聯絡</a></li>
             </ul>
 
-            <div class="course-share-row"><button type="button" class="course-share" id="course-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>分享網站</span></button><p id="course-share-status" role="status" aria-live="polite" hidden></p></div>
+            
 <div class="social cl-mb-4">
               <h3>Stay Connected</h3>
               <ul class="cl-list-unstyled">
@@ -509,17 +509,6 @@ body { background:#f7f5ef; }
       }else{jump();}
     });
   });}
-  var share=document.getElementById("course-share"),shareStatus=document.getElementById("course-share-status");
-  function announce(message){shareStatus.textContent=message;shareStatus.hidden=false;}
-  async function copyShare(url){
-    try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error("clipboard");await navigator.clipboard.writeText(url);announce("已複製網站連結");}
-    catch(err){window.prompt("請複製網站連結",url);}
-  }
-  if(share&&shareStatus)share.addEventListener("click",async function(){
-    var url=new URL("index.html",location.href).href;
-    if(navigator.share){try{await navigator.share({title:"盧廣仲 Crowd Lu",url:url});return;}catch(err){if(err&&err.name==="AbortError")return;}}
-    await copyShare(url);
-  });
 }());
 </script>
 
