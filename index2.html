@@ -1035,7 +1035,7 @@ body { background:#fff; }
 		<!-- 課程1/開始 -->
 		<div class="col-md-4 d-flex">
 			<div class="shop-product" id="fuji-trip-1">
-				<div class="discovery-photo"><button type="button" class="discovery-zoom" aria-label="放大景點照片"><img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo"><span class="discovery-zoom-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button></div>
+				<div class="discovery-photo"><img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo"></div>
 <div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 01</p>
 				<h4>河口湖櫻花賞景之旅</h4>
 				<div class="text-info shop-description mt-2 mb-2">湖畔散步，欣賞富士山倒影與櫻花。</div>
@@ -1056,7 +1056,7 @@ body { background:#fff; }
 		<!-- 課程2/開始 -->
 		<div class="col-md-4 d-flex">
 			<div class="shop-product" id="fuji-trip-2">
-				<div class="discovery-photo"><button type="button" class="discovery-zoom" aria-label="放大景點照片"><img src="images/fuji2.jpg" alt="新倉山五重塔櫻花之旅" class="img-fluid shop-photo"><span class="discovery-zoom-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button></div>
+				<div class="discovery-photo"><img src="images/fuji2.jpg" alt="新倉山五重塔櫻花之旅" class="img-fluid shop-photo"></div>
 <div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 02</p>
 				<div>
 					<h4>新倉山五重塔櫻花之旅</h4>
@@ -1079,7 +1079,7 @@ body { background:#fff; }
 		<!-- 課程3/開始 -->
 		<div class="col-md-4 d-flex">
 			<div class="shop-product" id="fuji-trip-3">
-				<div class="discovery-photo"><button type="button" class="discovery-zoom" aria-label="放大景點照片"><img src="images/fuji3_crop.jpg" alt="富士山櫻花秘境之旅" class="img-fluid shop-photo"><span class="discovery-zoom-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button></div>
+				<div class="discovery-photo"><img src="images/fuji3_crop.jpg" alt="富士山櫻花秘境之旅" class="img-fluid shop-photo"></div>
 <div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 03</p>
 				<div>
 					<h4>富士山櫻花秘境之旅</h4>
@@ -1251,10 +1251,7 @@ body { background:#fff; }
 <div class="discovery-heading"><h2 id="discovery-title"></h2><button type="button" class="discovery-close" aria-label="關閉">×</button></div>
 <div id="discovery-body"></div>
 </dialog>
-<dialog id="discovery-image" aria-labelledby="discovery-image-title">
-<div class="discovery-heading"><h2 id="discovery-image-title"></h2><button type="button" class="discovery-close" aria-label="關閉照片">×</button></div>
-<img id="discovery-large-photo" alt="">
-</dialog>
+
 <script id="fuji-single-page-behavior">
 (function(){
 "use strict";
@@ -1342,18 +1339,7 @@ if(params.get("edit")==="1"&&locations[returnId]){var card=document.getElementBy
 }());
 </script>
 
-<script id="trip-discovery-behavior">
-(function(){
-"use strict";
-var dialog=document.getElementById("discovery-image"),photo=document.getElementById("discovery-large-photo"),status=document.getElementById("discovery-status");
-if(!dialog||!photo)return;
-var opener=null;
-dialog.querySelector(".discovery-close").addEventListener("click",function(){dialog.close();});
-dialog.addEventListener("click",function(e){if(e.target!==dialog)return;var r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
-dialog.addEventListener("close",function(){if(opener)opener.focus({preventScroll:true});});
-document.querySelectorAll(".discovery-zoom").forEach(function(zoom){zoom.addEventListener("click",function(){if(typeof dialog.showModal!=="function"){if(status){status.hidden=false;status.textContent="目前瀏覽器不支援彈出視窗。";}return;}var img=zoom.querySelector("img");photo.src=img.currentSrc||img.src;photo.alt=img.alt;document.getElementById("discovery-image-title").textContent=img.alt;opener=zoom;dialog.showModal();dialog.querySelector(".discovery-close").focus();});});
-}());
-</script>
+
 
 </body>
 </html>
