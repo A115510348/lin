@@ -583,6 +583,11 @@ body { background:#fff; }
 #trip-confirmation .confirm-actions button{font-size:.95rem;min-height:44px;}
 @media(max-width:360px){#trip-dialog.trip-confirm-mode#trip-dialog{padding:12px;}#trip-confirmation .confirm-card p{display:block;}#trip-confirmation #confirm-unit::before{content:none;}}
 </style>
+<style id="map-button-consistency">
+.shop-products .discovery-map,.shop-products .discovery-map:visited{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:120px;max-width:100%;min-height:44px;padding:8px 12px;border:1px solid #a9b68a;border-radius:8px;background:#f7f9f1;color:#344b26;font-size:.95rem;font-weight:650;line-height:1.4;white-space:nowrap;box-shadow:none;text-decoration:none;}
+.shop-products .discovery-map svg{width:20px;height:20px;flex:0 0 20px;}
+.shop-products .discovery-map:hover,.shop-products .discovery-map:focus-visible{background:#e8eedb;color:#344b26;text-decoration:none;}
+</style>
 </head>
 <body id="site-top">
 <!-- 頁首/開始 -->
@@ -716,7 +721,7 @@ body { background:#fff; }
 				<div>
 					<span class="shop-duration">行程時間：8 小時</span>
 				</div>
-				<a class="discovery-map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%20%E5%91%A8%E8%BE%BA%20%E6%A1%9C%20%E5%90%8D%E6%89%80%20%E6%97%A5%E6%9C%AC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>周邊景點地圖</a>
+				<a class="discovery-map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%20%E5%91%A8%E8%BE%BA%20%E6%A1%9C%20%E5%90%8D%E6%89%80%20%E6%97%A5%E6%9C%AC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>看地圖</a>
 <div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
 				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label">查看行程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
