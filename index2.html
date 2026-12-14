@@ -486,7 +486,7 @@ body { background:#fff; }
 @media(max-width:575.98px){.discovery-toolbar{gap:6px}.discovery-toolbar button{padding:7px 9px;font-size:.85rem}#discovery-dialog{padding:12px}}
 </style>
     <link rel="icon" type="image/svg+xml" href="site-note.svg">
-    <link rel="stylesheet" href="css/visual-finish.css?v=3">
+    <link rel="stylesheet" href="css/visual-finish.css?v=4">
 <style id="trip-season-editorial">
 #trip-dialog#trip-dialog{background:#f7faf4;color:#25292e;border:1px solid #d9e1d3;border-radius:16px;padding:clamp(12px,2vw,20px);}
 #trip-dialog.trip-lake-theme#trip-dialog{background:#f0f7fa;border-color:#cbdde7;}
@@ -514,6 +514,22 @@ body { background:#fff; }
 .shop-products .shop-book:focus-visible{outline:2px solid #AE2938;outline-offset:3px;}
 .shop-products .shop-book:active{background:#982431;border-color:#982431;color:#fff;box-shadow:none;transform:scale(.98);}
 @media(prefers-reduced-motion:reduce){.shop-products .shop-book{transition:none;}.shop-products .shop-book:active{transform:none;}}
+</style>
+<style id="ux-reading-shop">
+.shop-features .shop-feature p{line-height:1.6;font-size:1rem;margin:7px 0 14px;}
+.shop-products .shop-description{font-size:1rem;line-height:1.65;margin:.5rem 0 .7rem!important;}
+.shop-products .shop-details{display:flex;flex-direction:column;flex:1;min-width:0;}
+.shop-products .shop-action{margin-top:auto;}
+.shop-products .shop-guide{font-size:.9rem;}
+.shop-products .shop-photo{aspect-ratio:4/3;object-fit:cover;}
+.shop-products .discovery-map{font-size:.92rem;min-height:40px;align-self:flex-start;box-shadow:none;}
+.shop-products .discovery-zoom-mark{width:34px;height:34px;box-shadow:none;background:rgba(255,255,255,.88);}
+#trip-dialog#trip-dialog .trip-close{width:44px;height:44px;flex-basis:44px;}
+#trip-dialog .trip-stepper button{min-width:44px;min-height:44px;}
+#trip-dialog .trip-stepper input{min-height:44px;}
+#trip-dialog#trip-dialog .trip-extra h4{border:0;}
+#trip-dialog#trip-dialog .trip-contact{min-height:44px;}
+@media(max-width:767.98px){.shop-products .shop-details{padding-top:10px;padding-bottom:15px;} .shop-products .shop-action{gap:8px;}}
 </style>
 </head>
 <body id="site-top">
@@ -560,15 +576,15 @@ body { background:#fff; }
 	<div class="row">
 		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-danger"><strong>絕美風景</strong></h2>
-			<p>透過精選的賞景路線，欣賞富士山壯麗的自然景觀，感受日本四季不同的美麗風情。</p>
+			<p>欣賞富士山與四季風景。</p>
 		</div>
 		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-warning">深度體驗</h2>
-			<p>	走訪富士山周邊的人氣景點，體驗當地文化與自然美景，留下難忘的旅行回憶。</p>
+			<p>	走訪日本人氣景點，感受當地文化。</p>
 		</div>
 		<div class="col-md-4 text-center shop-feature">
 			<h2 class="text-success">旅遊推薦</h2>
-			<p>分享富士山周邊熱門景點與特色行程，讓旅客輕鬆掌握最佳的賞景方式。</p>
+			<p>找到適合自己的賞景行程。</p>
 		</div>
 	</div>
 </section>
@@ -576,7 +592,7 @@ body { background:#fff; }
 <!-- 主標語/開始 -->
 <div class="container shop-slogan-wrap">
 <section class="d-flex justify-content-center bg-danger abc123 shop-slogan">
-	<h3 class="align-self-center text-white">讓每一次旅行，都成為美好的回憶</h3>
+	<h3 class="align-self-center text-white">富士山周邊賞景之旅</h3>
 </section>
 </div>
 <!-- 主標語/結束 -->
@@ -595,7 +611,7 @@ body { background:#fff; }
 				<div class="discovery-photo"><button type="button" class="discovery-zoom" aria-label="放大景點照片"><img src="images/fuji1.jpg" alt="河口湖櫻花賞景之旅" class="img-fluid shop-photo"><span class="discovery-zoom-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></span></button></div>
 <div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 01</p>
 				<h4>河口湖櫻花賞景之旅</h4>
-				<div class="text-info shop-description mt-2 mb-2">漫步河口湖畔，欣賞富士山與櫻花交織的美麗風景</div>
+				<div class="text-info shop-description mt-2 mb-2">湖畔散步，欣賞富士山倒影與櫻花。</div>
 				<div>
 					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
@@ -618,7 +634,7 @@ body { background:#fff; }
 				<div>
 					<h4>新倉山五重塔櫻花之旅</h4>
 				</div>
-				<div class="text-info shop-description mt-2 mb-2">走進櫻花盛開的新倉山，眺望五重塔與富士山，收藏日本春日最浪漫的風景。</div>
+				<div class="text-info shop-description mt-2 mb-2">登上新倉山，拍下五重塔與富士山。</div>
 				<div>
 					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
@@ -641,14 +657,14 @@ body { background:#fff; }
 				<div>
 					<h4>富士山櫻花秘境之旅</h4>
 				</div>
-				<div class="text-info shop-description mt-2 mb-2">探索富士山周邊秘境，欣賞櫻花與雪山交織的夢幻美景。</div>
+				<div class="text-info shop-description mt-2 mb-2">探索富士山周邊自然風景，享受自由賞花。</div>
 				<div>
 					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
 				<div>
 					<span class="shop-duration">行程時間：8 小時</span>
 				</div>
-				<a class="discovery-map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%20%E5%91%A8%E8%BE%BA%20%E6%A1%9C%20%E5%90%8D%E6%89%80%20%E6%97%A5%E6%9C%AC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>看附近地圖</a>
+				<a class="discovery-map" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%20%E5%91%A8%E8%BE%BA%20%E6%A1%9C%20%E5%90%8D%E6%89%80%20%E6%97%A5%E6%9C%AC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>周邊景點地圖</a>
 <div class="shop-action"><div class="shop-price">
 					<p><del>原價 NT$ 3200</del></p><h5 class="text-danger"><strong>NT$ 1600</strong></h5>
 				</div><button type="button" class="btn shop-book" aria-haspopup="dialog" aria-controls="trip-dialog"><svg class="book-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V5Z"/><path d="M15 5v2m0 3v1m0 3v1m0 3v1"/></svg><span class="book-ticket-label">查看行程</span><span class="book-arrow" aria-hidden="true">→</span></button></div>
@@ -698,7 +714,7 @@ body { background:#fff; }
 <script>
 (function () {
     "use strict";
-    var entries = [{"title":"介紹盧廣仲","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 黑框眼鏡 台南 金曲獎 100種生活 2026 2027 台北跨年 臺北跨年 12月31日 50分鐘 出生 生日 1985 7月15日 仁德 淡江大學 西班牙語文學系 學歷 畢業 興趣 慢跑 籃球 寫歌 吉他 巨蟹座 三金 大滿貫 金馬 金鐘 短褲 對啊對啊 幾分之幾 刻在我心底的名字","body":"藝人介紹 盧廣仲 Crowd Lu 小隊長 在音樂裡，找到生活的光。 出生：1985年7月15日，台南仁德。 學歷：淡江大學西班牙語文學系。 成就：金曲、金馬、金鐘三金大滿貫。 特色：黑框眼鏡、短褲、木吉他與早餐。 2026 台北跨年 2026年12月31日，盧廣仲將在台北跨年倒數後演出50分鐘，以熟悉的歌聲陪伴大家迎接2027年。"},{"title":"活動資訊與旗山老街","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山老街 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山老街","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山老街 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"歌聲裡的故事","href":"index.html#a2","words":"音樂 音乐 風格 創作 靈感 民謠 搖滾 爵士 藍調 舞台 演唱會 吉他 演藝 代表歌曲與演藝經歷 音樂與希望 音樂與生活 幾分之幾 刻在我心底的名字 早安晨之美 早安，晨之美 歌聲裡的故事 音樂和生活","body":"歌聲裡的故事 幾分之幾 透過細膩的旋律，描寫生命中的相遇、陪伴與思念，讓那些曾經相伴的時光，在歌聲中再次浮現。 刻在我心底的名字 以歌聲呈現青春歲月中難以忘懷的情感與愛，唱出那些未能說出口的心意，以及深藏心底的回憶。 早安，晨之美！ 以早餐為創作主題，用輕快的節奏為日常生活注入活力，讓平凡的清晨也充滿笑容與新的期待。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 幾分之幾 几分之几 You Complete Me 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【幾分之幾 You Complete Me】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"漫步河口湖畔，欣賞富士山與櫻花交織的美麗風景 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"探索富士山周邊秘境，欣賞櫻花與雪山交織的夢幻美景。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
+    var entries = [{"title":"介紹盧廣仲","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 黑框眼鏡 台南 金曲獎 100種生活 2026 2027 台北跨年 臺北跨年 12月31日 50分鐘 出生 生日 1985 7月15日 仁德 淡江大學 西班牙語文學系 學歷 畢業 興趣 慢跑 籃球 寫歌 吉他 巨蟹座 三金 大滿貫 金馬 金鐘 短褲 對啊對啊 幾分之幾 刻在我心底的名字","body":"藝人介紹 盧廣仲 Crowd Lu 小隊長 在音樂裡，找到生活的光。 出生：1985年7月15日，台南仁德。 學歷：淡江大學西班牙語文學系。 成就：金曲、金馬、金鐘三金大滿貫。 特色：黑框眼鏡、短褲、木吉他與早餐。 2026 台北跨年 12月31日台北跨年，倒數後演出50分鐘。"},{"title":"活動資訊與旗山老街","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 旗山老街 旗山轉運站 Google Map 地圖 導航 交通 見面會 簽唱會 早餐 活动 地图 导航 旗山老街","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 旗山老街 交通方式 旗山轉運站徒步10分鐘 Google Map 導航"},{"title":"歌聲裡的故事","href":"index.html#a2","words":"音樂 音乐 風格 創作 靈感 民謠 搖滾 爵士 藍調 舞台 演唱會 吉他 演藝 代表歌曲與演藝經歷 音樂與希望 音樂與生活 幾分之幾 刻在我心底的名字 早安晨之美 早安，晨之美 歌聲裡的故事 音樂和生活","body":"歌聲裡的故事 幾分之幾 關於相遇與陪伴，適合想念一個人的時候聽。 刻在我心底的名字 唱出青春裡，那些沒能說出口的心意。 早安，晨之美！ 輕快的早餐歌，適合早晨聽。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 幾分之幾 几分之几 You Complete Me 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【幾分之幾 You Complete Me】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 電子郵件 email 郵箱 邮箱","body":"連絡資訊 845 高雄市內門區大學路200號 添加林仕斌的LINE itc4331@g2.usc.edu.tw"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"湖畔散步，欣賞富士山倒影與櫻花。 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"探索富士山周邊自然風景，享受自由賞花。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
     var form = document.getElementById("site-search-form");
     var input = document.getElementById("site-search-input");
     var panel = document.getElementById("site-search-results");
