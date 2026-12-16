@@ -331,6 +331,11 @@ header.container > .navbar.bg789 .navbar-nav .nav-link{padding-left:.85rem;paddi
 .artist-panel.career-editorial .song-gold .artist-paragraph{color:#754b35!important;}
 .artist-panel.career-editorial .song-gold .song-accent{color:#a04a25;font-weight:600;}
 </style>
+<style id="full-photo-video-cover">
+#golden-hits .original-player-overlay::before{display:none;}
+#golden-hits .original-player-overlay video{object-fit:cover;object-position:center;}
+#golden-hits .original-player-overlay video.has-started{object-fit:contain;}
+</style>
 </head>
     <body id="site-top">
 <a class="site-skip-link" href="#site-main">跳至主要內容</a>
@@ -467,7 +472,7 @@ header.container > .navbar.bg789 .navbar-nav .nav-link{padding-left:.85rem;paddi
                 </div>
                 <div class="col-md-6">
                     <figure class="mb-0 course-reveal" id="golden-hits">
-                    <div class="original-player-overlay"><video src="video/ian_teaser.mp4" controls class="img-fluid" preload="metadata" aria-label="網站介紹影片"></video><img class="original-player-photo" src="https://www.team-ear.com/source/News/2024/2024%E6%98%A5%E5%AD%A3%E5%8F%B0%E5%8C%97/DSCF0142.jpg" alt="" aria-hidden="true" title="照片來源：添翼音樂｜2024 春季巡迴臺北場" referrerpolicy="no-referrer"></div>
+                    <div class="original-player-overlay"><video src="video/ian_teaser.mp4" controls class="img-fluid" preload="metadata" aria-label="網站介紹影片" poster="https://www.team-ear.com/source/News/2024/2024%E6%98%A5%E5%AD%A3%E5%8F%B0%E5%8C%97/DSCF0142.jpg" title="照片來源：添翼音樂｜2024 春季巡迴臺北場"></video></div>
                     
                 </figure>    
                 </div>    
@@ -610,5 +615,8 @@ header.container > .navbar.bg789 .navbar-nav .nav-link{padding-left:.85rem;paddi
 }());
 </script>
 
+<script>
+(function(){var video=document.querySelector("#golden-hits video");if(video)video.addEventListener("play",function(){video.classList.add("has-started");},{once:true});}());
+</script>
 </body>
 </html>
