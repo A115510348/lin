@@ -348,10 +348,27 @@ header.container > .navbar.bg789 .navbar-nav .nav-link{padding-left:.85rem;paddi
 @media(max-width:767.98px){.artist-panel.artist-profile,.artist-panel.career-editorial{padding:20px 16px;}.artist-panel.career-editorial .career-item{padding:12px 0;}}
 </style>
 <style id="reference-navigation-palette">
-header.container > .navbar.bg789{background:#dceaf3;background-image:linear-gradient(125deg,#e6f2f8 0%,#d6e6f1 100%);}
-.navbar.bg789 .navbar-nav .nav-link{color:#3e5262;}
-.navbar.bg789 .navbar-nav .nav-link.active,.navbar.bg789 .navbar-nav .nav-link.active:hover,.navbar.bg789 .navbar-nav .nav-link.active:focus{color:#23465d;background:#f0f7fb;box-shadow:inset 0 -2px #7294ad;}
-.navbar.bg789 .navbar-toggler{border-color:#9db4c4;}
+/* Editorial navigation: indigo, ivory and a restrained vermilion accent. */
+header.container > .navbar.bg789{background-color:#f5f2e9;background-image:radial-gradient(ellipse at 100% 0%,#d9e6ef 0%,transparent 55%),linear-gradient(120deg,#fffaf0,#eef2f4);border:1px solid #deded5;border-bottom:0;}
+header.container > .navbar.bg789 .navbar-nav .nav-link{color:#31475e;font-weight:600;letter-spacing:.025em;border-radius:8px;}
+header.container > .navbar.bg789 .navbar-nav .nav-link:hover{color:#213b55;background:#ffffff80;}
+header.container > .navbar.bg789 .navbar-nav .nav-link.active,header.container > .navbar.bg789 .navbar-nav .nav-link.active:hover,header.container > .navbar.bg789 .navbar-nav .nav-link.active:focus{color:#243b53;background:#fffaf3;box-shadow:inset 0 -2px #b64b46;}
+header.container > .navbar.bg789 .navbar-nav .nav-link[href="index2.html"]:active{background:#f5e4da;color:#243b53;}
+header.container > .navbar.bg789 .dropdown-menu{background:#fffdf7;border-color:#e2dacc;box-shadow:0 5px 14px #243b5314;}
+header.container > .navbar.bg789 .dropdown-menu li:first-child .dropdown-item{background:#f8e7cb;color:#704b24;}
+header.container > .navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item{background:#dceaf4;color:#28516f;}
+header.container > .navbar.bg789 .dropdown-menu li:first-child .dropdown-item:hover,header.container > .navbar.bg789 .dropdown-menu li:first-child .dropdown-item:focus{background:#f1d7ac;}
+header.container > .navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:hover,header.container > .navbar.bg789 .dropdown-menu li:nth-child(2) .dropdown-item:focus{background:#c4deef;}
+header.container > .navbar.bg789 #site-search-form .form-control{border-color:#bdcbd4;background:#ffffffeb;color:#243b53;}
+header.container > .navbar.bg789 #site-search-form .btn[type="submit"]{color:#fff;background:#314b64;border-color:#314b64;}
+header.container > .navbar.bg789 #site-search-form .btn[type="submit"]:hover{background:#20384f;border-color:#20384f;}
+header.container > .navbar.bg789 .nav-link:focus-visible,header.container > .navbar.bg789 .dropdown-item:focus-visible,header.container > .navbar.bg789 #site-search-form button:focus-visible{outline:2px solid #a2433f;outline-offset:3px;}
+@media(max-width:991.98px){
+header.container > .navbar.bg789 .navbar-nav{gap:5px;padding:8px 0;}
+header.container > .navbar.bg789 .navbar-nav .nav-link{padding:11px 15px;}
+header.container > .navbar.bg789 .navbar-nav .nav-link.active,header.container > .navbar.bg789 .navbar-nav .nav-link.active:hover,header.container > .navbar.bg789 .navbar-nav .nav-link.active:focus{box-shadow:inset 3px 0 #b64b46;}
+header.container > .navbar.bg789 .navbar-toggler{border-color:#b8c7cf;}
+}
 </style>
 <style id="fish-mv-embed">
 #golden-hits .fish-mv-player{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;background:#000;}
@@ -439,17 +456,17 @@ footer.footer-16371 .nav-links li a{display:inline-block;padding:4px 0;line-heig
             <div class="collapse navbar-collapse" id="navbarScroll">
                 <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle active" aria-current="page" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">首頁</a>
+                        <a class="nav-link dropdown-toggle active" aria-current="page" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">藝人介紹</a>
                         <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
                             <li><a class="dropdown-item" href="#a1">介紹盧廣仲</a></li>
                             <li><a class="dropdown-item" href="#a2">音樂和生活</a></li>                        
                         </ul>
                     </li>
                     <li class="nav-item">
-                  <a class="nav-link" href="index2.html">盧廣仲的推薦</a>
+                  <a class="nav-link" href="index2.html">旅遊商品</a>
             </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="contact.html">聯繫盧廣仲歌迷</a>
+                        <a class="nav-link" href="contact.html">歌迷交流</a>
                     </li>
                 </ul>
                 <form class="d-flex" id="site-search-form" role="search">
