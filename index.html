@@ -359,21 +359,16 @@ header.container > .navbar.bg789{background:#dceaf3;background-image:linear-grad
 #golden-hits .fish-mv-caption a{color:#315d63;}
 </style>
 <style id="event-sage-cream-20261217">
-.event-info-layout{margin:clamp(24px,4vw,42px) 0 0;background:#f9f6ed;border:1px solid #e7dec9;border-radius:16px;overflow:hidden;}
-.event-info-layout .event-heading{background:#314e64;padding:clamp(20px,3vw,32px) clamp(18px,3vw,30px);margin:0;border:0;}
-.event-info-layout .event-heading h2{color:#fff8e5;font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.4;font-weight:750;text-align:left;margin:0;letter-spacing:.025em;}
-.event-info-layout .event-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,24px);padding:clamp(16px,2.5vw,26px);}
-.event-info-layout .event-details{min-width:0;align-self:center;}
-.event-info-layout #event-info{display:table;width:100%;margin:0!important;padding:0!important;border-collapse:collapse;border-spacing:0;table-layout:fixed;background:transparent;border:0;box-shadow:none;}
-.event-info-layout #event-info th,.event-info-layout #event-info td{padding:14px 0;border:0;border-bottom:1px solid #e0dacb;vertical-align:middle;overflow-wrap:break-word;line-height:1.5;text-align:left;background:transparent;}
-.event-info-layout #event-info th{width:34%;color:#64727b;font-size:clamp(.88rem,1.3vw,1rem);font-weight:600;padding-right:8px;}
-.event-info-layout #event-info td{color:#263c4a;font-size:clamp(1rem,1.6vw,1.18rem);font-weight:650;}
+.event-info-layout{--event-line:#d8dcd1;background:radial-gradient(ellipse at top left,#f4e3cd 0,transparent 52%),radial-gradient(ellipse at bottom right,#dce7d9 0,transparent 46%),#faf3e8;border-radius:18px;padding:clamp(12px,2vw,22px);margin:clamp(20px,3vw,36px) 0 0;align-items:stretch;row-gap:18px;}
+.event-info-layout #event-info{width:50%;margin-top:0!important;border-collapse:separate;border-spacing:0;table-layout:fixed;overflow:hidden;border-radius:14px;border:2px solid #fffaf3;box-shadow:0 5px 16px rgba(86,75,54,.10);background:linear-gradient(145deg,#a2c6bc,#83afa6 54%,#a4c7bc);color:#233936;}
+.event-info-layout #event-info th,.event-info-layout #event-info td{padding:clamp(12px,1.6vw,20px);border:0;border-bottom:1px solid rgba(255,255,255,.44);vertical-align:middle;overflow-wrap:anywhere;line-height:1.6;font-size:clamp(.95rem,1.4vw,1.1rem);}
+.event-info-layout #event-info th{width:46%;background:transparent;color:#203d39;font-weight:700;}
+.event-info-layout #event-info td{background:#fffaf3;color:#292d2c;border-bottom-color:#e8e1d5;}
 .event-info-layout #event-info tr:last-child>*{border-bottom:0;}
-.event-info-layout #event-info .event-map-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#e0ebf3;color:#234d70!important;border:1px solid #a9c3d7;border-radius:7px;padding:9px 12px;font-size:.95rem;text-decoration:none;line-height:1.4;max-width:100%;}
-.event-info-layout #event-info .event-map-link:hover,.event-info-layout #event-info .event-map-link:focus-visible{background:#c9deed;text-decoration:underline;}
-.event-info-layout .event-map-frame{min-width:0;border:1px solid #d3e0e3;border-radius:11px;overflow:hidden;background:#e3ebec;}
-.event-info-layout .event-map-frame iframe{display:block;width:100%;height:100%;min-height:300px;border:0;}
-@media(max-width:767.98px){.event-info-layout .event-detail-grid{grid-template-columns:minmax(0,1fr);gap:18px;}.event-info-layout .event-map-frame iframe{height:280px;min-height:0;}.event-info-layout #event-info th{width:32%;}.event-info-layout #event-info th,.event-info-layout #event-info td{padding-top:12px;padding-bottom:12px;}}
+.event-info-layout #event-info a{color:#0669c8;text-decoration:underline;text-underline-offset:3px;}
+.event-info-layout>div.col-md-6{margin-top:0!important;display:flex;align-items:stretch;padding-right:0;}
+.event-info-layout>div.col-md-6 iframe{display:block;width:100%;height:100%;min-height:290px;border-radius:14px;}
+@media(max-width:767.98px){.event-info-layout #event-info{width:100%;}.event-info-layout>div.col-md-6{padding:0;}.event-info-layout>div.col-md-6 iframe{height:290px;min-height:0;}}
 </style>
 <style id="footer-pale-yellow">
 footer.footer-16371.bg-warning{background:#F6E2A0!important;}
@@ -466,26 +461,31 @@ footer.footer-16371.bg-warning .copyright p{color:#65583c;}
  </div>
  <div class="col-md-6 artist-photo"><div class="profile-photo-frame"><img src="https://keedan.com/track/files/2021/06/210615_plain-me_captain-22.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images.jpg';"  class="img-fluid" loading="lazy" decoding="async" alt="盧廣仲彈奏木吉他" title="圖片來源：KEEDAN / plain-me"></div></div>
 </div>
-<section class="event-info-layout" aria-labelledby="event-section-heading">
-  <header class="event-heading">
-    <h2 id="event-section-heading">早餐見面會暨簽唱會</h2>
-  </header>
-  <div class="event-detail-grid">
-    <div class="event-details">
-      <table id="event-info">
-        <tbody>
-          <tr><th scope="row">活動日期</th><td><time datetime="2026-12-07">2026年12月7日</time></td></tr>
-          <tr><th scope="row">活動時間</th><td>09:00 ~ 12:00</td></tr>
-          <tr><th scope="row">活動地點</th><td>實踐大學資通系</td></tr>
-          <tr><th scope="row">交通方式</th><td><a class="event-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%A6%E8%B8%90%E5%A4%A7%E5%AD%B8%E9%AB%98%E9%9B%84%E6%A0%A1%E5%8D%80%E8%B3%87%E8%A8%8A%E7%A7%91%E6%8A%80%E8%88%87%E9%80%9A%E8%A8%8A%E5%AD%B8%E7%B3%BB" target="_blank" rel="noopener noreferrer">Google Map 導航 <span aria-hidden="true">↗</span></a></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="event-map-frame">
-      <iframe title="實踐大學資通系位置地圖" src="https://maps.google.com/maps?q=%E5%AF%A6%E8%B8%90%E5%A4%A7%E5%AD%B8%E9%AB%98%E9%9B%84%E6%A0%A1%E5%8D%80%E8%B3%87%E8%A8%8A%E7%A7%91%E6%8A%80%E8%88%87%E9%80%9A%E8%A8%8A%E5%AD%B8%E7%B3%BB&amp;output=embed&amp;hl=zh-TW" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
-  </div>
-</section>    
+<div class="row event-info-layout">
+                <table id="event-info" class="col-md-6 mt-5">
+                    <tr>
+                        <th scope="row">活動日期</th>
+                        <td>2026年12月7日</td>   
+                    </tr>
+                    <tr>
+                        <th scope="row">活動時間</th>
+                        <td>09:00 ~ 12:00</td>   
+                    </tr>
+                    <tr>
+                        <th scope="row">早餐見面會暨簽唱會地點</th>
+                        <td>實踐大學資通系</td>   
+                    </tr>
+                    <tr>
+                        <th scope="row">交通方式</th>
+                        <td>請參考 Google Map 導航<br>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%A6%E8%B8%90%E5%A4%A7%E5%AD%B8%E9%AB%98%E9%9B%84%E6%A0%A1%E5%8D%80%E8%B3%87%E8%A8%8A%E7%A7%91%E6%8A%80%E8%88%87%E9%80%9A%E8%A8%8A%E5%AD%B8%E7%B3%BB" target="_blank" rel="noopener noreferrer">Google Map 導航</a>
+                        </td>   
+                    </tr>
+                </table>
+                <div class="col-md-6 mt-5">
+                    <iframe title="實踐大學資通系位置地圖" src="https://maps.google.com/maps?q=%E5%AF%A6%E8%B8%90%E5%A4%A7%E5%AD%B8%E9%AB%98%E9%9B%84%E6%A0%A1%E5%8D%80%E8%B3%87%E8%A8%8A%E7%A7%91%E6%8A%80%E8%88%87%E9%80%9A%E8%A8%8A%E5%AD%B8%E7%B3%BB&amp;output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" class="img-fluid"></iframe>
+                </div>
+            </div>    
         </div> 
         <div class="container">
             <div class="row artist-panel career-editorial course-reveal">
