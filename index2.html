@@ -1060,7 +1060,7 @@ header.container > .navbar.bg789 .navbar-toggler{border-color:#b8c7cf;}
 }
 </style>
 <style id="footer-pale-yellow">
-footer.footer-16371.bg-warning{background:#F6E2A0!important;}
+footer.footer-16371.bg-warning{background:#E6EDD9!important;}
 footer.footer-16371.bg-warning .copyright,
 footer.footer-16371.bg-warning .copyright p{color:#65583c;}
 footer.footer-16371 .footer-site-logo a,footer.footer-16371 .footer-site-logo a:visited{color:#263B54!important;}
@@ -1117,6 +1117,33 @@ footer.footer-16371 .nav-links{column-gap:clamp(12px,2.5vw,26px);}
 footer.footer-16371 .nav-links li a{font-weight:500;color:#354456;letter-spacing:.015em;font-size:clamp(.82rem,1.5vw,1rem);}
 footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:focus-visible{color:#263B54;text-decoration:underline;text-underline-offset:4px;}
 </style>
+<style id="fuji-visible-editorial-20261217">
+/* 視覺進度：不遮擋導覽或既有操作 */
+#fuji-reading-progress{position:fixed;left:0;right:0;top:0;height:3px;background:#e2e8d7;z-index:1030;pointer-events:none;}
+#fuji-reading-progress span{display:block;height:100%;background:#658052;transform:scaleX(0);transform-origin:left center;}
+.fuji-season-overview{margin-top:clamp(28px,5vw,56px);margin-bottom:clamp(22px,4vw,42px);}
+.fuji-overview-heading{display:flex;align-items:center;gap:18px;margin-bottom:18px;}
+.fuji-overview-heading::after{content:"";height:1px;background:#d9dfd2;flex:1;}
+.fuji-overview-heading h2{margin:0;padding-left:12px;border-left:4px solid #72865d;color:#344b3a;font-weight:700;font-size:clamp(1.28rem,2.4vw,1.85rem);letter-spacing:.035em;line-height:1.45;}
+.fuji-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.fuji-overview-card{min-width:0;margin:0;border:1px solid #dfe3db;border-radius:10px;overflow:hidden;background:#fffdf8;}
+.fuji-overview-photo{position:relative;aspect-ratio:4/3;background:var(--season-bg);overflow:hidden;}
+.fuji-overview-photo img{display:block;width:100%;height:100%;object-fit:cover;}
+.fuji-overview-photo img[hidden],.fuji-overview-fallback[hidden]{display:none!important;}
+.fuji-overview-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;color:var(--season-ink);font-size:.85rem;}
+.fuji-overview-caption{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--season-bg);color:var(--season-ink);}
+.fuji-overview-caption strong{font-size:clamp(1.2rem,2vw,1.6rem);font-weight:700;line-height:1.3;}
+.fuji-overview-caption span{font-size:clamp(.78rem,1.2vw,.94rem);font-weight:550;line-height:1.4;}
+.fuji-overview-credit{padding:6px 10px;color:#5e655c;font-size:.67rem;line-height:1.45;overflow-wrap:anywhere;}
+.fuji-overview-credit a{color:#526252;text-decoration:underline;text-underline-offset:2px;}
+.shop-products .shop-product .fuji-visible-comparison{margin:6px 0 12px;padding:0;border-top:1px solid #e5e8de;border-bottom:1px solid #e5e8de;}
+.shop-products .fuji-visible-comparison div{display:grid;grid-template-columns:5.1em minmax(0,1fr);align-items:start;gap:8px;padding:8px 0;font-size:.86rem;line-height:1.6;}
+.shop-products .fuji-visible-comparison div+div{border-top:1px solid #ecefe7;}
+.shop-products .fuji-visible-comparison dt{margin:0;color:#496345;font-weight:650;}
+.shop-products .fuji-visible-comparison dd{margin:0;color:#424e43;overflow-wrap:anywhere;}
+@media(max-width:767.98px){.fuji-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.fuji-overview-heading{gap:10px;}.fuji-overview-caption{padding:9px;gap:8px;}.fuji-overview-credit{padding:5px 7px;}.fuji-season-overview{margin-top:26px;}}
+@media(max-width:340px){.fuji-overview-caption{flex-wrap:wrap;gap:4px;}}
+</style>
 </head>
 <body id="site-top">
 <a class="site-skip-link" href="#site-main">跳至主要內容</a>
@@ -1154,11 +1181,34 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
 <img src="images/fuji_banner.png" alt="富士山旅遊主題風景橫幅" class="img-fluid shop-banner" decoding="async">
 </header>
 <main id="site-main" tabindex="-1" aria-label="富士山旅遊行程">
+<div id="fuji-reading-progress" aria-hidden="true"><span></span></div>
 <div id="site-search-results" class="container my-3 p-3 border rounded bg-white" role="region" aria-label="搜尋結果" hidden>
             <p id="site-search-status" role="status" class="mb-2"></p>
             <ul id="site-search-list" class="list-unstyled mb-0"></ul>
         </div> 
 <!-- 頁首/結束 -->
+<!-- 四季地景：直接比較四季景色 -->
+<section class="container fuji-season-overview" aria-labelledby="fuji-season-overview-title">
+  <div class="fuji-overview-heading"><h2 id="fuji-season-overview-title">富士山的四季風景</h2></div>
+  <div class="fuji-overview-grid">
+    <figure class="fuji-overview-card" style="--season-bg:#f3e2e6;--season-ink:#834254">
+      <div class="fuji-overview-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG/960px-Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG" data-original="https://upload.wikimedia.org/wikipedia/commons/3/36/Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG" alt="河口湖・春日櫻花" width="960" height="640" decoding="async" loading="lazy" referrerpolicy="no-referrer"><span class="fuji-overview-fallback" hidden>圖片暫時無法載入</span></div>
+      <figcaption><div class="fuji-overview-caption"><strong>春</strong><span>櫻花與湖景</span></div><div class="fuji-overview-credit"><a href="https://commons.wikimedia.org/wiki/File:Lake_Kawaguchiko_Sakura_Mount_Fuji_4.JPG" target="_blank" rel="noopener noreferrer">Midori</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></div></figcaption>
+    </figure>
+    <figure class="fuji-overview-card" style="--season-bg:#e3efe3;--season-ink:#365f46">
+      <div class="fuji-overview-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Fujikawaguchiko_view_of_Mt._Fuji.jpg/960px-Fujikawaguchiko_view_of_Mt._Fuji.jpg" data-original="https://upload.wikimedia.org/wikipedia/commons/4/4a/Fujikawaguchiko_view_of_Mt._Fuji.jpg" alt="富士河口湖町・7 月富士山" width="960" height="640" decoding="async" loading="lazy" referrerpolicy="no-referrer"><span class="fuji-overview-fallback" hidden>圖片暫時無法載入</span></div>
+      <figcaption><div class="fuji-overview-caption"><strong>夏</strong><span>綠意與湖畔</span></div><div class="fuji-overview-credit"><a href="https://commons.wikimedia.org/wiki/File:Fujikawaguchiko_view_of_Mt._Fuji.jpg" target="_blank" rel="noopener noreferrer">Harperawl（SpikyLlama）</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a></div></figcaption>
+    </figure>
+    <figure class="fuji-overview-card" style="--season-bg:#f6e7d4;--season-ink:#805124">
+      <div class="fuji-overview-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg/960px-Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg" data-original="https://upload.wikimedia.org/wikipedia/commons/c/ca/Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg" alt="河口湖・10 月紅葉" width="960" height="640" decoding="async" loading="lazy" referrerpolicy="no-referrer"><span class="fuji-overview-fallback" hidden>圖片暫時無法載入</span></div>
+      <figcaption><div class="fuji-overview-caption"><strong>秋</strong><span>紅葉映山</span></div><div class="fuji-overview-credit"><a href="https://commons.wikimedia.org/wiki/File:Autumn_leaf_color_and_Mount_Fuji_from_Lake_Kawaguchi.jpg" target="_blank" rel="noopener noreferrer">Alpsdake</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></div></figcaption>
+    </figure>
+    <figure class="fuji-overview-card" style="--season-bg:#e7eff4;--season-ink:#3a5973">
+      <div class="fuji-overview-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Winterkawaguchiko.jpg/960px-Winterkawaguchiko.jpg" data-original="https://upload.wikimedia.org/wikipedia/commons/2/27/Winterkawaguchiko.jpg" alt="河口湖・冬季雪景" width="960" height="640" decoding="async" loading="lazy" referrerpolicy="no-referrer"><span class="fuji-overview-fallback" hidden>圖片暫時無法載入</span></div>
+      <figcaption><div class="fuji-overview-caption"><strong>冬</strong><span>雪山與晴空</span></div><div class="fuji-overview-credit"><a href="https://commons.wikimedia.org/wiki/File:Winterkawaguchiko.jpg" target="_blank" rel="noopener noreferrer">Chris Moore</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">公有領域</a></div></figcaption>
+    </figure>
+  </div>
+</section>
 <!-- 特色/開始 -->
 <section class="container shop-features">
 	<div class="row">
@@ -1202,6 +1252,7 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
 <div class="shop-details"><p class="shop-kicker">MOUNT FUJI · 01</p>
 				<h4 aria-level="2">河口湖櫻花賞景之旅</h4>
 				<div class="text-info shop-description mt-2 mb-2">沿著河口湖畔散步，欣賞湖面、富士山與春日櫻花交織的景色。</div>
+<dl class="fuji-visible-comparison"><div><dt>景觀特色</dt><dd>湖畔散步、山景倒影</dd></div><div><dt>推薦季節</dt><dd>春季櫻花</dd></div></dl>
 				<div>
 					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
@@ -1225,6 +1276,7 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
 					<h4 aria-level="2">新倉山五重塔櫻花之旅</h4>
 				</div>
 				<div class="text-info shop-description mt-2 mb-2">沿著新倉山步道登高，從展望台欣賞五重塔、櫻花與富士山的經典構圖。</div>
+<dl class="fuji-visible-comparison"><div><dt>景觀特色</dt><dd>五重塔、展望台</dd></div><div><dt>推薦季節</dt><dd>春季櫻花</dd></div></dl>
 				<div>
 					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
@@ -1248,6 +1300,7 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
 					<h4 aria-level="2">富士山櫻花秘境之旅</h4>
 				</div>
 				<div class="text-info shop-description mt-2 mb-2">走進富士山周邊的湖泊與自然景觀，隨著季節變化探索不同的花景與山色。</div>
+<dl class="fuji-visible-comparison"><div><dt>景觀特色</dt><dd>湖泊、自然景觀</dd></div><div><dt>推薦季節</dt><dd>春季花景</dd></div></dl>
 				<div>
 					<span class="shop-guide">導覽：富士山旅遊團隊</span>
 				</div>
@@ -1498,5 +1551,25 @@ if(params.get("edit")==="1"&&locations[returnId]){var card=document.getElementBy
 
 
 
+<script id="fuji-visible-editorial-behavior">
+(function(){
+  var bar=document.querySelector("#fuji-reading-progress span");
+  function progress(){
+    var root=document.documentElement;
+    var max=root.scrollHeight-root.clientHeight;
+    var fraction=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;
+    bar.style.transform="scaleX("+fraction+")";
+  }
+  if(bar){window.addEventListener("scroll",progress,{passive:true});window.addEventListener("resize",progress);window.addEventListener("load",progress);progress();}
+  document.querySelectorAll(".fuji-overview-photo img").forEach(function(img){
+    function recover(){
+      if(img.dataset.original && !img.dataset.triedOriginal){img.dataset.triedOriginal="1";img.src=img.dataset.original;return;}
+      img.hidden=true;img.nextElementSibling.hidden=false;
+    }
+    img.addEventListener("error",recover);
+    if(img.complete&&!img.naturalWidth)recover();
+  });
+}());
+</script>
 </body>
 </html>
