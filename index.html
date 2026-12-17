@@ -408,7 +408,7 @@ header.container > .navbar.bg789 .navbar-toggler{border-color:#b8c7cf;}
 @media(max-width:360px){.event-info-layout #event-info th{width:29%;font-size:.8rem;}.event-info-layout #event-info .event-route-link{font-size:.8rem;padding:8px 6px;}}
 </style>
 <style id="footer-pale-yellow">
-footer.footer-16371.bg-warning{background:#F6E2A0!important;}
+footer.footer-16371.bg-warning{background:#E6EDD9!important;}
 footer.footer-16371.bg-warning .copyright,
 footer.footer-16371.bg-warning .copyright p{color:#65583c;}
 footer.footer-16371 .footer-site-logo a,footer.footer-16371 .footer-site-logo a:visited{color:#263B54!important;}
@@ -447,6 +447,48 @@ footer.footer-16371 .nav-links li a{display:inline-block;padding:4px 0;line-heig
 footer.footer-16371 .nav-links{column-gap:clamp(12px,2.5vw,26px);}
 footer.footer-16371 .nav-links li a{font-weight:500;color:#354456;letter-spacing:.015em;font-size:clamp(.82rem,1.5vw,1rem);}
 footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:focus-visible{color:#263B54;text-decoration:underline;text-underline-offset:4px;}
+</style>
+<style id="home-visible-editorial-20261217">
+#home-reading-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#e2e8d7;pointer-events:none;z-index:1030;}
+#home-reading-progress span{display:block;height:100%;background:#658052;transform:scaleX(0);transform-origin:left center;}
+.home-editorial-heading{display:flex;align-items:center;gap:18px;margin:0 0 22px;}
+.home-editorial-heading::after{content:"";height:1px;flex:1;background:#d9dfd2;}
+.home-editorial-heading h2{margin:0;padding-left:12px;border-left:4px solid #72865d;color:#263b54;font-size:clamp(1.35rem,2.5vw,1.9rem);font-weight:750;line-height:1.4;letter-spacing:.035em;}
+.home-history{margin:clamp(26px,5vw,48px) 0 0;scroll-margin-top:18px;}
+.home-history-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,20%);align-items:stretch;gap:22px;}
+.home-history-timeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.home-history-timeline li{min-width:0;position:relative;padding:18px 13px 4px 0;border-top:2px solid #879778;}
+.home-history-timeline li::before{content:"";position:absolute;height:12px;width:12px;border-radius:50%;background:#6b855a;top:-7px;left:0;box-shadow:0 0 0 3px #f6f8f0;}
+.home-history-timeline time{display:block;font-size:clamp(1.1rem,2vw,1.55rem);font-weight:750;letter-spacing:.03em;line-height:1.3;color:#4b6845;font-variant-numeric:tabular-nums;margin-bottom:8px;}
+.home-history-timeline h3{font-size:clamp(.98rem,1.5vw,1.14rem);font-weight:700;line-height:1.5;margin:0 0 7px;color:#263b54;}
+.home-history-timeline h3 a{color:inherit;text-decoration:none;}
+.home-history-timeline h3 a:hover,.home-history-timeline h3 a:focus-visible{text-decoration:underline;text-underline-offset:3px;}
+.home-history-timeline p{font-size:.9rem;line-height:1.65;color:#515e55;margin:0;overflow-wrap:anywhere;}
+.home-history-portrait{min-width:0;overflow:hidden;display:flex;border-radius:11px;background:#e7ece2;}
+.home-history-portrait img{display:block;width:100%;height:100%;min-height:170px;max-height:220px;object-fit:cover;object-position:50% 42%;border-radius:11px;}
+.home-songs{margin-top:clamp(26px,5vw,44px);margin-bottom:clamp(22px,4vw,38px);}
+.home-songs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.home-song-card{min-width:0;overflow:hidden;border:1px solid #dfe5d8;border-radius:12px;background:#fffdf8;display:flex;flex-direction:column;box-shadow:0 3px 10px #263b5409;}
+.home-song-photo{position:relative;background:#e4ebdf;aspect-ratio:16/9;overflow:hidden;}
+.home-song-photo img{display:block;width:100%;height:100%;object-fit:cover;}
+.home-song-photo img[hidden],.home-song-photo-fallback[hidden],.home-countdown-finished[hidden],.home-countdown-values[hidden]{display:none!important;}
+.home-song-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#405a44;font-size:.92rem;padding:10px;}
+.home-song-copy{padding:16px 17px 19px;min-width:0;}
+.home-song-copy h3{color:#344b3a;font-size:clamp(1.02rem,1.65vw,1.25rem);font-weight:750;line-height:1.4;margin:0 0 8px;}
+.home-song-copy p{font-size:clamp(.92rem,1.2vw,1rem);color:#46534b!important;line-height:1.8;margin:0;overflow-wrap:break-word;}
+.home-song-copy .song-accent{color:inherit;font-weight:600;}
+.home-newyear-countdown{background:#e6edd9;border:1px solid #d1ddc4;border-radius:10px;margin-top:12px;padding:12px 14px;color:#344b3a;}
+.home-countdown-label{font-size:.8rem;font-weight:650;color:#425943;margin:0 0 10px;}
+.home-countdown-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;text-align:center;}
+.home-countdown-values div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.home-countdown-values div+div{border-left:1px solid #bacab0;}
+.home-countdown-values strong{font-size:clamp(1.3rem,3vw,1.95rem);font-weight:750;line-height:1.15;letter-spacing:.015em;font-variant-numeric:tabular-nums;color:#263b54;}
+.home-countdown-values span{font-size:.77rem;color:#496045;font-weight:550;}
+.home-countdown-finished{margin:0;font-size:1.15rem;font-weight:750;color:#344b3a;}
+.music-section .music-list-column{padding-right:calc(var(--bs-gutter-x,.75rem)*.5);}
+.music-section #music-videos,.music-section #golden-hits{width:100%;}
+@media(max-width:991.98px){.home-history-layout{grid-template-columns:minmax(0,1fr);gap:14px;}.home-history-portrait{max-width:100%;height:clamp(140px,28vw,230px);}.home-history-portrait img{max-height:none;min-height:0;object-position:50% 42%;}}
+@media(max-width:767.98px){.home-editorial-heading{margin-bottom:16px;gap:12px;}.home-history-timeline{grid-template-columns:minmax(0,1fr);border-left:2px solid #879778;padding-left:16px;margin-left:5px;}.home-history-timeline li{border-top:0;padding:0 0 19px 4px;}.home-history-timeline li:last-child{padding-bottom:0;}.home-history-timeline li::before{left:-23px;top:5px;}.home-history-timeline time{margin-bottom:3px;}.home-history-timeline h3{margin-bottom:3px;}.home-history-portrait{height:clamp(150px,48vw,240px);}.home-songs-grid{grid-template-columns:minmax(0,1fr);gap:12px;}.home-song-card{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);}.home-song-photo{aspect-ratio:auto;height:100%;min-height:120px;}.home-song-copy{padding:12px;}.home-song-copy h3{margin-bottom:5px;}.home-song-copy p{line-height:1.65;}}
 </style>
 </head>
     <body id="site-top">
@@ -513,6 +555,7 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
         </div>    
         </header>
 <main id="site-main" tabindex="-1" aria-label="歌手介紹與音樂作品">
+<div id="home-reading-progress" aria-hidden="true"><span></span></div>
         <div class="container mt-5 mb-5">
             <div class="row artist-panel artist-profile course-reveal">
                 <div class="col-md-6 artist-copy">
@@ -529,11 +572,20 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
  </dl>
  <h2 class="profile-countdown-title"><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=B5481A3819A29230" target="_blank" rel="noopener noreferrer">2027 臺北跨年晚會</a></h2>
  <p class="artist-paragraph">12月31日台北跨年，倒數後演出50分鐘。實際演出安排以主辦單位公告為準。</p>
+<div class="home-newyear-countdown" aria-label="跨年倒數"><p class="home-countdown-label">距 2027 年元旦（臺灣時間）</p><div class="home-countdown-values" id="home-countdown-values" role="timer" aria-live="off"><div><strong id="home-countdown-days">--</strong><span>天</span></div><div><strong id="home-countdown-hours">--</strong><span>小時</span></div><div><strong id="home-countdown-minutes">--</strong><span>分鐘</span></div><div><strong id="home-countdown-seconds">--</strong><span>秒</span></div></div><p class="home-countdown-finished" id="home-countdown-finished" hidden>2027 新年快樂！</p></div>
  
  
  </div>
  <div class="col-md-6 artist-photo"><div class="profile-photo-frame"><img src="https://keedan.com/track/files/2021/06/210615_plain-me_captain-22.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images.jpg';"  class="img-fluid" loading="lazy" decoding="async" alt="盧廣仲彈奏木吉他" title="圖片來源：KEEDAN / plain-me"></div></div>
 </div>
+<section class="home-history course-reveal" id="music-history" aria-labelledby="home-history-title">
+<div class="home-editorial-heading"><h2 id="home-history-title">音樂歷程</h2></div>
+<div class="home-history-layout"><ol class="home-history-timeline">
+<li><time datetime="2008">2008</time><h3><a href="https://www.team-ear.com/release_detail.php?id=95" target="_blank" rel="noopener noreferrer">100種生活</a></h3><p>發行首張個人專輯，將生活觀察寫成音樂。</p></li>
+<li><time datetime="2009">2009</time><h3><a href="https://tcmb.culture.tw/zh-tw/detail?id=507560&amp;indexCode=Culture_Object" target="_blank" rel="noopener noreferrer">金曲獎</a></h3><p>獲最佳新人與最佳作曲人兩項獎肯定。</p></li>
+<li><time datetime="2020">2020</time><h3><a href="https://www.cna.com.tw/news/firstnews/202011210239.aspx" target="_blank" rel="noopener noreferrer">影視音樂</a></h3><p>〈刻在我心底的名字〉獲金馬獎最佳原創電影歌曲。</p></li>
+<li><time datetime="2025">2025</time><h3><a href="https://www.team-ear.com/release_detail.php?id=3810" target="_blank" rel="noopener noreferrer">傷心早餐店</a></h3><p>推出翻唱情歌專輯，嘗試不同的音樂風格。</p></li>
+</ol><div class="home-history-portrait"><img src="https://www.team-ear.com/source/News/2022/%E5%A4%A7%E6%B8%AF/276312138_439816251228290_2797985545231404407_n.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(5).jpg';this.alt='盧廣仲形象照';this.removeAttribute('title');" class="img-fluid" loading="lazy" decoding="async" alt="盧廣仲手抱木吉他微笑" title="照片來源：添翼音樂｜盧廣仲 × 我們回家吧" style="object-position:50% 42%;"></div></div></section>
 <section class="event-info-layout" aria-labelledby="event-ticket-title">
   <article class="event-ticket">
     <header class="event-ticket-head">
@@ -561,29 +613,23 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
   </div>
 </section>    
         </div> 
-        <div class="container">
-            <div class="row artist-panel career-editorial course-reveal">
- <div class="col-md-6 artist-copy">
- 
- 
- <h2 id="a2">音樂與日常</h2>
- <div class="career-item song-blue"><h3 class="artist-subheading">幾分之幾</h3><p class="artist-paragraph">這首歌寫的是<span class="song-accent">相遇、想念和陪伴</span>，也適合在安靜的時候聆聽。</p></div>
- <div class="career-item song-teal"><h3 class="artist-subheading">刻在我心底的名字</h3><p class="artist-paragraph">歌曲描述<span class="song-accent">青春時期的感情與遺憾</span>，是同名電影的主題曲。</p></div>
- <div class="career-item song-gold"><h3 class="artist-subheading">早安，晨之美！</h3><p class="artist-paragraph">以<span class="song-accent">早餐</span>為題材，節奏輕快，是盧廣仲具有代表性的歌曲之一。</p></div>
- </div>
- <div class="col-md-6 artist-photo beach-portrait"><img src="https://www.team-ear.com/source/News/2022/%E5%A4%A7%E6%B8%AF/276312138_439816251228290_2797985545231404407_n.jpg" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='4b/images%20(5).jpg';this.alt='盧廣仲形象照';this.removeAttribute('title');" class="img-fluid" loading="lazy" decoding="async" alt="盧廣仲手抱木吉他微笑" title="照片來源：添翼音樂｜盧廣仲 × 我們回家吧" style="object-position:50% 42%;"></div>
- </div>
-        </div>   
+        <section class="container home-songs course-reveal" aria-labelledby="a2">
+<div class="home-editorial-heading"><h2 id="a2">音樂與日常</h2></div>
+<div class="home-songs-grid">
+<article class="home-song-card song-blue"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/HQ_mU73VhEQ/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/HQ_mU73VhEQ/hqdefault.jpg" alt="〈幾分之幾〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>幾分之幾</span></div><div class="home-song-copy"><h3 class="artist-subheading">幾分之幾</h3><p class="artist-paragraph">這首歌寫的是<span class="song-accent">相遇、想念和陪伴</span>，也適合在安靜的時候聆聽。</p></div></article>
+<article class="home-song-card song-teal"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/m78lJuzftcc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/m78lJuzftcc/hqdefault.jpg" alt="〈刻在我心底的名字〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>刻在我心底的名字</span></div><div class="home-song-copy"><h3 class="artist-subheading">刻在我心底的名字</h3><p class="artist-paragraph">歌曲描述<span class="song-accent">青春時期的感情與遺憾</span>，是同名電影的主題曲。</p></div></article>
+<article class="home-song-card song-gold"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/jAlWCr5cIjE/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/jAlWCr5cIjE/hqdefault.jpg" alt="〈早安，晨之美！〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>早安，晨之美！</span></div><div class="home-song-copy"><h3 class="artist-subheading">早安，晨之美！</h3><p class="artist-paragraph">以<span class="song-accent">早餐</span>為題材，節奏輕快，是盧廣仲具有代表性的歌曲之一。</p></div></article>
+</div></section>
         <div class="container mt-5 mb-5 music-section">
             <div class="row align-items-start gy-4">
-                <div class="col-md-6 music-list-column">
+                <div class="col-12 music-list-column">
                     <ol id="music-videos" aria-label="盧廣仲精選音樂影片">
                         <li><a class="course-song-link" href="https://www.youtube.com/watch?v=HQ_mU73VhEQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>盧廣仲－幾分之幾</a></li>
                         <li><a class="course-song-link" href="https://www.youtube.com/watch?v=m78lJuzftcc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>盧廣仲－刻在我心底的名字</a></li>
                         <li><a class="course-song-link" href="https://www.youtube.com/watch?v=jAlWCr5cIjE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>盧廣仲－早安，晨之美！</a></li>
                     </ol>
                 </div>
-                <div class="col-md-6">
+                <div class="col-12">
                     <figure class="mb-0 course-reveal" id="golden-hits">
                     <div class="original-player-overlay"><iframe class="fish-mv-player" src="https://www.youtube.com/embed/ybfWYpYhTQQ?playsinline=1" title="盧廣仲 Crowd Lu《魚仔 He-R》官方 MV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
                     
@@ -730,5 +776,16 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
 </script>
 
 
+<script id="home-visible-editorial-behavior">
+(function(){
+ var bar=document.querySelector("#home-reading-progress span");
+ function progress(){var root=document.documentElement,max=root.scrollHeight-root.clientHeight,fraction=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;bar.style.transform="scaleX("+fraction+")";}
+ if(bar){window.addEventListener("scroll",progress,{passive:true});window.addEventListener("resize",progress);window.addEventListener("load",progress);progress();}
+ var target=Date.parse("2027-01-01T00:00:00+08:00"),timer=null;
+ function tick(){var seconds=Math.max(0,Math.ceil((target-Date.now())/1000)),values=[Math.floor(seconds/86400),Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60];["days","hours","minutes","seconds"].forEach(function(name,index){document.getElementById("home-countdown-"+name).textContent=String(values[index]).padStart(2,"0");});if(seconds===0){document.getElementById("home-countdown-values").hidden=true;document.getElementById("home-countdown-finished").hidden=false;if(timer!==null)clearInterval(timer);}}
+ if(document.getElementById("home-countdown-values")){tick();if(Date.now()<target)timer=setInterval(tick,1000);}
+ document.querySelectorAll(".home-song-photo img").forEach(function(img){function recover(){if(img.dataset.fallback&&!img.dataset.retried){img.dataset.retried="1";img.src=img.dataset.fallback;return;}img.hidden=true;img.nextElementSibling.hidden=false;}function check(){if(img.naturalWidth<240)recover();}img.addEventListener("error",recover);img.addEventListener("load",check);if(img.complete)check();});
+}());
+</script>
 </body>
 </html>
