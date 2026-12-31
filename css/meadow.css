@@ -1,0 +1,40 @@
+/* 手機選單：風中的草坡 */
+@media (max-width:991.98px) {
+  header.container > nav.navbar.bg789 {
+    --meadow:url("../images/menu-meadow.webp");
+    isolation:isolate;
+    background:#72cfff var(--meadow) center top / 110% 100% no-repeat;
+    border-color:#c1e4fa;
+  }
+  header.container > nav.navbar.bg789::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:var(--meadow) center top / 110% 100% no-repeat;
+    -webkit-mask-image:linear-gradient(black 42%,transparent 59%);
+    mask-image:linear-gradient(black 42%,transparent 59%);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    header.container > nav.navbar.bg789:has(.navbar-collapse.show)::before {
+      animation:meadow-clouds 24s ease-in-out infinite alternate;
+    }
+    @keyframes meadow-clouds {to{background-position:95% top}}
+  }
+  header.container > nav.navbar.bg789 .navbar-collapse {min-width:0}
+  header.container > nav.navbar.bg789 .navbar-nav{
+    margin:10px 0 12px;padding:5px;gap:2px;border-radius:16px;
+    border:1px solid #ffffffbd;background:linear-gradient(100deg,#ffffffd9,#ffffff66);
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  }
+  header.container > nav.navbar.bg789 .navbar-nav .nav-link{color:#103552;border-radius:11px}
+  header.container > nav.navbar.bg789 .navbar-nav .nav-link:is(.active,:hover,:focus-visible,[aria-current="page"]){
+    background:#ffffffe3;color:#075d94;
+  }
+  header.container > nav.navbar.bg789 .navbar-nav .dropdown-menu{background:#ffffffed;border:0;border-radius:11px}
+  header.container > nav.navbar.bg789 .dropdown-menu li:nth-child(n) .dropdown-item{color:#123c60;background:transparent}
+  header.container > nav.navbar.bg789 .dropdown-menu li:nth-child(n) .dropdown-item:is(:hover,:focus){background:#dff3ff}
+  header.container > nav.navbar.bg789 #site-search-form{margin-bottom:clamp(48px,14vw,76px)}
+  header.container > nav.navbar.bg789 #site-search-form .course-search-wrap{min-width:0;flex:1}
+  header.container > nav.navbar.bg789 #site-search-form .form-control{background:#fffffff2;border-color:white;border-radius:11px;min-height:44px}
+  header.container > nav.navbar.bg789 #site-search-form .btn[type="submit"]{background:#066da9;color:white;border:1px solid #ffffff99;border-radius:11px;min-height:44px}
+  header.container > nav.navbar.bg789 #site-search-form .btn[type="submit"]:is(:hover,:focus-visible){background:#064976}
+  header.container > nav.navbar.bg789 .navbar-toggler{background:#ffffffe0;border-color:white}
+}
