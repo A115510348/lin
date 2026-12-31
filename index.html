@@ -490,6 +490,34 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
 @media(max-width:991.98px){.home-history-layout{grid-template-columns:minmax(0,1fr);gap:14px;}.home-history-portrait{max-width:100%;height:clamp(140px,28vw,230px);}.home-history-portrait img{max-height:none;min-height:0;object-position:50% 42%;}}
 @media(max-width:767.98px){.home-editorial-heading{margin-bottom:16px;gap:12px;}.home-history-timeline{grid-template-columns:minmax(0,1fr);border-left:2px solid #879778;padding-left:16px;margin-left:5px;}.home-history-timeline li{border-top:0;padding:0 0 19px 4px;}.home-history-timeline li:last-child{padding-bottom:0;}.home-history-timeline li::before{left:-23px;top:5px;}.home-history-timeline time{margin-bottom:3px;}.home-history-timeline h3{margin-bottom:3px;}.home-history-portrait{height:clamp(150px,48vw,240px);}.home-songs-grid{grid-template-columns:minmax(0,1fr);gap:12px;}.home-song-card{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);}.home-song-photo{aspect-ratio:auto;height:100%;min-height:120px;}.home-song-copy{padding:12px;}.home-song-copy h3{margin-bottom:5px;}.home-song-copy p{line-height:1.65;}}
 </style>
+<style>
+#site-main .artist-panel.artist-profile{background:linear-gradient(135deg,#f0f8ff,#fffff7 55%,#fff1cc);border:1px solid #d8e5ed;border-radius:23px}
+#site-main .artist-profile #a1{font-family:"Noto Serif TC","Songti TC",serif;color:#133653;letter-spacing:.08em;margin:0 0 3px;font-weight:800}
+#site-main .artist-profile .artist-english{color:#116681;font-size:16px;letter-spacing:.07em;margin:0 0 17px}
+#site-main .artist-english em{font:italic bold 23px Georgia,serif;margin-right:12px;letter-spacing:0}
+#site-main .artist-profile .artist-tagline{color:#183950;font-size:clamp(16px,1.2vw,19px);line-height:1.8;font-weight:500;text-align:left;margin:0}
+#site-main .artist-tagline b{background:linear-gradient(transparent 63%,#ffe28c 63%);font-weight:700}
+#site-main .artist-profile .profile-facts>div{border-bottom:1px solid #203c511a;display:grid;grid-template-columns:4.1em 1fr;gap:6px;padding:8px 0;line-height:1.6;font-size:14px}
+#site-main .profile-facts dt{color:#156681;font-weight:700;letter-spacing:.12em}
+#site-main .profile-facts dd{color:#243f56;font-weight:500;margin:0}
+#lin-stage{isolation:isolate;position:relative;overflow:hidden;border-radius:18px;padding:22px 18px;color:white;background:radial-gradient(ellipse at 100% 110%,#695ea0,transparent 65%),linear-gradient(130deg,#10223f,#144873);text-align:left}
+#lin-stage small{display:block;font:600 12px/1.6 system-ui;letter-spacing:.1em;color:#a8eaff}
+#lin-stage h2{color:#fff4c1!important;font:700 clamp(21px,2vw,29px)/1.4 "Songti TC",serif;margin:6px 0;text-align:left;letter-spacing:.035em}
+#lin-stage p{color:#f3f9ff!important;font:400 14px/1.7 system-ui;margin:5px 0 0;text-align:left}
+#lin-stage a{display:inline-block;font-size:13px;color:#ffe292!important;text-decoration:underline;text-underline-offset:4px;padding:9px 0 2px}
+#lin-stage .home-countdown-values{margin:18px 0 8px;gap:5px}
+#lin-stage .home-countdown-values div{border:1px solid #ffffff26;border-radius:10px;padding:10px 0 7px;background:#fff1}
+#lin-stage .home-countdown-values strong{color:#fff;font:bold clamp(23px,4vw,36px)/1.2 system-ui;font-variant-numeric:tabular-nums}
+#lin-stage .home-countdown-values span{color:#d2ecff;font-size:12px}
+#lin-stage i{position:absolute;z-index:-1;right:-22px;top:-23px;width:118px;height:118px;background:repeating-conic-gradient(#ffe180 0deg 2deg,transparent 2deg 15deg);mask-image:radial-gradient(transparent 19%,black 20% 43%,transparent 45% 53%,black 54% 58%,transparent 59%);opacity:.45}
+#lin-stage.greet{background:linear-gradient(120deg,#15214a,#604789);padding-block:32px}
+#lin-stage.greet h2{font-size:clamp(25px,2.7vw,36px)}
+#lin-stage.greet i{animation:linBloom 1.6s ease-out 3}
+#lin-stage.greet i+i{top:auto;bottom:-43px;right:24%;animation-delay:.45s;background:repeating-conic-gradient(#84e9ff 0deg 3deg,transparent 3deg 20deg)}
+@keyframes linBloom{0%{transform:scale(.1);opacity:0}35%{opacity:.9}100%{transform:scale(1.15);opacity:.18}}
+@media(prefers-reduced-motion:reduce){#lin-stage.greet i{animation:none}}
+[id^=lin-song-]{scroll-margin-top:105px}
+</style>
 </head>
     <body id="site-top">
 <a class="site-skip-link" href="#site-main">跳至主要內容</a>
@@ -562,17 +590,21 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
  
  
  <h1 id="a1">盧廣仲</h1>
- <p class="artist-english">Crowd Lu｜小隊長</p>
- <p class="artist-tagline">盧廣仲的音樂以吉他創作與生活題材為特色。</p>
+ <p class="artist-english"><em>Crowd Lu</em>小隊長</p>
+ <p class="artist-tagline">從〈早安，晨之美！〉的早餐，到〈魚仔〉裡的思念，盧廣仲用一把木吉他，把<b>日子唱成了歌</b>。</p>
  <dl id="b1" class="profile-facts">
-  <div><dt>出生：</dt><dd>1985年7月15日，台南仁德。</dd></div>
-  <div><dt>求學：</dt><dd>聖約翰科技大學企業管理系碩士。</dd></div>
-  <div><dt>成就：</dt><dd>金曲、金馬、金鐘三金大滿貫。</dd></div>
-  <div><dt>特色：</dt><dd>黑框眼鏡、短褲、木吉他與早餐。</dd></div>
+  <div><dt>出生</dt><dd>1985 年 7 月 15 日 · 臺南仁德</dd></div>
+  <div><dt>求學</dt><dd>聖約翰科技大學企業管理系碩士</dd></div>
+  <div><dt>成就</dt><dd>金曲、金馬、金鐘三金大滿貫</dd></div>
+  <div><dt>特色</dt><dd>黑框眼鏡、短褲、木吉他與早餐</dd></div>
  </dl>
- <h2 class="profile-countdown-title"><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=B5481A3819A29230" target="_blank" rel="noopener noreferrer">2027 臺北跨年晚會</a></h2>
- <p class="artist-paragraph">12月31日台北跨年，倒數後演出50分鐘。實際演出安排以主辦單位公告為準。</p>
-<div class="home-newyear-countdown" aria-label="跨年倒數"><p class="home-countdown-label">距 2027 年元旦（臺灣時間）</p><div class="home-countdown-values" id="home-countdown-values" role="timer" aria-live="off"><div><strong id="home-countdown-days">--</strong><span>天</span></div><div><strong id="home-countdown-hours">--</strong><span>小時</span></div><div><strong id="home-countdown-minutes">--</strong><span>分鐘</span></div><div><strong id="home-countdown-seconds">--</strong><span>秒</span></div></div><p class="home-countdown-finished" id="home-countdown-finished" hidden>2027 新年快樂！</p></div>
+ <section id="lin-stage" aria-label="小隊長的音樂日曆">
+ <i aria-hidden="true"></i><small>臺灣時間 · 12 月 31 日</small>
+ <h2>一起倒數，迎接 2027</h2>
+ <p>今年最後一首歌，你想留給誰？</p>
+ <div class="home-countdown-values" id="home-countdown-values" role="timer" aria-live="off"><div><strong id="home-countdown-days">--</strong><span>天</span></div><div><strong id="home-countdown-hours">--</strong><span>小時</span></div><div><strong id="home-countdown-minutes">--</strong><span>分鐘</span></div><div><strong id="home-countdown-seconds">--</strong><span>秒</span></div></div>
+ <a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=B5481A3819A29230" target="_blank" rel="noopener noreferrer">臺北跨年晚會公告 ↗</a>
+ </section>
  
  
  </div>
@@ -616,9 +648,9 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
         <section class="container home-songs course-reveal" aria-labelledby="a2">
 <div class="home-editorial-heading"><h2 id="a2">音樂與日常</h2></div>
 <div class="home-songs-grid">
-<article class="home-song-card song-blue"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/HQ_mU73VhEQ/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/HQ_mU73VhEQ/hqdefault.jpg" alt="〈幾分之幾〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>幾分之幾</span></div><div class="home-song-copy"><h3 class="artist-subheading">幾分之幾</h3><p class="artist-paragraph">這首歌寫的是<span class="song-accent">相遇、想念和陪伴</span>，也適合在安靜的時候聆聽。</p></div></article>
-<article class="home-song-card song-teal"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/m78lJuzftcc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/m78lJuzftcc/hqdefault.jpg" alt="〈刻在我心底的名字〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>刻在我心底的名字</span></div><div class="home-song-copy"><h3 class="artist-subheading">刻在我心底的名字</h3><p class="artist-paragraph">歌曲描述<span class="song-accent">青春時期的感情與遺憾</span>，是同名電影的主題曲。</p></div></article>
-<article class="home-song-card song-gold"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/jAlWCr5cIjE/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/jAlWCr5cIjE/hqdefault.jpg" alt="〈早安，晨之美！〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>早安，晨之美！</span></div><div class="home-song-copy"><h3 class="artist-subheading">早安，晨之美！</h3><p class="artist-paragraph">以<span class="song-accent">早餐</span>為題材，節奏輕快，是盧廣仲具有代表性的歌曲之一。</p></div></article>
+<article id="lin-song-blue" class="home-song-card song-blue"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/HQ_mU73VhEQ/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/HQ_mU73VhEQ/hqdefault.jpg" alt="〈幾分之幾〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>幾分之幾</span></div><div class="home-song-copy"><h3 class="artist-subheading">幾分之幾</h3><p class="artist-paragraph">這首歌寫的是<span class="song-accent">相遇、想念和陪伴</span>，也適合在安靜的時候聆聽。</p></div></article>
+<article id="lin-song-teal" class="home-song-card song-teal"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/m78lJuzftcc/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/m78lJuzftcc/hqdefault.jpg" alt="〈刻在我心底的名字〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>刻在我心底的名字</span></div><div class="home-song-copy"><h3 class="artist-subheading">刻在我心底的名字</h3><p class="artist-paragraph">歌曲描述<span class="song-accent">青春時期的感情與遺憾</span>，是同名電影的主題曲。</p></div></article>
+<article id="lin-song-gold" class="home-song-card song-gold"><div class="home-song-photo"><img src="https://i.ytimg.com/vi/jAlWCr5cIjE/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/jAlWCr5cIjE/hqdefault.jpg" alt="〈早安，晨之美！〉影片縮圖" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="home-song-photo-fallback" hidden>早安，晨之美！</span></div><div class="home-song-copy"><h3 class="artist-subheading">早安，晨之美！</h3><p class="artist-paragraph">以<span class="song-accent">早餐</span>為題材，節奏輕快，是盧廣仲具有代表性的歌曲之一。</p></div></article>
 </div></section>
         <div class="container mt-5 mb-5 music-section">
             <div class="row align-items-start gy-4">
@@ -676,7 +708,7 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
     <script>
 (function () {
     "use strict";
-    var entries = [{"title":"介紹盧廣仲","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 黑框眼鏡 台南 金曲獎 100種生活 2026 2027 台北跨年 臺北跨年 12月31日 50分鐘 出生 生日 1985 7月15日 仁德 淡江大學 西班牙語文學系 聖約翰科技大學 企業管理系 碩士 求學 學歷 畢業 興趣 慢跑 籃球 寫歌 吉他 巨蟹座 三金 大滿貫 金馬 金鐘 短褲 對啊對啊 幾分之幾 刻在我心底的名字","body":"藝人介紹 盧廣仲 Crowd Lu 小隊長 盧廣仲的音樂以吉他創作與生活題材為特色。 出生：1985年7月15日，台南仁德。 求學：聖約翰科技大學企業管理系碩士。 成就：金曲、金馬、金鐘三金大滿貫。 特色：黑框眼鏡、短褲、木吉他與早餐。 2027 臺北跨年晚會 12月31日台北跨年，倒數後演出50分鐘。"},{"title":"活動資訊與實踐大學","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 實踐大學 旗山轉運站 Google Map 地圖 導航 見面會 簽唱會 早餐 活动 地图 导航","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 實踐大學 交通方式 請參考 Google Map 導航 Google Map 導航"},{"title":"音樂與日常","href":"index.html#a2","words":"音樂 音乐 風格 創作 靈感 民謠 搖滾 爵士 藍調 舞台 演唱會 吉他 演藝 代表歌曲與演藝經歷 音樂與希望 音樂與生活 幾分之幾 刻在我心底的名字 早安晨之美 早安，晨之美 音樂與日常 音樂和生活","body":"音樂與日常 幾分之幾 這首歌寫的是相遇、想念和陪伴，也適合在安靜的時候聆聽。 刻在我心底的名字 歌曲描述青春時期的感情與遺憾，是同名電影的主題曲。 早安，晨之美！ 以早餐為題材，節奏輕快，是盧廣仲具有代表性的歌曲之一。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 幾分之幾 几分之几 You Complete Me 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【幾分之幾 You Complete Me】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 Threads 串文 社群 @linshibinyyds","body":"連絡資訊 845 高雄市內門區大學路200號 林仕斌的 LINE Threads @linshibinyyds"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"沿著河口湖畔散步，欣賞湖面、富士山與春日櫻花交織的景色。 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"走進富士山周邊的湖泊與自然景觀，隨著季節變化探索不同的花景與山色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
+    var entries = [{"title":"介紹盧廣仲","href":"index.html#a1","words":"盧廣仲 Crowd Lu 小隊長 个人簡介 個人介紹 個人简介 特色 歌手 演員 早餐 黑框眼鏡 台南 金曲獎 100種生活 2026 2027 台北跨年 臺北跨年 12月31日 新年快樂 出生 生日 1985 7月15日 仁德 淡江大學 西班牙語文學系 聖約翰科技大學 企業管理系 碩士 求學 學歷 畢業 興趣 慢跑 籃球 寫歌 吉他 巨蟹座 三金 大滿貫 金馬 金鐘 短褲 對啊對啊 幾分之幾 刻在我心底的名字","body":"藝人介紹 盧廣仲 Crowd Lu 小隊長 盧廣仲的音樂以吉他創作與生活題材為特色。 出生：1985年7月15日，台南仁德。 求學：聖約翰科技大學企業管理系碩士。 成就：金曲、金馬、金鐘三金大滿貫。 特色：黑框眼鏡、短褲、木吉他與早餐。 2027 臺北跨年晚會 12月31日台北跨年，倒數後演出50分鐘。"},{"title":"活動資訊與實踐大學","href":"index.html#event-info","words":"活動 日期 時間 2026年12月7日 12月7日 09:00 12:00 地點 實踐大學 旗山轉運站 Google Map 地圖 導航 見面會 簽唱會 早餐 活动 地图 导航","body":"活動日期 2026年12月7日 活動時間 09:00 ~ 12:00 早餐見面會暨簽唱會地點 實踐大學 交通方式 請參考 Google Map 導航 Google Map 導航"},{"title":"音樂與日常","href":"index.html#a2","words":"音樂 音乐 風格 創作 靈感 民謠 搖滾 爵士 藍調 舞台 演唱會 吉他 演藝 代表歌曲與演藝經歷 音樂與希望 音樂與生活 幾分之幾 刻在我心底的名字 早安晨之美 早安，晨之美 音樂與日常 音樂和生活","body":"音樂與日常 幾分之幾 這首歌寫的是相遇、想念和陪伴，也適合在安靜的時候聆聽。 刻在我心底的名字 歌曲描述青春時期的感情與遺憾，是同名電影的主題曲。 早安，晨之美！ 以早餐為題材，節奏輕快，是盧廣仲具有代表性的歌曲之一。"},{"title":"音樂影片與 MV","href":"index.html#music-videos","words":"影片 視頻 视频 MV YouTube 幾分之幾 几分之几 You Complete Me 刻在我心底的名字 早安，晨之美 早安 晨之美 播放 音樂 音乐","body":"盧廣仲 Crowd Lu【幾分之幾 You Complete Me】Official Music Video 盧廣仲 Crowd Lu【刻在我心底的名字 Your Name Engraved Herein】Official Music Video 盧廣仲 Crowd Lu【早安，晨之美！】Official Music Video"},{"title":"聯絡","href":"contact.html#contact-info","words":"聯絡 聯繫 联系 联络 小隊員 俱樂部 LINE 林仕斌 添加 好友 地址 高雄 內門 大學路 Threads 串文 社群 @linshibinyyds","body":"連絡資訊 845 高雄市內門區大學路200號 林仕斌的 LINE Threads @linshibinyyds"},{"title":"河口湖櫻花賞景之旅","href":"index2.html#fuji-trip-1","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 河口湖櫻花賞景之旅","body":"沿著河口湖畔散步，欣賞湖面、富士山與春日櫻花交織的景色。 導覽：富士山旅遊團隊 行程時間：4 小時 原價 NT$ 1600 NT$ 1200"},{"title":"新倉山五重塔之旅","href":"index2.html#fuji-trip-2","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 新倉山五重塔之旅","body":"登上新倉山，欣賞五重塔、櫻花與富士山的絕美景色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"},{"title":"富士山櫻花秘境之旅","href":"index2.html#fuji-trip-3","words":"商品 旅遊 行程 富士山 日本 櫻花 預約 富士山櫻花秘境之旅","body":"走進富士山周邊的湖泊與自然景觀，隨著季節變化探索不同的花景與山色。 導覽：富士山旅遊團隊 行程時間：8 小時 原價 NT$ 3200 NT$ 1600"}];
     var form = document.getElementById("site-search-form");
     var input = document.getElementById("site-search-input");
     var panel = document.getElementById("site-search-results");
@@ -781,9 +813,37 @@ footer.footer-16371 .nav-links li a:hover,footer.footer-16371 .nav-links li a:fo
  var bar=document.querySelector("#home-reading-progress span");
  function progress(){var root=document.documentElement,max=root.scrollHeight-root.clientHeight,fraction=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;bar.style.transform="scaleX("+fraction+")";}
  if(bar){window.addEventListener("scroll",progress,{passive:true});window.addEventListener("resize",progress);window.addEventListener("load",progress);progress();}
- var target=Date.parse("2027-01-01T00:00:00+08:00"),timer=null;
- function tick(){var seconds=Math.max(0,Math.ceil((target-Date.now())/1000)),values=[Math.floor(seconds/86400),Math.floor(seconds%86400/3600),Math.floor(seconds%3600/60),seconds%60];["days","hours","minutes","seconds"].forEach(function(name,index){document.getElementById("home-countdown-"+name).textContent=String(values[index]).padStart(2,"0");});if(seconds===0){document.getElementById("home-countdown-values").hidden=true;document.getElementById("home-countdown-finished").hidden=false;if(timer!==null)clearInterval(timer);}}
- if(document.getElementById("home-countdown-values")){tick();if(Date.now()<target)timer=setInterval(tick,1000);}
+ var stage=document.getElementById('lin-stage'), original=stage.innerHTML, mode='', wake;
+ function tick(){
+   clearTimeout(wake);
+   var now=Date.now(), local=new Date(now+28800000), year=local.getUTCFullYear(), hour=local.getUTCHours();
+   var next=Date.UTC(year+1,0,1)-28800000, left=Math.ceil((next-now)/1000);
+   var phase=local.getUTCMonth()===11?'count':local.getUTCMonth()===0&&local.getUTCDate()===1?'greet':hour>=5&&hour<12?'morning':hour>=12&&hour<18?'day':'night';
+   if(mode!==phase+year){
+     mode=phase+year;
+     stage.className=phase;
+     if(phase==='count'){
+       stage.innerHTML=original;
+       stage.querySelector('small').textContent='臺灣時間 · 距 '+(year+1)+' 年元旦';
+       stage.querySelector('h2').textContent='一起倒數，迎接 '+(year+1);
+       if(year!==2026)stage.querySelector('a').remove();
+     }else if(phase==='greet'){
+       stage.innerHTML='<i aria-hidden="true"></i><i aria-hidden="true"></i><small>01 / 01　元旦</small><h2>'+year+'，新年快樂！</h2><p>願你今年有空吃早餐，也有勇氣唱自己的歌。</p><a href="#lin-song-gold">新年第一首歌，早安，晨之美！ →</a>';
+     }else{
+       var choice={morning:['早晨','早安，晨之美！','替今天的第一口早餐，配一段輕快的吉他。','gold'],day:['午後','幾分之幾','走一段熟悉的路，想一個好久沒見的人。','blue'],night:['夜晚','刻在我心底的名字','留一首歌，給那些當時沒說出口的話。','teal']}[phase];
+       stage.innerHTML='<i aria-hidden="true"></i><small>今日選曲 · '+choice[0]+'</small><h2>'+choice[1]+'</h2><p>'+choice[2]+'</p><a href="#lin-song-'+choice[3]+'">看歌曲介紹 →</a>';
+     }
+   }
+   if(phase==='count'){
+     var values=[Math.floor(left/86400),Math.floor(left%86400/3600),Math.floor(left%3600/60),left%60];
+     ['days','hours','minutes','seconds'].forEach(function(k,i){document.getElementById('home-countdown-'+k).textContent=String(values[i]).padStart(2,'0');});
+   }
+   var step=phase==='count'?1000:60000;
+   wake=setTimeout(tick,step-now%step);
+ }
+ tick();
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+ window.addEventListener('pageshow',tick);
  document.querySelectorAll(".home-song-photo img").forEach(function(img){function recover(){if(img.dataset.fallback&&!img.dataset.retried){img.dataset.retried="1";img.src=img.dataset.fallback;return;}img.hidden=true;img.nextElementSibling.hidden=false;}function check(){if(img.naturalWidth<240)recover();}img.addEventListener("error",recover);img.addEventListener("load",check);if(img.complete)check();});
 }());
 </script>
