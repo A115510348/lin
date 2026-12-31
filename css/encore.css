@@ -1,0 +1,54 @@
+/* 晴空唱片行：三頁共用 */
+footer.footer-16371.bg-warning.encore{
+ --ink:#153855;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 50%,#fffdf3 24%,transparent 75%),linear-gradient(145deg,#c7eef5,#fff5ce 50%,#ffdbc1)!important;
+ border:0;border-radius:28px 28px 0 0;padding:clamp(42px,5vw,70px) 12px 24px!important;color:var(--ink);text-align:center
+}
+footer.encore::before,footer.encore::after{
+ content:"";position:absolute;display:block;z-index:-1;pointer-events:none;
+ width:clamp(210px,31vw,440px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#fff9e6 0 3%,var(--label) 3.5% 31%,transparent 31.5%),conic-gradient(transparent 8%,#b5f9ff45 17%,transparent 27% 58%,#b5f9ff45 67%,transparent 77%),repeating-radial-gradient(#152f48 0 3px,#30516c 3.5px 4px);
+ box-shadow:0 0 0 8px #fff9,0 0 0 10px var(--label)
+}
+footer.encore::before{--label:#fa8359;left:-12%;bottom:-39%}
+footer.encore::after{--label:#ffda58;right:-12%;top:-35%}
+footer.encore .cl-container,footer.encore .cl-row,footer.encore .cl-col-md-9{padding:0;margin:auto;width:100%;max-width:none;display:block}
+footer.encore .footer-site-logo.cl-mb-4{margin:0 0 18px!important;line-height:1.3}
+footer.footer-16371.encore .footer-site-logo a,footer.footer-16371.encore .footer-site-logo a:visited{
+ display:inline-block;color:var(--ink)!important;font:800 clamp(24px,6.3vw,42px)/1.3 "Noto Serif TC","Songti TC",serif;letter-spacing:.06em;
+ text-decoration:none!important;background:linear-gradient(transparent 73%,#ffda5b 73% 92%,transparent 92%);transform:rotate(-2deg)
+}
+footer.footer-16371.encore .nav-links.cl-mb-5{display:flex;justify-content:center;gap:clamp(12px,4vw,32px);padding:0;margin:0 0 22px!important}
+footer.footer-16371.encore .nav-links li a{display:inline-flex;align-items:center;min-height:42px;font:600 clamp(13px,3.5vw,16px)/1.4 system-ui;color:var(--ink)}
+footer.encore .social.cl-mb-4{margin:0 0 24px!important}
+footer.footer-16371.encore .social h3{display:flex;align-items:center;justify-content:center;gap:12px;font:italic bold 23px/1.3 Georgia,serif;letter-spacing:0;color:#165570;margin:0 0 14px;text-transform:none}
+footer.encore .social h3::before,footer.encore .social h3::after{content:"";height:1px;width:clamp(22px,8vw,70px);background:#29677a55}
+footer.footer-16371.encore .social ul{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2.5vw,16px);padding:0;margin:0}
+footer.footer-16371.encore .social ul li{padding:0;margin:0;display:block}
+footer.encore .in{--tone:#a72b60;--disc:#ffdbeb}
+footer.encore .fb{--tone:#264db4;--disc:#dce6ff}
+footer.encore .tw{--tone:#036994;--disc:#d2f5ff}
+footer.encore .pin{--tone:#b12435;--disc:#ffded1}
+footer.encore .dr{--tone:#96368c;--disc:#f2dcff}
+footer.footer-16371.encore .social ul li a{
+ display:grid;place-items:center;width:clamp(44px,11.7vw,55px);aspect-ratio:1;line-height:1;border-radius:50%;background:var(--disc);
+ border:2px solid #fff;box-shadow:0 3px 0 #15385525,inset 0 0 0 3px var(--disc),inset 0 0 0 4px #15385518;
+ transition:transform .2s ease
+}
+footer.footer-16371.encore .social ul li a span{display:grid;place-items:center;color:var(--tone)!important}
+footer.footer-16371.encore .social ul li a .cl-icon{width:21px;height:21px;fill:currentColor}
+footer.encore .social a:is(:hover,:focus-visible){transform:translateY(-4px) rotate(-8deg)}
+footer.encore a:focus-visible{outline:3px solid #15628a;outline-offset:3px}
+footer.footer-16371.encore .copyright p small{color:#3a566b;font:500 12px/1.5 system-ui;letter-spacing:.025em}
+@media(max-width:900px){
+ footer.encore::before,footer.encore::after{width:168px}
+ footer.encore::before{left:-107px;bottom:-75px}
+ footer.encore::after{right:-105px;top:-83px}
+ footer.footer-16371.encore .copyright{padding-inline:39px;text-wrap:balance}
+}
+@media(max-width:480px){
+ footer.encore::before{left:-133px;bottom:-86px}
+ footer.encore::after{right:-128px;top:-104px}
+ footer.footer-16371.encore .copyright{padding-inline:20px}
+}
+@media(prefers-reduced-motion:reduce){footer.encore .social a{transition:none!important;transform:none!important}}
