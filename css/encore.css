@@ -1,54 +1,65 @@
-/* 晴空唱片行：三頁共用 */
+/* 雲端音波 — 三頁共用 */
 footer.footer-16371.bg-warning.encore{
- --ink:#153855;position:relative;isolation:isolate;overflow:hidden;
- background:radial-gradient(ellipse at 50% 50%,#fffdf3 24%,transparent 75%),linear-gradient(145deg,#c7eef5,#fff5ce 50%,#ffdbc1)!important;
- border:0;border-radius:28px 28px 0 0;padding:clamp(42px,5vw,70px) 12px 24px!important;color:var(--ink);text-align:center
+ --ink:#162e54;--blue:#225fd2;--sub:#43617f;--rule:#244d851f;
+ position:relative;isolation:isolate;overflow:hidden;border:0;border-radius:0;
+ background:radial-gradient(ellipse 55% 54% at 84% 44%,#c5f3ffab,transparent),
+ radial-gradient(ellipse 65% 44% at 14% 47%,#d4e2ffbd,transparent),
+ linear-gradient(180deg,#fbfdff,#ebf6ff 56%,#f9fcff)!important;
+ padding:clamp(36px,5vw,68px) clamp(16px,5vw,74px) 22px!important;color:var(--ink);
+ border-top:1px solid #bddaf0;
 }
-footer.encore::before,footer.encore::after{
- content:"";position:absolute;display:block;z-index:-1;pointer-events:none;
- width:clamp(210px,31vw,440px);aspect-ratio:1;border-radius:50%;
- background:radial-gradient(circle,#fff9e6 0 3%,var(--label) 3.5% 31%,transparent 31.5%),conic-gradient(transparent 8%,#b5f9ff45 17%,transparent 27% 58%,#b5f9ff45 67%,transparent 77%),repeating-radial-gradient(#152f48 0 3px,#30516c 3.5px 4px);
- box-shadow:0 0 0 8px #fff9,0 0 0 10px var(--label)
+footer.encore .cl-container,footer.encore .cl-row,footer.encore .cl-col-md-9{
+ display:block;float:none;width:100%;max-width:none;padding:0;margin:0 auto
 }
-footer.encore::before{--label:#fa8359;left:-12%;bottom:-39%}
-footer.encore::after{--label:#ffda58;right:-12%;top:-35%}
-footer.encore .cl-container,footer.encore .cl-row,footer.encore .cl-col-md-9{padding:0;margin:auto;width:100%;max-width:none;display:block}
-footer.encore .footer-site-logo.cl-mb-4{margin:0 0 18px!important;line-height:1.3}
+footer.encore .cl-col-md-9.cl-text-center{
+ display:grid;grid-template-columns:1fr auto;grid-template-areas:"name social" "nav social" "credit credit";
+ gap:10px 24px;align-items:center;text-align:left!important
+}
+footer.encore .footer-site-logo.cl-mb-4{grid-area:name;margin:0!important;line-height:1.25}
 footer.footer-16371.encore .footer-site-logo a,footer.footer-16371.encore .footer-site-logo a:visited{
- display:inline-block;color:var(--ink)!important;font:800 clamp(24px,6.3vw,42px)/1.3 "Noto Serif TC","Songti TC",serif;letter-spacing:.06em;
- text-decoration:none!important;background:linear-gradient(transparent 73%,#ffda5b 73% 92%,transparent 92%);transform:rotate(-2deg)
+ color:var(--ink)!important;font:650 clamp(26px,3vw,40px)/1.3 system-ui,"PingFang TC",sans-serif;
+ letter-spacing:.05em;text-decoration:none!important;display:inline-flex;align-items:center
 }
-footer.footer-16371.encore .nav-links.cl-mb-5{display:flex;justify-content:center;gap:clamp(12px,4vw,32px);padding:0;margin:0 0 22px!important}
-footer.footer-16371.encore .nav-links li a{display:inline-flex;align-items:center;min-height:42px;font:600 clamp(13px,3.5vw,16px)/1.4 system-ui;color:var(--ink)}
-footer.encore .social.cl-mb-4{margin:0 0 24px!important}
-footer.footer-16371.encore .social h3{display:flex;align-items:center;justify-content:center;gap:12px;font:italic bold 23px/1.3 Georgia,serif;letter-spacing:0;color:#165570;margin:0 0 14px;text-transform:none}
-footer.encore .social h3::before,footer.encore .social h3::after{content:"";height:1px;width:clamp(22px,8vw,70px);background:#29677a55}
-footer.footer-16371.encore .social ul{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2.5vw,16px);padding:0;margin:0}
-footer.footer-16371.encore .social ul li{padding:0;margin:0;display:block}
-footer.encore .in{--tone:#a72b60;--disc:#ffdbeb}
-footer.encore .fb{--tone:#264db4;--disc:#dce6ff}
-footer.encore .tw{--tone:#036994;--disc:#d2f5ff}
-footer.encore .pin{--tone:#b12435;--disc:#ffded1}
-footer.encore .dr{--tone:#96368c;--disc:#f2dcff}
+footer.encore .footer-site-logo a::before{
+ content:"";width:29px;height:31px;margin-right:13px;flex:none;
+ background:linear-gradient(145deg,#14b9d5,#275bdf);
+ clip-path:polygon(0 40%,10% 40%,10% 60%,0 60%,0 40%,22% 40%,22% 20%,32% 20%,32% 80%,22% 80%,22% 40%,45% 40%,45% 0,55% 0,55% 100%,45% 100%,45% 40%,68% 40%,68% 22%,78% 22%,78% 78%,68% 78%,68% 40%,90% 40%,100% 40%,100% 60%,90% 60%,90% 40%)
+}
+footer.footer-16371.encore .fan-footer-separator{color:#4388cf}
+footer.footer-16371.encore .nav-links.cl-mb-5{grid-area:nav;display:flex;justify-content:flex-start;gap:clamp(14px,2.6vw,30px);margin:0!important;padding:0}
+footer.footer-16371.encore .nav-links li a{display:flex;align-items:center;min-height:44px;font:500 clamp(14px,1.3vw,16px)/1.4 system-ui;color:var(--sub)}
+footer.footer-16371.encore .social.cl-mb-4{grid-area:social;margin:0!important;text-align:right}
+footer.footer-16371.encore .social h3{font:500 17px/1.3 system-ui;letter-spacing:.035em;color:var(--ink);text-transform:none;margin:0 0 12px}
+footer.footer-16371.encore .social ul{
+ display:inline-flex;align-items:center;justify-content:center;gap:clamp(3px,1vw,10px);padding:4px 7px;margin:0;
+ border:1px solid #fff;border-radius:20px;background:#ffffffa8;
+ box-shadow:0 8px 25px #2f679610,inset 0 1px 3px #fff;backdrop-filter:blur(14px)
+}
+footer.footer-16371.encore .social ul li{display:block;margin:0;padding:0}
 footer.footer-16371.encore .social ul li a{
- display:grid;place-items:center;width:clamp(44px,11.7vw,55px);aspect-ratio:1;line-height:1;border-radius:50%;background:var(--disc);
- border:2px solid #fff;box-shadow:0 3px 0 #15385525,inset 0 0 0 3px var(--disc),inset 0 0 0 4px #15385518;
- transition:transform .2s ease
+ display:grid;place-items:center;width:44px;height:44px;color:#244776!important;background:none;
+ line-height:1;border-radius:14px;transition:background-color .2s,color .2s,transform .2s
 }
-footer.footer-16371.encore .social ul li a span{display:grid;place-items:center;color:var(--tone)!important}
-footer.footer-16371.encore .social ul li a .cl-icon{width:21px;height:21px;fill:currentColor}
-footer.encore .social a:is(:hover,:focus-visible){transform:translateY(-4px) rotate(-8deg)}
-footer.encore a:focus-visible{outline:3px solid #15628a;outline-offset:3px}
-footer.footer-16371.encore .copyright p small{color:#3a566b;font:500 12px/1.5 system-ui;letter-spacing:.025em}
-@media(max-width:900px){
- footer.encore::before,footer.encore::after{width:168px}
- footer.encore::before{left:-107px;bottom:-75px}
- footer.encore::after{right:-105px;top:-83px}
- footer.footer-16371.encore .copyright{padding-inline:39px;text-wrap:balance}
+footer.footer-16371.encore .social ul li a span{display:grid;place-items:center;color:inherit!important}
+footer.footer-16371.encore .social ul li a .cl-icon{width:20px;height:20px;fill:currentColor;color:inherit!important}
+footer.footer-16371.encore .social ul li a:is(:hover,:focus-visible,:active){color:var(--blue)!important;background:#fff;transform:translateY(-2px)}
+footer.encore a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+footer.footer-16371.encore .copyright{grid-area:credit;border-top:1px solid var(--rule);margin-top:20px;padding-top:16px}
+footer.footer-16371.encore .copyright p small{color:var(--sub);font:400 12px/1.5 system-ui;letter-spacing:.025em}
+footer.encore::before,footer.encore::after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;
+ background:repeating-radial-gradient(ellipse 77% 92% at 5% -22%,transparent 0 5px,#5a93e449 5.5px 6.3px,transparent 7px 9px);
+ mask-image:linear-gradient(90deg,transparent 24%,#000 48%,transparent 70%)
 }
-@media(max-width:480px){
- footer.encore::before{left:-133px;bottom:-86px}
- footer.encore::after{right:-128px;top:-104px}
- footer.footer-16371.encore .copyright{padding-inline:20px}
+footer.encore::after{transform:rotate(180deg);opacity:.72}
+@media(max-width:800px){
+ footer.encore .cl-col-md-9.cl-text-center{grid-template-columns:1fr;grid-template-areas:"name" "nav" "social" "credit";text-align:center!important;gap:10px}
+ footer.footer-16371.encore .nav-links.cl-mb-5{justify-content:center;gap:clamp(16px,6vw,32px)}
+ footer.footer-16371.encore .social.cl-mb-4{text-align:center;margin-top:42px!important}
+ footer.footer-16371.encore .social h3{font-size:16px;letter-spacing:.06em}
+ footer.footer-16371.encore .social ul{gap:clamp(3px,2vw,10px)}
+ footer.footer-16371.encore .copyright{margin-top:11px}
+ footer.encore::before,footer.encore::after{inset:32% 0 48%;mask-image:linear-gradient(transparent,#000 45%,transparent);background:repeating-radial-gradient(ellipse 70% 95% at 0% -10%,transparent 0 3px,#408cee66 3.5px 4px,transparent 4.5px 6px)}
 }
-@media(prefers-reduced-motion:reduce){footer.encore .social a{transition:none!important;transform:none!important}}
+@media(max-width:360px){footer.footer-16371.encore .footer-site-logo a{font-size:22px}}
+@media(prefers-reduced-motion:reduce){footer.footer-16371.encore .social ul li a{transition:none;transform:none!important}}
